@@ -3,6 +3,9 @@ import Thumbnails from './thumbnails';
 import Icons from './icons';
 import { DPlayerInstance } from './types';
 
+const DOUBLE_TAP_DELAY = 300;
+const DOUBLE_TAP_SEEK_SECONDS = 5;
+
 // Module-level Chromecast state
 let cast: chrome.cast.Cast | undefined;
 let chromecastInitialized = false;
@@ -17,6 +20,7 @@ class Controller {
     private player: DPlayerInstance;
     private autoHideTimer = 0;
     private setAutoHideHandler?: () => void;
+    private pendingTap?: { offset: number; time: number; timer: number };
     thumbnails?: Thumbnails;
     disableAutoHide = false;
 
@@ -77,14 +81,50 @@ class Controller {
                 });
             }
         } else {
-            this.player.template.videoWrap.addEventListener('click', () => {
-                this.toggle();
-            });
-            this.player.template.controllerMask.addEventListener('click', () => {
-                this.toggle();
-            });
+            this.player.template.videoWrap.addEventListener('click', this.handleMobileTap);
+            this.player.template.controllerMask.addEventListener('click', this.handleMobileTap);
+            this.player.on('fullscreen_cancel', this.clearPendingTap);
+            this.player.on('webfullscreen_cancel', this.clearPendingTap);
+            this.player.on('emptied', this.clearPendingTap);
+            this.player.on('quality_start', this.clearPendingTap);
         }
     }
+
+    private clearPendingTap = (): void => {
+        clearTimeout(this.pendingTap?.timer);
+        this.pendingTap = undefined;
+    };
+
+    private handleMobileTap = (event: MouseEvent): void => {
+        const { container, fullScreen, options, video } = this.player;
+        const isTouchTap = 'pointerType' in event ? event.pointerType === 'touch' : event.detail > 0;
+        const isFullscreen = fullScreen.isFullScreen('browser') === container || fullScreen.isFullScreen('web');
+
+        if (!isTouchTap || !isFullscreen || options.live || !Number.isFinite(video.duration) || video.duration <= 0) {
+            this.clearPendingTap();
+            this.toggle();
+            return;
+        }
+
+        const { left, width } = container.getBoundingClientRect();
+        const offset = event.clientX < left + width / 2 ? -DOUBLE_TAP_SEEK_SECONDS : DOUBLE_TAP_SEEK_SECONDS;
+        const previousTap = this.pendingTap;
+        this.clearPendingTap();
+
+        if (previousTap) {
+            if (previousTap.offset === offset && event.timeStamp - previousTap.time <= DOUBLE_TAP_DELAY) {
+                this.player.seek(video.currentTime + offset);
+                return;
+            }
+            this.toggle();
+        }
+
+        const timer = window.setTimeout(() => {
+            this.pendingTap = undefined;
+            this.toggle();
+        }, DOUBLE_TAP_DELAY);
+        this.pendingTap = { offset, time: event.timeStamp, timer };
+    };
 
     initHighlights(): void {
         this.player.on('durationchange', () => {
@@ -438,6 +478,11 @@ class Controller {
     }
 
     destroy(): void {
+        if (utils.isMobile) {
+            this.player.template.videoWrap.removeEventListener('click', this.handleMobileTap);
+            this.player.template.controllerMask.removeEventListener('click', this.handleMobileTap);
+            this.clearPendingTap();
+        }
         if (!utils.isMobile && this.setAutoHideHandler) {
             this.player.container.removeEventListener('mousemove', this.setAutoHideHandler);
             this.player.container.removeEventListener('click', this.setAutoHideHandler);
