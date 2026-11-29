@@ -12,9 +12,25 @@
         width: 100%;
         height: 100%;
 
-        path,
-        circle {
-            fill: #fff;
+        &:not(.dplayer-icon-neobrutalist) {
+            path,
+            circle {
+                fill: #fff;
+            }
+        }
+
+        &.dplayer-icon-neobrutalist {
+            filter: drop-shadow(1px 1px 0 #191919);
+
+            .diplayer-loading-dot {
+                transform-box: fill-box;
+                transform-origin: center;
+
+                @media (prefers-reduced-motion: reduce) {
+                    animation: none;
+                    opacity: 1;
+                }
+            }
         }
     }
 
