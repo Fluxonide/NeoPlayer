@@ -12,6 +12,9 @@ class Bezel {
     switch(icon: string): void {
         this.container.innerHTML = icon;
         this.container.classList.add('dplayer-bezel-transition');
+        for (const animation of this.container.getAnimations()) {
+            animation.currentTime = 0;
+        }
     }
 }
 

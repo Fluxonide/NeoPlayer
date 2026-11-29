@@ -260,11 +260,10 @@ class DPlayer {
 
     /** Start playback */
     play(fromNative?: boolean): void {
-        this.paused = false;
-
-        if (this.video.paused && !utils.isMobile) {
+        if (this.paused && !utils.isMobile) {
             this.bezel.switch(Icons.play);
         }
+        this.paused = false;
 
         this.template.playButton.innerHTML = Icons.pause;
         this.template.mobilePlayButton.innerHTML = Icons.pause;
@@ -299,13 +298,12 @@ class DPlayer {
 
     /** Pause playback */
     pause(fromNative?: boolean): void {
+        if (!this.paused && !utils.isMobile) {
+            this.bezel.switch(Icons.pause);
+        }
         this.paused = true;
         this._pausedAt = Date.now();
         this.container.classList.remove('dplayer-loading');
-
-        if (!this.video.paused && !utils.isMobile) {
-            this.bezel.switch(Icons.pause);
-        }
 
         this.template.playButton.innerHTML = Icons.play;
         this.template.mobilePlayButton.innerHTML = Icons.play;

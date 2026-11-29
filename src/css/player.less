@@ -162,6 +162,10 @@
         width: 100% !important;
         height: 100% !important;
     }
+    &:not(.dplayer-mobile, .dplayer-playing, .dplayer-loading):not(:has(.dplayer-bezel-transition)) .dplayer-mobile-play {
+        display: block;
+    }
+
     &.dplayer-mobile {
         &:is(.dplayer-fulled, :fullscreen, :-webkit-full-screen) {
             .dplayer-video-wrap,
