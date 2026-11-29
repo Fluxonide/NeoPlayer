@@ -33,7 +33,7 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const speedTicks = speeds.map((v) => `<div class="dplayer-speed-slider-tick${v === 1 ? ' dplayer-speed-slider-tick-active' : ''}" data-speed="${v}"></div>`).join('');
 
-    const speedLabels = speeds.map((v) => `<span class="dplayer-speed-slider-label${v === 1 ? ' dplayer-speed-slider-label-active' : ''}" data-speed="${v}">${v}x</span>`).join('');
+    const speedLabels = speeds.map((v) => `<button type="button" class="dplayer-speed-slider-label${v === 1 ? ' dplayer-speed-slider-label-active' : ''}" data-speed="${v}">${v}x</button>`).join('');
 
     const speedMenuItems = speeds.map((v) => `<div class="dplayer-setting-speed-item" data-speed="${v}"><span class="dplayer-label">${v === 1 ? escText(tran('normal')) : v}</span></div>`).join('');
 
@@ -227,17 +227,17 @@ export function tplPlayer(data: PlayerTplData): string {
             <div class="dplayer-speed-panel">
                 <div class="dplayer-speed-panel-title">${escText(tran('speed'))}</div>
                 <div class="dplayer-speed-slider-wrap">
-                    <button class="dplayer-speed-slider-btn dplayer-speed-slider-btn-minus">−</button>
+                    <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-minus">−</button>
                     <div class="dplayer-speed-slider-inner">
                         <div class="dplayer-speed-slider-track">
                             <div class="dplayer-speed-slider-filled"></div>
                             <div class="dplayer-speed-slider-thumb"></div>
                             ${speedTicks}
                         </div>
-                        <div class="dplayer-speed-slider-labels">${speedLabels}</div>
                     </div>
-                    <button class="dplayer-speed-slider-btn dplayer-speed-slider-btn-plus">+</button>
+                    <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-plus">+</button>
                 </div>
+                <div class="dplayer-speed-slider-labels">${speedLabels}</div>
             </div>
         </div>
         ${liveBadge}

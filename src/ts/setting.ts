@@ -290,7 +290,10 @@ class Setting {
 
     showSpeedPanel(): void {
         this.hide();
-        this.player.template.speedPanel.classList.add('dplayer-speed-panel-open');
+        const { speedIndicator, speedPanel } = this.player.template;
+        const anchorCenter = speedIndicator.offsetLeft + speedIndicator.offsetWidth / 2;
+        speedPanel.style.setProperty('--speed-anchor-center', `${anchorCenter}px`);
+        speedPanel.classList.add('dplayer-speed-panel-open');
         this.player.template.mask.classList.add('dplayer-mask-show');
         this.player.controller.disableAutoHide = true;
     }
@@ -316,10 +319,6 @@ class Setting {
         for (let i = 0; i < this.player.template.speedSliderTicks.length; i++) {
             const percent = count > 1 ? (i / (count - 1)) * 100 : 50;
             this.player.template.speedSliderTicks[i].style.left = `${percent}%`;
-        }
-        for (let i = 0; i < this.player.template.speedSliderLabels.length; i++) {
-            const percent = count > 1 ? (i / (count - 1)) * 100 : 50;
-            this.player.template.speedSliderLabels[i].style.left = `${percent}%`;
         }
     }
 
