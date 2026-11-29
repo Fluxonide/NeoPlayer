@@ -1,3 +1,18 @@
+.player-popup-motion() {
+    transform: translateY(10px) scale(0.95);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.player-popup-motion-open() {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
 .dplayer-controller-mask {
     background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAADGCAYAAAAT+OqFAAAAdklEQVQoz42QQQ7AIAgEF/T/D+kbq/RWAlnQyyazA4aoAB4FsBSA/bFjuF1EOL7VbrIrBuusmrt4ZZORfb6ehbWdnRHEIiITaEUKa5EJqUakRSaEYBJSCY2dEstQY7AuxahwXFrvZmWl2rh4JZ07z9dLtesfNj5q0FU3A5ObbwAAAABJRU5ErkJggg==)
         repeat-x bottom;
@@ -355,6 +370,9 @@
         }
 
         .dplayer-speed-indicator {
+            border: 0;
+            background: transparent;
+            font-family: inherit;
             box-sizing: border-box;
             min-width: 44px;
             padding: 0 5px;
@@ -379,25 +397,19 @@
             position: absolute;
             bottom: 42px;
             left: clamp(0px, calc(var(--speed-anchor-center, 0px) - var(--speed-panel-width) / 2), calc(100cqi - var(--speed-panel-width)));
-            transform: translateY(4px);
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
+            .player-popup-motion();
+            transition-property: transform, opacity, visibility;
             width: var(--speed-panel-width);
             max-width: 100cqi;
             .player-panel();
             padding: 12px;
             font-family: system-ui, sans-serif;
             font-variant-numeric: tabular-nums;
-            transition: opacity 0.12s ease, transform 0.12s ease;
             z-index: 10;
             box-sizing: border-box;
 
             &.dplayer-speed-panel-open {
-                opacity: 1;
-                visibility: visible;
-                pointer-events: auto;
-                transform: translateY(0);
+                .player-popup-motion-open();
             }
 
             .dplayer-speed-panel-title {
@@ -691,10 +703,7 @@
                 position: absolute;
                 right: 0;
                 bottom: 50px;
-                transform: translateY(10px) scale(0.95);
-                opacity: 0;
-                visibility: hidden;
-                pointer-events: none;
+                .player-popup-motion();
                 width: fit-content;
                 max-width: 240px;
                 min-width: 120px;
@@ -702,8 +711,7 @@
 
 
                 padding: 7px 0;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                overflow: auto;
+                    overflow: auto;
                 z-index: 2;
 
                 &.dplayer-subtitles-panel {
@@ -711,10 +719,7 @@
                 }
 
                 &.dplayer-subtitles-box-open {
-                    opacity: 1;
-                    transform: translateY(0) scale(1);
-                    visibility: visible;
-                    pointer-events: auto;
+                    .player-popup-motion-open();
                 }
             }
 
@@ -739,17 +744,13 @@
                 position: absolute;
                 right: 0;
                 bottom: 50px;
-                transform: translateY(10px) scale(0.95);
-                opacity: 0;
-                visibility: hidden;
-                pointer-events: none;
+                .player-popup-motion();
                 width: 150px;
                 .player-panel();
 
 
                 padding: 7px 0;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                overflow: hidden;
+                    overflow: hidden;
                 z-index: 2;
 
                 & > div {
@@ -761,10 +762,7 @@
                 }
 
                 &.dplayer-setting-box-open {
-                    opacity: 1;
-                    transform: translateY(0) scale(1);
-                    visibility: visible;
-                    pointer-events: auto;
+                    .player-popup-motion-open();
                 }
 
                 &.dplayer-setting-box-narrow {

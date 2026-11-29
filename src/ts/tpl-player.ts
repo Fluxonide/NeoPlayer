@@ -223,8 +223,8 @@ export function tplPlayer(data: PlayerTplData): string {
             <span class="dplayer-dtime">0:00</span>
         </span>
         <div class="dplayer-speed-wrap">
-            <span class="dplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</span>
-            <div class="dplayer-speed-panel">
+            <button type="button" aria-expanded="false" class="dplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
+            <div class="dplayer-speed-panel" inert>
                 <div class="dplayer-speed-panel-title">${escText(tran('speed'))}</div>
                 <div class="dplayer-speed-slider-wrap">
                     <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-minus">−</button>
