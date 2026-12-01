@@ -1,5 +1,5 @@
 /**
- * Central type definitions for DPlayer Enhanced
+ * Central type definitions for NeoPlayer
  */
 
 // ---------------------------------------------------------------------------
@@ -70,7 +70,7 @@ export interface VideoOptions {
     quality?: VideoQualityOption[];
     defaultQuality?: number;
     thumbnails?: string;
-    customType?: Record<string, (video: HTMLVideoElement, player: DPlayerInstance) => void>;
+    customType?: Record<string, (video: HTMLVideoElement, player: NeoPlayerInstance) => void>;
 }
 
 // ---------------------------------------------------------------------------
@@ -80,7 +80,7 @@ export interface ContextMenuItem {
     text?: string;
     key?: string;
     link?: string;
-    click?: (player: DPlayerInstance) => void;
+    click?: (player: NeoPlayerInstance) => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -126,9 +126,9 @@ export interface PluginOptions {
 }
 
 // ---------------------------------------------------------------------------
-// Main DPlayer options
+// Main NeoPlayer options
 // ---------------------------------------------------------------------------
-export interface DPlayerOptions {
+export interface NeoPlayerOptions {
     container: HTMLElement;
     live?: boolean;
     autoplay?: boolean;
@@ -260,7 +260,7 @@ export interface ScrollPosition {
 // Danmaku constructor options
 // ---------------------------------------------------------------------------
 export interface DanmakuConstructorOptions {
-    player: DPlayerInstance;
+    player: NeoPlayerInstance;
     container: HTMLElement;
     opacity: number;
     callback: () => void;
@@ -290,17 +290,17 @@ export interface ThumbnailsOptions {
 // ---------------------------------------------------------------------------
 export interface TemplateConstructorOptions {
     container: HTMLElement;
-    options: DPlayerOptions;
+    options: NeoPlayerOptions;
     index: number;
     tran: (key: string) => string;
 }
 
 // ---------------------------------------------------------------------------
-// Forward declaration of DPlayer instance (to avoid circular deps)
+// Forward declaration of NeoPlayer instance (to avoid circular deps)
 // All modules import this instead of the concrete class.
 // ---------------------------------------------------------------------------
-export interface DPlayerInstance {
-    options: DPlayerOptions;
+export interface NeoPlayerInstance {
+    options: NeoPlayerOptions;
     video: HTMLVideoElement;
     prevVideo: HTMLVideoElement | null;
     container: HTMLElement;

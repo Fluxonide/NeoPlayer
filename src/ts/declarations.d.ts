@@ -1,5 +1,5 @@
 // Globals injected by webpack DefinePlugin
-declare const DPLAYER_VERSION: string;
+declare const NEOPLAYER_VERSION: string;
 declare const GIT_HASH: string;
 
 // promise-polyfill has no @types package

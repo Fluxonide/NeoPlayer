@@ -1,10 +1,10 @@
 import utils from './utils';
-import { DPlayerInstance } from './types';
+import { NeoPlayerInstance } from './types';
 
 class Comment {
-    private player: DPlayerInstance;
+    private player: NeoPlayerInstance;
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.player = player;
 
         this.player.template.mask.addEventListener('click', () => {

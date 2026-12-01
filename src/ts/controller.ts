@@ -1,7 +1,7 @@
 import utils from './utils';
 import Thumbnails from './thumbnails';
 import Icons from './icons';
-import { DPlayerInstance } from './types';
+import { NeoPlayerInstance } from './types';
 
 const DOUBLE_TAP_DELAY = 300;
 const DOUBLE_TAP_SEEK_SECONDS = 5;
@@ -17,7 +17,7 @@ interface AirPlayAvailabilityEvent extends Event {
 }
 
 class Controller {
-    private player: DPlayerInstance;
+    private player: NeoPlayerInstance;
     private autoHideTimer = 0;
     private setAutoHideHandler?: () => void;
     private pendingTap?: { offset: number; time: number; timer: number };
@@ -28,7 +28,7 @@ class Controller {
     private session?: chrome.cast.Session;
     private currentMedia?: chrome.cast.media.Media;
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.player = player;
 
         if (!utils.isMobile) {
@@ -302,7 +302,7 @@ class Controller {
                     const dataURL = URL.createObjectURL(blob);
                     const link = document.createElement('a');
                     link.href = dataURL;
-                    link.download = 'DPlayer.png';
+                    link.download = 'NeoPlayer.png';
                     link.style.display = 'none';
                     document.body.appendChild(link);
                     link.click();
@@ -319,16 +319,16 @@ class Controller {
             if ((window as typeof window & { WebKitPlaybackTargetAvailabilityEvent?: unknown }).WebKitPlaybackTargetAvailabilityEvent) {
                 this.player.video.addEventListener(
                     'webkitplaybacktargetavailabilitychanged',
-                    function (this: DPlayerInstance, event: Event) {
+                    function (this: NeoPlayerInstance, event: Event) {
                         const e = event as AirPlayAvailabilityEvent;
-                        const btn = (this as DPlayerInstance).template.airplayButton as HTMLButtonElement;
+                        const btn = (this as NeoPlayerInstance).template.airplayButton as HTMLButtonElement;
                         btn.disabled = e.availability !== 'available';
 
                         btn.addEventListener(
                             'click',
-                            function (this: DPlayerInstance) {
+                            function (this: NeoPlayerInstance) {
                                 (this.video as HTMLVideoElement & { webkitShowPlaybackTargetPicker?: () => void }).webkitShowPlaybackTargetPicker?.();
-                            }.bind(this as unknown as DPlayerInstance)
+                            }.bind(this as unknown as NeoPlayerInstance)
                         );
                     }.bind(this.player)
                 );

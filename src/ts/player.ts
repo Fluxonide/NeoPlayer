@@ -1,4 +1,4 @@
-/* global DPLAYER_VERSION */
+/* global NEOPLAYER_VERSION */
 import Promise from 'promise-polyfill';
 
 import utils from './utils';
@@ -22,15 +22,15 @@ import HotKey from './hotkey';
 import ContextMenu from './contextmenu';
 import InfoPanel from './info-panel';
 
-import { DPlayerOptions, VideoOptions, VideoQualityOption, DanmakuOptions, AllEventName, EventCallback } from './types';
+import { NeoPlayerOptions, VideoOptions, VideoQualityOption, DanmakuOptions, AllEventName, EventCallback } from './types';
 
 import { tplVideo } from './tpl-video';
 
 let index = 0;
-const instances: DPlayer[] = [];
+const instances: NeoPlayer[] = [];
 
-class DPlayer {
-    options: DPlayerOptions;
+class NeoPlayer {
+    options: NeoPlayerOptions;
     video: HTMLVideoElement;
     prevVideo: HTMLVideoElement | null = null;
     container: HTMLElement;
@@ -70,7 +70,7 @@ class DPlayer {
     subtitle?: Subtitle;
     subtitles?: Subtitles;
 
-    constructor(options: Partial<DPlayerOptions> & { video: VideoOptions }) {
+    constructor(options: Partial<NeoPlayerOptions> & { video: VideoOptions }) {
         this.options = handleOption({
             preload: options.video.type === 'webtorrent' ? 'none' : 'metadata',
             ...options,
@@ -730,7 +730,7 @@ class DPlayer {
 
         if (time > 0) {
             this.noticeList[id ?? ''] = setTimeout(
-                ((el: HTMLElement, dp: DPlayer) => () => {
+                ((el: HTMLElement, dp: NeoPlayer) => () => {
                     el.addEventListener('animationend', () => {
                         if (el.parentNode) dp.template.noticeList.removeChild(el);
                     });
@@ -778,8 +778,8 @@ class DPlayer {
     }
 
     static get version(): string {
-        return DPLAYER_VERSION;
+        return NEOPLAYER_VERSION;
     }
 }
 
-export default DPlayer;
+export default NeoPlayer;

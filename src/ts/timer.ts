@@ -1,9 +1,9 @@
-import { DPlayerInstance } from './types';
+import { NeoPlayerInstance } from './types';
 
 type TimerType = 'loading' | 'info' | 'fps';
 
 class Timer {
-    private player: DPlayerInstance;
+    private player: NeoPlayerInstance;
     private readonly types: TimerType[];
 
     // Dynamic checker enable flags
@@ -27,7 +27,7 @@ class Timer {
         this.stalledCount = 0;
     };
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.player = player;
 
         // Polyfill requestAnimationFrame

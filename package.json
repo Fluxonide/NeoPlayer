@@ -1,17 +1,17 @@
 {
-    "name": "dplayer-enhanced",
+    "name": "neoplayer",
     "version": "2.0.0-beta.14",
-    "description": "Enhanced DPlayer with comprehensive keyboard shortcuts - forked from DIYgod/DPlayer",
-    "main": "dist/DPlayer.min.js",
-    "module": "dist/DPlayer.esm.js",
+    "description": "NeoPlayer is an HTML5 danmaku video player with comprehensive keyboard shortcuts.",
+    "main": "dist/NeoPlayer.min.js",
+    "module": "dist/NeoPlayer.esm.js",
     "types": "dist/types/index.d.ts",
     "exports": {
         ".": {
-            "import": "./dist/DPlayer.esm.js",
-            "require": "./dist/DPlayer.min.js",
+            "import": "./dist/NeoPlayer.esm.js",
+            "require": "./dist/NeoPlayer.min.js",
             "types": "./dist/types/index.d.ts"
         },
-        "./dist/DPlayer.css": "./dist/DPlayer.css"
+        "./dist/NeoPlayer.css": "./dist/NeoPlayer.css"
     },
     "sideEffects": [
         "*.css"
@@ -24,8 +24,8 @@
         "test": "",
         "format": "prettier \"**/*.{ts,js,json,md}\" --write",
         "format:check": "prettier \"**/*.{ts,js,json,md}\" --check",
-        "docs:dev": "vuepress dev docs",
-        "docs:build": "vuepress build docs",
+        "docs:dev": "npm run build && npm --prefix docs run docs:dev",
+        "docs:build": "npm run build && npm --prefix docs run docs:build",
         "prepare": "node -e \"try{require('husky').install()}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\"",
         "prepublishOnly": "npm run build && npm run typecheck"
     },
@@ -33,7 +33,12 @@
         "**/*": "prettier --write --ignore-unknown"
     },
     "files": [
-        "dist"
+        "dist/NeoPlayer.css",
+        "dist/NeoPlayer.min.js",
+        "dist/NeoPlayer.min.js.map",
+        "dist/NeoPlayer.esm.js",
+        "dist/NeoPlayer.esm.js.map",
+        "dist/types"
     ],
     "repository": {
         "url": "git+https://github.com/Fluxonide/dplayer-enhanced.git",

@@ -1,8 +1,8 @@
 import utils from './utils';
-import { DPlayerInstance } from './types';
+import { NeoPlayerInstance } from './types';
 
 class Setting {
-    private player: DPlayerInstance;
+    private player: NeoPlayerInstance;
     loop: boolean;
     showDanmaku: number;
     unlimitDanmaku: number;
@@ -10,7 +10,7 @@ class Setting {
     private speedPopupListeners?: AbortController;
     currentSpeed: number;
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.player = player;
         this.loop = false;
         this.showDanmaku = 0;

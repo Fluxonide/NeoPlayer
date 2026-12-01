@@ -1,12 +1,12 @@
 import utils from './utils';
-import { DPlayerInstance, UserKey, UserStorageMap, UserDefaults } from './types';
+import { NeoPlayerInstance, UserKey, UserStorageMap, UserDefaults } from './types';
 
 class User {
     private readonly storageName: UserStorageMap;
     private readonly default: UserDefaults;
     private data: Record<UserKey, number>;
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.storageName = {
             opacity: 'dplayer-danmaku-opacity',
             volume: 'dplayer-volume',

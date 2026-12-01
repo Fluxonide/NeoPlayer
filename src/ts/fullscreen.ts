@@ -1,5 +1,5 @@
 import utils from './utils';
-import { DPlayerInstance, FullScreenType, ScrollPosition } from './types';
+import { NeoPlayerInstance, FullScreenType, ScrollPosition } from './types';
 
 // Vendor-prefixed fullscreen API augmentations
 interface VendorDocument extends Document {
@@ -27,12 +27,12 @@ interface VendorHTMLVideoElement extends HTMLVideoElement {
 }
 
 class FullScreen {
-    private player: DPlayerInstance;
+    private player: NeoPlayerInstance;
     private lastScrollPosition: ScrollPosition;
     private fullscreenchange: () => void;
     private docfullscreenchange: () => void;
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.player = player;
         this.lastScrollPosition = { left: 0, top: 0 };
 

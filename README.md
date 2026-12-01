@@ -1,21 +1,17 @@
 <p align="center">
-<img src="https://i.imgur.com/LnPvZvO.png" alt="QDPlayer" width="100">
+<img src="https://i.imgur.com/LnPvZvO.png" alt="NeoPlayer" width="100">
 </p>
-<h1 align="center">DPlayer Enhanced</h1>
+<h1 align="center">NeoPlayer</h1>
 
 > 🍭 Wow, such a lovely HTML5 danmaku video player
-
-[![npm](https://img.shields.io/npm/v/dplayer-enhanced.svg?style=flat-square)](https://www.npmjs.com/package/dplayer-enhanced)
-[![npm](https://img.shields.io/npm/l/dplayer-enhanced.svg?style=flat-square)](https://github.com/Fluxonide/DPlayer/blob/master/LICENSE)
-[![npm](https://img.shields.io/npm/dt/dplayer-enhanced.svg?style=flat-square)](https://www.npmjs.com/package/dplayer-enhanced)
 
 ## Introduction
 
 ![image](http://i.imgur.com/207ch36.jpg)
 
-DPlayer Enhanced is a fork of the lovely HTML5 danmaku video player DPlayer, with added comprehensive keyboard shortcuts and features.
+NeoPlayer is a fork of the lovely HTML5 danmaku video player DPlayer, with added comprehensive keyboard shortcuts and features.
 
-**DPlayer supports:**
+**NeoPlayer supports:**
 
 - Streaming formats
     - [HLS](https://github.com/video-dev/hls.js)
@@ -37,9 +33,28 @@ DPlayer Enhanced is a fork of the lovely HTML5 danmaku video player DPlayer, wit
 
 ## Install
 
+From the NeoPlayer checkout, build and pack the library.
+
 ```bash
-npm install dplayer-enhanced
+npm install
+npm run build
+npm pack
 ```
+
+From your app, install the generated tarball.
+
+```bash
+npm install neoplayer
+```
+
+## Player icons
+
+The [neobrutalist icons](src/assets/neobrutalist) are the default. The original
+[DPlayer icons](src/assets/legacy) are backed up in the repository.
+
+To restore the original icons, replace `../assets/neobrutalist/` with
+`../assets/legacy/` in [`src/ts/icons.ts`](src/ts/icons.ts), then run
+`npm run build`. Swap the paths back and rebuild to reapply the new set.
 
 ## Keyboard Shortcuts
 
@@ -66,9 +81,7 @@ npm install dplayer-enhanced
 
 Using DPlayer on your project? [Let me know!](https://github.com/DIYgod/DPlayer/issues/31)
 
-**[Docs](https://dplayer.Fluxonide.dev/)**
-
-**[中文文档](https://dplayer.diygod.dev/zh/)**
+**[Docs](docs/guide.md)**
 
 ## Thanks
 

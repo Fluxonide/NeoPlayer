@@ -1,11 +1,11 @@
 import Icons from './icons';
 import utils from './utils';
-import { DPlayerOptions, TemplateConstructorOptions } from './types';
+import { NeoPlayerOptions, TemplateConstructorOptions } from './types';
 import { tplPlayer } from './tpl-player';
 
 class Template {
     container: HTMLElement;
-    options: DPlayerOptions;
+    options: NeoPlayerOptions;
     index: number;
     tran: (key: string) => string;
 

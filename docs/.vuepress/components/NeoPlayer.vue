@@ -16,7 +16,7 @@ export default {
                 autoplay: false,
                 theme: '#FADFA3',
                 loop: true,
-                lang: 'zh-cn',
+                lang: 'en',
                 hotkey: true,
                 preload: 'auto',
                 logo: 'https://i.loli.net/2019/06/06/5cf8c5d94521136430.png',
@@ -58,29 +58,28 @@ export default {
                 highlight: [
                     {
                         time: 20,
-                        text: '这是第 20 秒'
+                        text: '20 seconds'
                     },
                     {
                         time: 120,
-                        text: '这是 2 分钟'
+                        text: '2 minutes'
                     }
                 ]
             })
         },
     },
     methods: {
-        load: function () {
-            this.options.container = this.$refs.dplayer;
-            setTimeout(() => {
-                this.dplayer = new window.DPlayer(this.options);
-            }, 0);
+        async load() {
+            const { default: NeoPlayer } = await import('../../../dist/NeoPlayer.esm.js');
+            const container = this.$refs.dplayer;
+            if (container && !this.dplayer) {
+                this.dplayer = new NeoPlayer({ ...this.options, container });
+            }
         }
     },
     mounted: function () {
         if (this.immediate) {
-            setTimeout(() => {
-                this.dplayer = new window.DPlayer(this.options);
-            }, 0);
+            this.load();
         }
     },
     beforeDestroy: function () {

@@ -1,9 +1,9 @@
-import { DPlayerOptions, SubtitleUrlItem } from './types';
+import { NeoPlayerOptions, SubtitleUrlItem } from './types';
 import { IconsMap } from './icons';
 import { tplVideo } from './tpl-video';
 
 export interface PlayerTplData {
-    options: DPlayerOptions;
+    options: NeoPlayerOptions;
     index: number;
     tran: (key: string) => string;
     icons: IconsMap;
@@ -98,7 +98,7 @@ export function tplPlayer(data: PlayerTplData): string {
         }
     }
 
-    const logoHtml = (options as DPlayerOptions & { logo?: string }).logo ? `<div class="dplayer-logo"><img src="${escAttr((options as DPlayerOptions & { logo?: string }).logo)}"></div>` : '';
+    const logoHtml = (options as NeoPlayerOptions & { logo?: string }).logo ? `<div class="dplayer-logo"><img src="${escAttr((options as NeoPlayerOptions & { logo?: string }).logo)}"></div>` : '';
 
     const commentBoxHtml = options.danmaku
         ? `

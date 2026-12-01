@@ -1,11 +1,11 @@
-import { DPlayerInstance } from './types';
+import { NeoPlayerInstance } from './types';
 
 class HotKey {
-    private player: DPlayerInstance;
+    private player: NeoPlayerInstance;
     private doHotKeyHandler: (e: KeyboardEvent) => void;
     private cancelFullScreenHandler: (e: KeyboardEvent) => void;
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.player = player;
         this.doHotKeyHandler = this.doHotKey.bind(this);
         this.cancelFullScreenHandler = this.cancelFullScreen.bind(this);

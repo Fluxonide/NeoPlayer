@@ -1,4 +1,4 @@
-import { DPlayerOptions, SubtitleOptions } from './types';
+import { NeoPlayerOptions, SubtitleOptions } from './types';
 
 export interface VideoTplData {
     current: boolean;

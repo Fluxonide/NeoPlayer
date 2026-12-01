@@ -1,9 +1,9 @@
-/* global DPLAYER_VERSION */
+/* global NEOPLAYER_VERSION */
 import defaultApiBackend from './api';
-import { DPlayerOptions } from './types';
+import { NeoPlayerOptions } from './types';
 
-export default function handleOption(options: Partial<DPlayerOptions> & { video: DPlayerOptions['video'] }): DPlayerOptions {
-    const defaultOption: DPlayerOptions = {
+export default function handleOption(options: Partial<NeoPlayerOptions> & { video: NeoPlayerOptions['video'] }): NeoPlayerOptions {
+    const defaultOption: NeoPlayerOptions = {
         container: (options.element ?? document.getElementsByClassName('dplayer')[0]) as HTMLElement,
         live: false,
         autoplay: false,
@@ -19,7 +19,7 @@ export default function handleOption(options: Partial<DPlayerOptions> & { video:
         volume: 1,
         playbackSpeed: [0.5, 0.75, 1, 1.25, 1.5, 2],
         apiBackend: defaultApiBackend,
-        video: {} as DPlayerOptions['video'],
+        video: {} as NeoPlayerOptions['video'],
         contextmenu: [],
         mutex: true,
         pluginOptions: { hls: {}, flv: {}, dash: {}, webtorrent: {} },
@@ -27,13 +27,13 @@ export default function handleOption(options: Partial<DPlayerOptions> & { video:
     };
 
     // Merge defaults into options (only for keys not already set)
-    (Object.keys(defaultOption) as (keyof DPlayerOptions)[]).forEach((key) => {
+    (Object.keys(defaultOption) as (keyof NeoPlayerOptions)[]).forEach((key) => {
         if (!Object.prototype.hasOwnProperty.call(options, key)) {
             (options as Record<string, unknown>)[key] = defaultOption[key];
         }
     });
 
-    const merged = options as DPlayerOptions;
+    const merged = options as NeoPlayerOptions;
 
     // Video defaults
     if (merged.video) {
@@ -76,7 +76,7 @@ export default function handleOption(options: Partial<DPlayerOptions> & { video:
             link: 'https://github.com/Fluxonide',
         },
         {
-            text: `dplayer-enhanced v${DPLAYER_VERSION}`,
+            text: `NeoPlayer v${NEOPLAYER_VERSION}`,
             link: 'https://github.com/Fluxonide/dplayer-enhanced',
         },
     ]);

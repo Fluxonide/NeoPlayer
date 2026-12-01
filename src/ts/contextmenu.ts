@@ -1,11 +1,11 @@
-import { DPlayerInstance } from './types';
+import { NeoPlayerInstance } from './types';
 
 class ContextMenu {
-    private player: DPlayerInstance;
+    private player: NeoPlayerInstance;
     shown: boolean;
     private contextmenuHandler: (e: MouseEvent) => void;
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.player = player;
         this.shown = false;
 

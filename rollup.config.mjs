@@ -46,7 +46,7 @@ async function makePlugins({ extractCss, inlineSources = false, devServer = fals
         replace({
             preventAssignment: true,
             values: {
-                DPLAYER_VERSION: JSON.stringify(pkg.version),
+                NEOPLAYER_VERSION: JSON.stringify(pkg.version),
                 GIT_HASH: JSON.stringify(gitHash),
             },
         }),
@@ -62,9 +62,9 @@ if (isDev) {
     config = {
         input: 'src/ts/index.ts',
         output: {
-            file: 'dist/DPlayer.js',
+            file: 'dist/NeoPlayer.js',
             format: 'umd',
-            name: 'DPlayer',
+            name: 'NeoPlayer',
             exports: 'default',
             sourcemap: true,
         },
@@ -74,17 +74,17 @@ if (isDev) {
 } else {
     // ── Production ────────────────────────────────────────────────────────────
 
-    // UMD — CDN / <script> tag; also writes the single DPlayer.css
+    // UMD — CDN / <script> tag; also writes the single NeoPlayer.css
     const umdConfig = {
         input: 'src/ts/index.ts',
         output: {
-            file: 'dist/DPlayer.min.js',
+            file: 'dist/NeoPlayer.min.js',
             format: 'umd',
-            name: 'DPlayer',
+            name: 'NeoPlayer',
             exports: 'default',
             sourcemap: true,
         },
-        plugins: await makePlugins({ extractCss: 'DPlayer.css' }),
+        plugins: await makePlugins({ extractCss: 'NeoPlayer.css' }),
         external: [],
     };
 
@@ -92,7 +92,7 @@ if (isDev) {
     const esmConfig = {
         input: 'src/ts/index.ts',
         output: {
-            file: 'dist/DPlayer.esm.js',
+            file: 'dist/NeoPlayer.esm.js',
             format: 'esm',
             exports: 'default',
             sourcemap: true,

@@ -1,15 +1,15 @@
-/* global DPLAYER_VERSION GIT_HASH */
-import { DPlayerInstance } from './types';
+/* global NEOPLAYER_VERSION GIT_HASH */
+import { NeoPlayerInstance } from './types';
 import Template from './template';
 
 class InfoPanel {
     private container: HTMLElement;
     private template: Template;
     private video: HTMLVideoElement;
-    private player: DPlayerInstance;
+    private player: NeoPlayerInstance;
     private beginTime = 0;
 
-    constructor(player: DPlayerInstance) {
+    constructor(player: NeoPlayerInstance) {
         this.container = player.template.infoPanel;
         this.template = player.template;
         this.video = player.video;
@@ -43,7 +43,7 @@ class InfoPanel {
     }
 
     update(): void {
-        this.template.infoVersion.innerHTML = `v${DPLAYER_VERSION} ${GIT_HASH}`;
+        this.template.infoVersion.innerHTML = `v${NEOPLAYER_VERSION} ${GIT_HASH}`;
         this.template.infoType.innerHTML = this.player.type;
         this.template.infoUrl.innerHTML = this.player.options.video.url;
         this.template.infoResolution.innerHTML = `${this.video.videoWidth} x ${this.video.videoHeight}`;
