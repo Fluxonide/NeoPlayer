@@ -4,11 +4,11 @@ sidebar: auto
 
 # Guide
 
-# DPlayer
+# NeoPlayer
 
-🍭 Wow, such a lovely HTML5 danmaku video player
+🪩 Who said video players had to be boring?
 
-<DPlayer :immediate="true"></DPlayer>
+<NeoPlayer :immediate="true"></NeoPlayer>
 
 &nbsp;
 
@@ -26,41 +26,34 @@ sidebar: auto
 
 ## Installation
 
-Using npm:
-
-```
-npm install dplayer --save
-```
-
-Using Yarn:
-
-```
-yarn add dplayer
+```bash
+npm install neoplayer
 ```
 
 ## Quick Start
 
-At first, let's initialize a simplest DPlayer
+At first, let's initialize a simplest NeoPlayer
 
-Load DPlayer files
+Load NeoPlayer files
 
 ```html
 <div id="dplayer"></div>
-<script src="DPlayer.min.js"></script>
+<link rel="stylesheet" href="NeoPlayer.css">
+<script src="NeoPlayer.min.js"></script>
 ```
 
 Or work with module bundler:
 
 ```js
-import DPlayer from 'dplayer';
+import NeoPlayer from 'neoplayer';
 
-const dp = new DPlayer(options);
+const dp = new NeoPlayer(options);
 ```
 
 Initialization in js:
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     screenshot: true,
     video: {
@@ -129,7 +122,7 @@ You can custom your player instance by those options
 | mutex                | true                               | prevent to play multiple player at the same time, pause other players when this player start play                                                          |
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     autoplay: false,
     theme: '#FADFA3',
@@ -372,7 +365,7 @@ Player events
 
 Set video url and video type in `video.quality`, set default quality by `video.defaultQuality`.
 
-<DPlayer :options="{
+<NeoPlayer :options="{
     video: {
         quality: [{
             name: 'HD',
@@ -387,10 +380,10 @@ Set video url and video type in `video.quality`, set default quality by `video.d
         pic: 'https://i.loli.net/2019/06/06/5cf8c5d9c57b510947.png',
         thumbnails: 'https://i.loli.net/2019/06/06/5cf8c5d9cec8510758.jpg'
     }
-}"></DPlayer>
+}"></NeoPlayer>
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         quality: [
@@ -447,23 +440,24 @@ const option = {
 
 ### HLS
 
-It requires the library [hls.js](https://github.com/video-dev/hls.js) and it should be loaded before `DPlayer.min.js`.
+It requires the library [hls.js](https://github.com/video-dev/hls.js) and it should be loaded before `NeoPlayer.min.js`.
 
-<DPlayer :options="{
+<NeoPlayer :options="{
     video: {
         url: 'https://api.dogecloud.com/player/get.m3u8?vcode=5ac682e6f8231991&userId=17&ext=.m3u8',
         type: 'hls'
     }
-}"></DPlayer>
+}"></NeoPlayer>
 
 ```html
 <div id="dplayer"></div>
 <script src="hls.min.js"></script>
-<script src="DPlayer.min.js"></script>
+<link rel="stylesheet" href="NeoPlayer.css">
+<script src="NeoPlayer.min.js"></script>
 ```
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'demo.m3u8',
@@ -480,7 +474,7 @@ console.log(dp.plugins.hls); // Hls instance
 
 ```js
 // another way, use customType
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'demo.m3u8',
@@ -498,16 +492,17 @@ const dp = new DPlayer({
 
 ### MPEG DASH
 
-It requires the library [dash.js](https://github.com/Dash-Industry-Forum/dash.js) and it should be loaded before `DPlayer.min.js`.
+It requires the library [dash.js](https://github.com/Dash-Industry-Forum/dash.js) and it should be loaded before `NeoPlayer.min.js`.
 
 ```html
 <div id="dplayer"></div>
 <script src="dash.min.js"></script>
-<script src="DPlayer.min.js"></script>
+<link rel="stylesheet" href="NeoPlayer.css">
+<script src="NeoPlayer.min.js"></script>
 ```
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'demo.mpd',
@@ -524,7 +519,7 @@ console.log(dp.plugins.dash); // Dash instance
 
 ```js
 // another way, use customType
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'demo.mpd',
@@ -540,16 +535,17 @@ const dp = new DPlayer({
 
 ### MPEG DASH (Shaka)
 
-It requires the library [shaka-player](https://github.com/google/shaka-player) and it should be loaded before `DPlayer.min.js`.
+It requires the library [shaka-player](https://github.com/google/shaka-player) and it should be loaded before `NeoPlayer.min.js`.
 
 ```html
 <div id="dplayer"></div>
 <script src="shaka-player.compiled.js"></script>
-<script src="DPlayer.min.js"></script>
+<link rel="stylesheet" href="NeoPlayer.css">
+<script src="NeoPlayer.min.js"></script>
 ```
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     screenshot: true,
     video: {
@@ -558,7 +554,7 @@ const dp = new DPlayer({
         customType: {
             shakaDash: function (video, player) {
                 var src = video.src;
-                var playerShaka = new shaka.Player(video); // 将会修改 video.src
+                var playerShaka = new shaka.Player(video); // Updates video.src
                 playerShaka.load(src);
             },
         },
@@ -568,23 +564,24 @@ const dp = new DPlayer({
 
 ### FLV
 
-It requires the library [flv.js](https://github.com/Bilibili/flv.js) and it should be loaded before `DPlayer.min.js`.
+It requires the library [flv.js](https://github.com/Bilibili/flv.js) and it should be loaded before `NeoPlayer.min.js`.
 
-<DPlayer :options="{
+<NeoPlayer :options="{
     video: {
         url: 'https://api.dogecloud.com/player/get.flv?vcode=5ac682e6f8231991&userId=17&ext=.flv',
         type: 'flv'
     }
-}"></DPlayer>
+}"></NeoPlayer>
 
 ```html
 <div id="dplayer"></div>
 <script src="flv.min.js"></script>
-<script src="DPlayer.min.js"></script>
+<link rel="stylesheet" href="NeoPlayer.css">
+<script src="NeoPlayer.min.js"></script>
 ```
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'demo.flv',
@@ -607,7 +604,7 @@ console.log(dp.plugins.flv); // flv instance
 
 ```js
 // another way, use customType
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'demo.flv',
@@ -628,23 +625,24 @@ const dp = new DPlayer({
 
 ### WebTorrent
 
-It requires the library [webtorrent](https://github.com/webtorrent/webtorrent) and it should be loaded before `DPlayer.min.js`.
+It requires the library [webtorrent](https://github.com/webtorrent/webtorrent) and it should be loaded before `NeoPlayer.min.js`.
 
-<DPlayer :options="{
+<NeoPlayer :options="{
     video: {
         url: 'magnet:?xt=urn:btih:08ada5a7a6183aae1e09d831df6748d566095a10&dn=Sintel&tr=udp%3A%2F%2Fexplodie.org%3A6969&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Ftracker.empire-js.us%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=wss%3A%2F%2Ftracker.btorrent.xyz&tr=wss%3A%2F%2Ftracker.fastcast.nz&tr=wss%3A%2F%2Ftracker.openwebtorrent.com&ws=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2F&xs=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2Fsintel.torrent',
         type: 'webtorrent'
     }
-}"></DPlayer>
+}"></NeoPlayer>
 
 ```html
 <div id="dplayer"></div>
 <script src="webtorrent.min.js"></script>
-<script src="DPlayer.min.js"></script>
+<link rel="stylesheet" href="NeoPlayer.css">
+<script src="NeoPlayer.min.js"></script>
 ```
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'magnet:demo',
@@ -661,7 +659,7 @@ console.log(dp.plugins.webtorrent); // WebTorrent instance
 
 ```js
 // another way, use customType
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'magnet:demo',
@@ -691,12 +689,13 @@ const dp = new DPlayer({
 
 ### Work with other MSE library
 
-DPlayer can work with any MSE library via `customType` option.
+NeoPlayer can work with any MSE library via `customType` option.
 
 ```html
 <div id="dplayer"></div>
 <script src="https://cdn.jsdelivr.net/npm/cdnbye@latest"></script>
-<script src="DPlayer.min.js"></script>
+<link rel="stylesheet" href="NeoPlayer.css">
+<script src="NeoPlayer.min.js"></script>
 ```
 
 ```js
@@ -704,7 +703,7 @@ var type = 'normal';
 if (Hls.isSupported() && Hls.WEBRTC_SUPPORT) {
     type = 'customHls';
 }
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     video: {
         url: 'demo.m3u8',
@@ -729,20 +728,20 @@ const dp = new DPlayer({
 
 ## Live
 
-You can use DPlayer in live, but if you want live danmaku, you should prepare a WebSocket backend yourself.
+You can use NeoPlayer in live, but if you want live danmaku, you should prepare a WebSocket backend yourself.
 
-<DPlayer :options="{
+<NeoPlayer :options="{
     live: true,
     video: {
         url: 'https://api.dogecloud.com/player/get.m3u8?vcode=5ac682e6f8231991&userId=17&ext=.m3u8',
         type: 'hls'
     }
-}"></DPlayer>
+}"></NeoPlayer>
 
 Init player:
 
 ```js
-const dp = new DPlayer({
+const dp = new NeoPlayer({
     container: document.getElementById('dplayer'),
     live: true,
     danmaku: true,
