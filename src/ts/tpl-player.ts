@@ -29,13 +29,17 @@ function escAttr(s: unknown): string {
 export function tplPlayer(data: PlayerTplData): string {
     const { options, index, tran, icons } = data;
     const theme = escAttr(options.theme ?? '#b7daff');
-    const speeds = options.playbackSpeed ?? [0.5, 0.75, 1, 1.25, 1.5, 2];
+    const speeds = options.playbackSpeed ?? [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
 
     const speedTicks = speeds.map((v) => `<div class="dplayer-speed-slider-tick${v === 1 ? ' dplayer-speed-slider-tick-active' : ''}" data-speed="${v}"></div>`).join('');
 
-    const speedLabels = speeds.map((v) => `<button type="button" class="dplayer-speed-slider-label${v === 1 ? ' dplayer-speed-slider-label-active' : ''}" data-speed="${v}">${v}x</button>`).join('');
-
-    const speedMenuItems = speeds.map((v) => `<div class="dplayer-setting-speed-item" data-speed="${v}"><span class="dplayer-label">${v === 1 ? escText(tran('normal')) : v}</span></div>`).join('');
+    const speedMenuItems = speeds
+        .filter((v) => v >= 1)
+        .map(
+            (v) =>
+                `<button type="button" class="dplayer-setting-speed-item${v === 1 ? ' dplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`
+        )
+        .join('');
 
     const qualityHtml = options.video.quality
         ? `
@@ -224,21 +228,6 @@ export function tplPlayer(data: PlayerTplData): string {
         </span>
         <div class="dplayer-speed-wrap">
             <button type="button" aria-expanded="false" class="dplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
-            <div class="dplayer-speed-panel" inert>
-                <div class="dplayer-speed-panel-title">${escText(tran('speed'))}</div>
-                <div class="dplayer-speed-slider-wrap">
-                    <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-minus">−</button>
-                    <div class="dplayer-speed-slider-inner">
-                        <div class="dplayer-speed-slider-track">
-                            <div class="dplayer-speed-slider-filled"></div>
-                            <div class="dplayer-speed-slider-thumb"></div>
-                            ${speedTicks}
-                        </div>
-                    </div>
-                    <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-plus">+</button>
-                </div>
-                <div class="dplayer-speed-slider-labels">${speedLabels}</div>
-            </div>
         </div>
         ${liveBadge}
     </div>
@@ -261,7 +250,7 @@ export function tplPlayer(data: PlayerTplData): string {
                 <div class="dplayer-setting-origin-panel">
                     <div class="dplayer-setting-item dplayer-setting-speed">
                         <span class="dplayer-label">${escText(tran('speed'))}</span>
-                        <div class="dplayer-toggle">${icons.right}</div>
+                        <span class="dplayer-setting-speed-value">${escText(tran('normal'))}</span>
                     </div>
                     <div class="dplayer-setting-item dplayer-setting-loop">
                         <span class="dplayer-label">${escText(tran('loop'))}</span>
@@ -272,7 +261,29 @@ export function tplPlayer(data: PlayerTplData): string {
                     </div>
                     ${danmakuSettingsHtml}
                 </div>
-                <div class="dplayer-setting-speed-panel">${speedMenuItems}</div>
+                <div class="dplayer-setting-speed-panel">
+                    <div class="dplayer-setting-speed-header">
+                        <button type="button" class="dplayer-setting-speed-back" aria-label="${escAttr(tran('speed'))}">
+                            <span class="dplayer-setting-speed-back-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></span>
+                            <span class="dplayer-setting-speed-title">${escText(tran('speed'))}</span>
+                        </button>
+                        <span class="dplayer-setting-speed-current">1x</span>
+                    </div>
+                    <div class="dplayer-setting-speed-custom">
+                        <div class="dplayer-speed-slider-wrap">
+                            <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-minus" aria-label="Decrease speed">−</button>
+                            <div class="dplayer-speed-slider-inner">
+                                <div class="dplayer-speed-slider-track">
+                                    <div class="dplayer-speed-slider-filled"></div>
+                                    <div class="dplayer-speed-slider-thumb"></div>
+                                    ${speedTicks}
+                                </div>
+                            </div>
+                            <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-plus" aria-label="Increase speed">+</button>
+                        </div>
+                    </div>
+                    <div class="dplayer-setting-speed-list">${speedMenuItems}</div>
+                </div>
             </div>
         </div>
         <div class="dplayer-full">

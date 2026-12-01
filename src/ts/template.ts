@@ -55,16 +55,17 @@ class Template {
     unlimitDanmaku: HTMLElement | null = null;
     unlimitDanmakuToggle: HTMLInputElement | null = null;
     speed!: HTMLElement;
+    speedOriginValue!: HTMLElement;
+    speedBack!: HTMLElement;
+    speedCurrent!: HTMLElement;
     speedItem!: NodeListOf<HTMLElement>;
 
     // Speed panel / slider
     speedIndicator!: HTMLElement;
-    speedPanel!: HTMLElement;
     speedSliderTrack!: HTMLElement;
     speedSliderFilled!: HTMLElement;
     speedSliderThumb!: HTMLElement;
     speedSliderTicks!: NodeListOf<HTMLElement>;
-    speedSliderLabels!: NodeListOf<HTMLElement>;
     speedSliderBtnMinus!: HTMLElement;
     speedSliderBtnPlus!: HTMLElement;
 
@@ -183,6 +184,9 @@ class Template {
         this.unlimitDanmaku = q('.dplayer-setting-danunlimit');
         this.unlimitDanmakuToggle = q<HTMLInputElement>('.dplayer-danunlimit-setting-input');
         this.speed = q('.dplayer-setting-speed');
+        this.speedOriginValue = q('.dplayer-setting-speed-value');
+        this.speedBack = q('.dplayer-setting-speed-back');
+        this.speedCurrent = q('.dplayer-setting-speed-current');
         this.speedItem = this.container.querySelectorAll<HTMLElement>('.dplayer-setting-speed-item');
         this.danmakuOpacityBar = q('.dplayer-danmaku-bar-inner');
         this.danmakuOpacityBarWrap = q('.dplayer-danmaku-bar');
@@ -190,12 +194,10 @@ class Template {
         this.danmakuOpacityBox = q('.dplayer-setting-danmaku');
         this.dtime = q('.dplayer-dtime');
         this.speedIndicator = q('.dplayer-speed-indicator');
-        this.speedPanel = q('.dplayer-speed-panel');
         this.speedSliderTrack = q('.dplayer-speed-slider-track');
         this.speedSliderFilled = q('.dplayer-speed-slider-filled');
         this.speedSliderThumb = q('.dplayer-speed-slider-thumb');
         this.speedSliderTicks = this.container.querySelectorAll<HTMLElement>('.dplayer-speed-slider-tick');
-        this.speedSliderLabels = this.container.querySelectorAll<HTMLElement>('.dplayer-speed-slider-label');
         this.speedSliderBtnMinus = q('.dplayer-speed-slider-btn-minus');
         this.speedSliderBtnPlus = q('.dplayer-speed-slider-btn-plus');
         this.controller = q('.dplayer-controller');

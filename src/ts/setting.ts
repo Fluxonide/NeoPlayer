@@ -7,7 +7,6 @@ class Setting {
     showDanmaku: number;
     unlimitDanmaku: number;
     private speedValues: number[];
-    private speedPopupListeners?: AbortController;
     currentSpeed: number;
 
     constructor(player: NeoPlayerInstance) {
@@ -15,10 +14,9 @@ class Setting {
         this.loop = false;
         this.showDanmaku = 0;
         this.unlimitDanmaku = 0;
-        this.speedValues = player.options.playbackSpeed ?? [0.5, 0.75, 1, 1.25, 1.5, 2];
+        this.speedValues = player.options.playbackSpeed ?? [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
         this.currentSpeed = 1;
 
-        player.on('destroy', () => this.speedPopupListeners?.abort());
         this._initMask();
         this._initLoop();
         this._initShowDanmaku();
@@ -35,7 +33,6 @@ class Setting {
     private _initMask(): void {
         this.player.template.mask.addEventListener('click', () => {
             this.hide();
-            this.hideSpeedPanel();
         });
         this.player.template.settingButton.addEventListener('click', () => {
             this.show();
@@ -95,16 +92,19 @@ class Setting {
 
     private _initSpeedMenu(): void {
         this.player.template.speed.addEventListener('click', () => {
-            this.player.template.settingBox.classList.add('dplayer-setting-box-narrow');
             this.player.template.settingBox.classList.add('dplayer-setting-box-speed');
         });
 
+        this.player.template.speedBack?.addEventListener('click', (e: MouseEvent) => {
+            e.stopPropagation();
+            this.player.template.settingBox.classList.remove('dplayer-setting-box-speed');
+        });
+
         for (let i = 0; i < this.player.template.speedItem.length; i++) {
-            this.player.template.speedItem[i].addEventListener('click', () => {
+            this.player.template.speedItem[i].addEventListener('click', (e: MouseEvent) => {
+                e.stopPropagation();
                 const speedStr = (this.player.template.speedItem[i] as HTMLElement & { dataset: DOMStringMap }).dataset.speed ?? '1';
                 this.player.speed(parseFloat(speedStr));
-                this.updateSpeedPanelActive(parseFloat(speedStr));
-                this.hide();
             });
         }
 
@@ -115,13 +115,7 @@ class Setting {
             });
         }
 
-        if (this.player.template.speedPanel) {
-            this.player.template.speedPanel.addEventListener('click', (e: MouseEvent) => {
-                e.stopPropagation();
-            });
-        }
-
-        this.player.template.speedIndicator.parentElement?.addEventListener('keydown', (event) => {
+        this.player.template.speedIndicator?.parentElement?.addEventListener('keydown', (event) => {
             if (event.key === ' ') event.stopPropagation();
         });
 
@@ -213,16 +207,6 @@ class Setting {
                 stepSpeed(0.05);
             });
         }
-
-        // Label clicks to jump to a preset speed
-        for (let i = 0; i < this.player.template.speedSliderLabels.length; i++) {
-            this.player.template.speedSliderLabels[i].addEventListener('click', () => {
-                const speed = this.speedValues[i];
-                this.currentSpeed = speed;
-                this._updateSliderToSpeed(speed);
-                this.player.speed(speed);
-            });
-        }
     }
 
     private _initDanmakuOpacity(): void {
@@ -273,92 +257,45 @@ class Setting {
     hide(): void {
         this.player.template.settingBox.classList.remove('dplayer-setting-box-open');
         this.player.template.mask.classList.remove('dplayer-mask-show');
+        this.player.template.speedIndicator?.setAttribute('aria-expanded', 'false');
         setTimeout(() => {
-            this.player.template.settingBox.classList.remove('dplayer-setting-box-narrow');
             this.player.template.settingBox.classList.remove('dplayer-setting-box-speed');
         }, 300);
         this.player.controller.disableAutoHide = false;
     }
 
     show(): void {
-        this.hideSpeedPanel();
+        this.player.template.settingBox.classList.remove('dplayer-setting-box-speed');
         this.player.template.settingBox.classList.add('dplayer-setting-box-open');
         this.player.template.mask.classList.add('dplayer-mask-show');
+        this.player.template.speedIndicator?.setAttribute('aria-expanded', 'false');
         this.player.controller.disableAutoHide = true;
     }
 
     toggleSpeedPanel(): void {
-        if (this.player.template.speedPanel.classList.contains('dplayer-speed-panel-open')) {
-            this.hideSpeedPanel();
+        const isOpen = this.player.template.settingBox.classList.contains('dplayer-setting-box-open');
+        const isSpeed = this.player.template.settingBox.classList.contains('dplayer-setting-box-speed');
+        if (isOpen && isSpeed) {
+            this.hide();
         } else {
             this.showSpeedPanel();
         }
     }
 
     showSpeedPanel(): void {
-        if (this.speedPopupListeners) return;
-        if (this.player.template.settingBox.classList.contains('dplayer-setting-box-open')) this.hide();
         if (this.player.contextmenu.shown) this.player.contextmenu.hide();
         if (this.player.template.subtitlesBox?.classList.contains('dplayer-subtitles-box-open')) this.player.subtitles?.hide();
         if (this.player.template.controller.classList.contains('dplayer-controller-comment')) this.player.comment?.hide();
-        const { speedIndicator, speedPanel } = this.player.template;
-        const anchorCenter = speedIndicator.offsetLeft + speedIndicator.offsetWidth / 2;
-        speedPanel.style.setProperty('--speed-anchor-center', `${anchorCenter}px`);
-        speedPanel.inert = false;
-        speedPanel.classList.add('dplayer-speed-panel-open');
-        speedIndicator.setAttribute('aria-expanded', 'true');
+        this.player.template.settingBox.classList.add('dplayer-setting-box-speed');
+        this.player.template.settingBox.classList.add('dplayer-setting-box-open');
+        this.player.template.mask.classList.add('dplayer-mask-show');
+        this.player.template.speedIndicator?.setAttribute('aria-expanded', 'true');
         this.player.controller.disableAutoHide = true;
-
-        this.speedPopupListeners = new AbortController();
-        const options = { capture: true, signal: this.speedPopupListeners.signal };
-        const { videoWrap, controllerMask, mobilePlayButton } = this.player.template;
-        let pointerOnPlaybackSurface = false;
-        const dismissOutside = (event: Event) => {
-            const path = event.composedPath();
-            const onPlaybackSurface = path.includes(videoWrap) || path.includes(controllerMask) || path.includes(mobilePlayButton);
-            if (event.type === 'pointerdown') {
-                pointerOnPlaybackSurface = onPlaybackSurface;
-                // Keep listening until the click so the dismissal tap cannot toggle playback.
-                if (onPlaybackSurface) return;
-            }
-            if (path.includes(speedPanel) || path.includes(speedIndicator)) return;
-            if (event.type === 'focusin' && pointerOnPlaybackSurface) return;
-            if (event.type === 'click' && onPlaybackSurface) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-            this.hideSpeedPanel();
-        };
-        const doc = speedPanel.ownerDocument;
-        for (const event of ['pointerdown', 'click', 'focusin']) {
-            doc.addEventListener(event, dismissOutside, options);
-        }
-        doc.addEventListener('pointercancel', () => {
-            pointerOnPlaybackSurface = false;
-        }, options);
-        doc.addEventListener('contextmenu', () => this.hideSpeedPanel(), options);
-        doc.defaultView?.addEventListener('blur', () => this.hideSpeedPanel(), { signal: options.signal });
-        doc.addEventListener('keydown', (event) => {
-            pointerOnPlaybackSurface = false;
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                event.stopPropagation();
-                this.hideSpeedPanel();
-                speedIndicator.focus({ preventScroll: true });
-            }
-        }, options);
     }
 
     hideSpeedPanel(): void {
-        if (!this.speedPopupListeners) return;
-        this.speedPopupListeners.abort();
-        this.speedPopupListeners = undefined;
-        this.player.template.speedPanel.inert = true;
-        this.player.template.speedPanel.classList.remove('dplayer-speed-panel-open');
-        this.player.template.speedIndicator.setAttribute('aria-expanded', 'false');
-        this.player.controller.disableAutoHide = false;
-        if (!utils.isMobile && !this.player.paused && !this.player.container.classList.contains('dplayer-hide-controller')) {
-            this.player.controller.setAutoHide();
+        if (this.player.template.settingBox.classList.contains('dplayer-setting-box-speed')) {
+            this.hide();
         }
     }
 
@@ -435,8 +372,16 @@ class Setting {
             this.player.template.speedSliderTicks[i].classList.toggle('dplayer-speed-slider-tick-active', tickSpeed === rounded);
         }
 
-        for (let i = 0; i < this.player.template.speedSliderLabels.length; i++) {
-            this.player.template.speedSliderLabels[i].classList.toggle('dplayer-speed-slider-label-active', this.speedValues[i] === rounded);
+        for (let i = 0; i < this.player.template.speedItem.length; i++) {
+            const itemSpeed = parseFloat((this.player.template.speedItem[i] as HTMLElement & { dataset: DOMStringMap }).dataset.speed ?? '1');
+            this.player.template.speedItem[i].classList.toggle('dplayer-setting-speed-item-active', itemSpeed === rounded);
+        }
+
+        if (this.player.template.speedCurrent) {
+            this.player.template.speedCurrent.innerText = `${rounded}x`;
+        }
+        if (this.player.template.speedOriginValue) {
+            this.player.template.speedOriginValue.innerText = rounded === 1 ? this.player.tran('normal') : `${rounded}x`;
         }
     }
 }

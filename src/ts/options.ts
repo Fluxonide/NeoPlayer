@@ -17,7 +17,7 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
         globalHotkey: true,
         preload: 'metadata',
         volume: 1,
-        playbackSpeed: [0.5, 0.75, 1, 1.25, 1.5, 2],
+        playbackSpeed: [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2],
         apiBackend: defaultApiBackend,
         video: {} as NeoPlayerOptions['video'],
         contextmenu: [],
