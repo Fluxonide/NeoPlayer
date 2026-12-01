@@ -1,91 +1,44 @@
 <template>
-<div class="dplayer-wrap">
-    <div class="dplayer" ref="dplayer"><button class="load" v-on:click="load">Load demo</button></div>
-</div>
+    <div class="dplayer-wrap">
+        <div class="dplayer" ref="player">
+            <button v-if="!immediate" class="load" @click="load">Load demo</button>
+        </div>
+    </div>
 </template>
+
 <script>
+import '../../../dist/NeoPlayer.css';
+
 export default {
     props: {
-        immediate: {
-            type: Boolean,
-            default: false,
-        },
-        options: {
-            type: Object,
-            default: () => ({
-                autoplay: false,
-                theme: '#FADFA3',
-                loop: true,
-                lang: 'en',
-                hotkey: true,
-                preload: 'auto',
-                logo: 'https://i.loli.net/2019/06/06/5cf8c5d94521136430.png',
-                volume: 0.7,
-                mutex: true,
-                screenshot: true,
-                subtitle: {
-                    url: 'https://s-sh-17-dplayercdn.oss.dogecdn.com/hikarunara.vtt',
-                    type: 'webvtt',
-                    fontSize: '20px',
-                    bottom: '10%',
-                    color: '#FADFA3'
-                },
-                video: {
-                    url: 'https://api.dogecloud.com/player/get.mp4?vcode=5ac682e6f8231991&userId=17&ext=.mp4',
-                    pic: 'https://i.loli.net/2019/06/06/5cf8c5d9c57b510947.png',
-                    thumbnails: 'https://i.loli.net/2019/06/06/5cf8c5d9cec8510758.jpg',
-                    type: 'auto'
-                },
-                danmaku: {
-                    id: '9E2E3368B56CDBB4',
-                    api: 'https://api.prprpr.me/dplayer/',
-                    token: 'tokendemo',
-                    user: 'DIYgod',
-                    addition: ['https://s-sh-17-dplayercdn.oss.dogecdn.com/1678963.json']
-                },
-                contextmenu: [
-                    {
-                        text: 'custom1',
-                        link: 'https://github.com/DIYgod/DPlayer'
-                    },
-                    {
-                        text: 'custom2',
-                        click: (player) => {
-                            console.log(player);
-                        }
-                    }
-                ],
-                highlight: [
-                    {
-                        time: 20,
-                        text: '20 seconds'
-                    },
-                    {
-                        time: 120,
-                        text: '2 minutes'
-                    }
-                ]
-            })
-        },
+        immediate: { type: Boolean, default: false },
+        options: { type: Object, default: null },
     },
     methods: {
         async load() {
+            const container = this.$refs.player;
+            if (!container || this.player) return;
+
             const { default: NeoPlayer } = await import('../../../dist/NeoPlayer.esm.js');
-            const container = this.$refs.dplayer;
-            if (container && !this.dplayer) {
-                this.dplayer = new NeoPlayer({ ...this.options, container });
-            }
-        }
+            const defaults = {
+                lang: 'en',
+                theme: '#dafa75',
+                screenshot: true,
+                hotkey: true,
+                video: {
+                    url: this.$withBase('/neoplayer-demo.mp4'),
+                    pic: this.$withBase('/neoplayer-demo-poster.jpg'),
+                    type: 'normal',
+                },
+            };
+            this.player = new NeoPlayer({ ...defaults, ...this.options, container });
+        },
     },
-    mounted: function () {
-        if (this.immediate) {
-            this.load();
-        }
+    mounted() {
+        if (this.immediate) this.load();
     },
-    beforeDestroy: function () {
-        this.dplayer && this.dplayer.destroy();
-    }
-}
+    beforeDestroy() {
+        if (this.player) this.player.destroy();
+    },
+};
 </script>
-<style>
-</style>

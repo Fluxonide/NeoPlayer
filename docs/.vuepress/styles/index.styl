@@ -1,48 +1,668 @@
-.navbar .home-link .site-name {
-    color: #F5712C;
-}
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap')
 
-.page .custom-block.tip {
-    border-color: #F5712C;
-}
+:root
+  --paper #f4f0e8
+  --sidebar #ede7dc
+  --surface #fffdf8
+  --ink #141414
+  --muted #55524d
+  --line #171717
+  --yellow #ffdb54
+  --purple #a39eff
+  --green #55dca4
+  --pink #ff8dbc
+  --code #232323
 
-.icon.outbound {
-    display: none;
-}
+:root[data-theme='dark']
+  --paper #171819
+  --sidebar #202123
+  --surface #252628
+  --ink #f5f2ea
+  --muted #b8b5af
+  --line #f5f2ea
+  --yellow #eac64a
+  --purple #aaa5ff
+  --green #55dca4
+  --pink #ef81ae
+  --code #101112
 
-a {
-  word-break: break-all;
-}
+html, body, #app
+  background var(--paper)
+  color var(--ink)
+  font-family Inter, Arial, sans-serif
 
-#指南 {
-    display: none;
-}
+p, li
+  color var(--muted)
 
-#guide {
-    display: none;
-}
+h1, h2, h3, h4
+  color var(--ink)
+  letter-spacing -.055em
 
-#app .global-ui .sw-update-popup {
-    border: 1px solid #F5712C;
-}
+.navbar
+  background var(--paper)
+  border-bottom 2px solid var(--line)
+  box-shadow none
+  height 3.4rem
+  padding-left 1.2rem
 
-.routes .sidebar-group-items > li > .sidebar-sub-headers > .sidebar-sub-header > a {
-    color: $accentColor;
-}
+.navbar .site-name
+  font-family 'Archivo Black', Inter, sans-serif
+  font-size .94rem
+  letter-spacing -.04em
+  color var(--ink) !important
 
-#dplayer {
-    margin-top: -1.5rem;
-    margin-bottom: 1rem;
-}
+.navbar .logo
+  height 1.8rem
 
-.hero .description {
-    display: none;
-}
+.navbar .links, .navbar .nav-links
+  background var(--paper) !important
+  padding-right 4.8rem
 
-.hero .action {
-    display: none;
-}
+.navbar .links a, .navbar .nav-links a
+  color var(--ink) !important
+  font-size .85rem
+  font-weight 800
 
-.hero.custom .action {
-    display: block;
-}
+.navbar .links a:hover, .navbar .links a.router-link-active
+  color var(--ink)
+  text-decoration underline
+  text-underline-offset 4px
+
+.theme-toggle
+  position fixed
+  z-index 25
+  top .65rem
+  right 1.05rem
+  width 2.2rem
+  height 2.2rem
+  padding 0
+  border 2px solid var(--line)
+  border-radius 4px
+  background var(--surface)
+  color var(--ink)
+  box-shadow 2px 2px 0 var(--line)
+  font-size 1.3rem
+  line-height 1
+  cursor pointer
+
+.theme-toggle:hover
+  background var(--yellow)
+  color #141414
+
+.sidebar
+  background var(--sidebar)
+  border-right 2px solid var(--line)
+
+.sidebar a, .sidebar .sidebar-link
+  color var(--ink)
+
+.sidebar a:hover, .sidebar a.active
+  color var(--ink)
+  font-weight 800
+
+.page
+  background var(--paper)
+
+.page .theme-default-content
+  max-width 920px
+  padding-top 2.8rem
+
+.theme-default-content h1
+  font-family 'Archivo Black', Inter, sans-serif
+  font-size clamp(2.4rem, 5vw, 4rem)
+  text-transform uppercase
+
+.theme-default-content h2
+  border-bottom 2px solid var(--line)
+  padding-bottom .5rem
+  margin-top 2.7rem
+  font-weight 900
+
+.theme-default-content a
+  color var(--ink)
+  text-decoration underline
+  text-decoration-color var(--yellow)
+  text-decoration-thickness 3px
+  text-underline-offset 3px
+
+.theme-default-content table
+  display table
+  width 100%
+  border 2px solid var(--line)
+  background var(--surface)
+
+.theme-default-content tr, .theme-default-content th, .theme-default-content td
+  border-color var(--line)
+
+.theme-default-content tr:nth-child(2n)
+  background var(--sidebar)
+
+.theme-default-content pre, .theme-default-content div[class*='language-']
+  background var(--code)
+  border 2px solid var(--line)
+  border-radius 4px
+  box-shadow 4px 4px 0 var(--line)
+
+.theme-default-content div[class*='language-'] pre
+  background transparent
+  border 0
+  border-radius 0
+  box-shadow none
+
+.theme-default-content :not(pre) > code
+  background var(--yellow)
+  color #141414
+
+.page-nav .inner, .page-edit
+  border-color var(--line)
+
+main.home
+  max-width none !important
+  width auto !important
+  margin 3.4rem 0 0 246px !important
+  padding 0 !important
+
+.home .hero, .home .features
+  display none
+
+.home .theme-default-content
+  max-width none
+  padding 0 !important
+
+.home .footer
+  margin 0
+  padding 2rem
+  border-top 2px solid var(--line)
+  color var(--muted)
+
+.dashboard-sidebar
+  position fixed
+  top 3.4rem
+  bottom 0
+  left 0
+  z-index 10
+  display flex
+  flex-direction column
+  width 246px
+  box-sizing border-box
+  padding 1.15rem .75rem .75rem
+  background var(--sidebar)
+  border-right 2px solid var(--line)
+  overflow-y auto
+
+.sidebar-brand
+  display none
+
+.sidebar-group-label, .section-kicker, .dashboard-topline, .hero-kicker, .feature-number, .install-command small, .hero-stats small, .hero-stats em, .stage-top, .stage-bottom, .topline-status, .stage-sticker
+  font-family 'Space Mono', monospace
+  font-weight 700
+  letter-spacing .055em
+
+.sidebar-group-label
+  margin 1rem .65rem .5rem
+  color var(--muted)
+  font-size .65rem
+
+.dashboard-sidebar .sidebar-link
+  display flex
+  align-items center
+  gap .7rem
+  padding .6rem .65rem
+  color var(--ink)
+  font-size .85rem
+  font-weight 700
+  text-decoration none
+  border-radius 3px
+
+.dashboard-sidebar .sidebar-link:hover, .dashboard-sidebar .sidebar-link.active
+  color var(--paper)
+  background var(--line)
+  text-decoration none
+
+.dashboard-sidebar .sidebar-link b
+  margin-left auto
+  font-family 'Space Mono', monospace
+  font-size .65rem
+
+.dashboard-sidebar .sidebar-link > span:first-child
+  display grid
+  place-items center
+  width 1.25rem
+  height 1.25rem
+  font-size 1.05rem
+
+.dashboard-sidebar .sidebar-link .sidebar-icon
+  border 1.5px solid #141414
+  border-radius 3px
+  color #141414
+  font-size .75rem !important
+
+.sidebar-icon.purple, .feature-symbol.purple
+  background var(--purple)
+.sidebar-icon.yellow, .feature-symbol.yellow
+  background var(--yellow)
+.sidebar-icon.green, .feature-symbol.green
+  background var(--green)
+.sidebar-icon.pink, .feature-symbol.pink
+  background var(--pink)
+
+.sidebar-bottom
+  display grid
+  gap .3rem
+  margin-top auto
+  padding-top 1rem
+  border-top 2px solid var(--line)
+
+.sidebar-bottom a
+  padding .65rem
+  color var(--ink)
+  font-size .84rem
+  font-weight 800
+  text-decoration none
+
+.sidebar-bottom a:first-child
+  border 2px solid var(--line)
+  border-radius 4px
+  background var(--yellow)
+  color #141414
+  box-shadow 2px 2px 0 var(--line)
+
+.dashboard-topline
+  display flex
+  align-items center
+  justify-content space-between
+  gap 1rem
+  min-height 2.5rem
+  padding 0 2.5rem
+  border-bottom 2px solid var(--line)
+  font-size .66rem
+
+.dashboard-topline i, .hero-kicker i, .topline-status i, .stage-bottom i
+  display inline-block
+  width .4rem
+  height .4rem
+  margin 0 .45rem
+  border: 1px solid #141414
+  border-radius 50%
+  background var(--green)
+  vertical-align middle
+
+.dashboard-topline kbd, .demo-section kbd
+  border 1.5px solid var(--line)
+  border-radius 3px
+  background var(--surface)
+  color var(--ink)
+  padding .1rem .24rem
+  font-family 'Space Mono', monospace
+  font-size .7rem
+
+.topline-status
+  color var(--ink)
+
+.dashboard-hero
+  display grid
+  grid-template-columns minmax(0, 1.05fr) minmax(0, .95fr)
+  gap 2.5rem
+  padding 2.5rem
+  border-bottom 2px solid var(--line)
+
+.hero-copy
+  min-width 0
+
+.hero-kicker
+  margin-bottom 1.1rem
+  font-size .7rem
+
+.hero-kicker i
+  margin-left 0
+
+.dashboard-hero h1
+  margin 0
+  font-family 'Archivo Black', Inter, sans-serif
+  font-size clamp(4rem, 6.6vw, 7.5rem)
+  line-height .82
+  letter-spacing -.085em
+  color var(--ink)
+
+.dashboard-hero h1 span
+  display inline-block
+  padding .02em .08em .09em
+  margin-left -.08em
+  background var(--yellow)
+  border 2px solid var(--line)
+  color #141414
+  box-shadow 4px 4px 0 var(--line)
+  transform rotate(-2deg)
+
+.hero-tagline
+  margin 1.6rem 0 .3rem
+  color var(--ink)
+  font-size 1.1rem
+  font-weight 900
+
+.hero-description
+  max-width 34rem
+  margin .3rem 0 1.3rem
+  font-size .96rem
+  line-height 1.55
+
+.hero-actions
+  display flex
+  flex-wrap wrap
+  gap .7rem
+
+.hero-actions a
+  display flex
+  justify-content space-between
+  align-items center
+  min-width 9.5rem
+  padding .75rem .9rem
+  border 2px solid var(--line)
+  border-radius 4px
+  box-shadow 3px 3px 0 var(--line)
+  font-size .82rem
+  font-weight 900
+  text-decoration none
+
+.hero-actions a:hover
+  transform translate(-2px, -2px)
+  box-shadow 5px 5px 0 var(--line)
+
+.button-primary
+  background var(--yellow)
+  color #141414 !important
+
+.button-secondary
+  background var(--surface)
+  color var(--ink) !important
+
+.hero-stats
+  display grid
+  grid-template-columns repeat(3, 1fr)
+  margin-top 1.6rem
+  border-top 2px solid var(--line)
+  border-bottom 2px solid var(--line)
+
+.hero-stats div
+  display flex
+  flex-direction column
+  padding .65rem .8rem .75rem
+
+.hero-stats div:first-child
+  padding-left 0
+
+.hero-stats div + div
+  border-left 2px solid var(--line)
+
+.hero-stats small, .hero-stats em
+  color var(--muted)
+  font-size .61rem
+  font-style normal
+
+.hero-stats strong
+  color var(--ink)
+  font-family 'Archivo Black', Inter, sans-serif
+  font-size 2.3rem
+  line-height 1.1
+  letter-spacing -.065em
+
+.hero-stats strong span
+  font-size .55em
+
+.hero-stage
+  display flex
+  flex-direction column
+  min-height 32rem
+  padding 1rem
+  border 2px solid var(--line)
+  border-radius 8px
+  background var(--yellow)
+  box-shadow 7px 7px 0 var(--line)
+  color #141414
+  background-image repeating-linear-gradient(135deg, transparent 0, transparent 15px, rgba(20,20,20,.07) 16px, transparent 18px)
+
+.stage-top, .stage-bottom
+  display flex
+  justify-content space-between
+  font-size .67rem
+
+.stage-image
+  position relative
+  display flex
+  align-items center
+  flex 1
+  min-height 0
+  padding .9rem 0
+
+.stage-image img
+  width 100%
+  border 2px solid #141414
+  border-radius 5px
+  box-shadow 5px 5px 0 #141414
+
+.stage-sticker
+  position absolute
+  right -.4rem
+  top 1.5rem
+  padding .7rem
+  border 2px solid #141414
+  border-radius 5px
+  background var(--surface)
+  color var(--ink)
+  box-shadow 3px 3px 0 #141414
+  font-size .7rem
+  line-height 1.25
+  transform rotate(7deg)
+
+.dashboard-section
+  padding 3rem 2.5rem
+  border-bottom 2px solid var(--line)
+
+.section-header
+  display flex
+  justify-content space-between
+  align-items end
+  gap 2rem
+  margin-bottom 1.4rem
+
+.section-kicker
+  color var(--muted)
+  font-size .7rem
+
+.section-header h2, .install-panel h2
+  margin .5rem 0 0
+  font-family 'Archivo Black', Inter, sans-serif
+  font-size clamp(2.3rem, 4vw, 4rem)
+  line-height .99
+  letter-spacing -.065em
+
+.section-header p
+  max-width 17rem
+  margin 0
+  font-size .95rem
+
+.feature-grid
+  display grid
+  grid-template-columns repeat(4, minmax(0, 1fr))
+  gap .75rem
+
+.feature-card
+  position relative
+  display flex
+  flex-direction column
+  min-height 12rem
+  padding 1rem
+  border 2px solid var(--line)
+  border-radius 5px
+  background var(--surface)
+  color var(--ink)
+  text-decoration none !important
+  box-shadow 3px 3px 0 var(--line)
+
+.feature-card:hover
+  transform translate(-2px, -2px)
+  box-shadow 5px 5px 0 var(--line)
+
+.feature-number
+  color var(--muted)
+  font-size .62rem
+
+.feature-symbol
+  display grid
+  place-items center
+  width 2.2rem
+  height 2.2rem
+  margin .9rem 0 .4rem
+  border 2px solid #141414
+  border-radius 4px
+  color #141414
+  font-size 1.2rem
+
+.feature-card h3
+  margin 0 0 .35rem
+  font-size 1rem
+  font-weight 900
+  letter-spacing -.035em
+
+.feature-card p
+  margin 0
+  padding-right .5rem
+  font-size .82rem
+  line-height 1.45
+
+.feature-arrow
+  position absolute
+  right .9rem
+  top .8rem
+  font-weight 900
+
+.install-panel
+  display flex
+  justify-content space-between
+  align-items center
+  gap 2rem
+  padding 2.5rem
+  border-bottom 2px solid var(--line)
+  background var(--purple)
+  color #141414
+
+.install-panel h2
+  color #141414
+
+.install-panel a
+  display inline-block
+  margin-top 1rem
+  color #141414
+  font-weight 900
+
+.install-command
+  display grid
+  grid-template-columns 1fr auto
+  gap .8rem
+  min-width 0
+  width 25rem
+  max-width 100%
+  box-sizing border-box
+  padding 1rem
+  border 2px solid #141414
+  border-radius 4px
+  background #202020
+  color #fff
+  box-shadow 4px 4px 0 #141414
+
+.install-command small
+  grid-column 1 / -1
+  color #bdbdbd
+  font-size .65rem
+
+.install-command code
+  color #fff
+  font-size .95rem
+
+.install-command span
+  color #f5d761
+  font-family 'Space Mono', monospace
+
+.demo-section .dplayer-wrap
+  margin-top 1rem
+
+.dplayer-wrap
+  border 2px solid var(--line)
+  border-radius 6px
+  overflow hidden
+  background #080a10
+  box-shadow 5px 5px 0 var(--line)
+
+.dplayer-wrap .dplayer
+  width 100%
+
+.dplayer-wrap .dplayer-video-wrap
+  aspect-ratio 16 / 9
+
+.dplayer-wrap .load
+  padding 1rem
+  border 0
+  background var(--yellow)
+  color #141414
+  cursor pointer
+
+@media (max-width: 1180px)
+  .dashboard-hero
+    grid-template-columns 1fr
+  .hero-stage
+    min-height 25rem
+  .feature-grid
+    grid-template-columns repeat(2, minmax(0, 1fr))
+
+@media (max-width: 719px)
+  main.home
+    margin-left 0 !important
+  .dashboard-sidebar
+    display none
+  .dashboard-topline
+    padding 0 1.2rem
+  .topline-shortcuts
+    display none
+  .dashboard-hero, .dashboard-section, .install-panel
+    padding 1.5rem 1.2rem
+  .dashboard-hero
+    gap 2rem
+  .dashboard-hero h1
+    font-size clamp(4rem, 17vw, 6rem)
+  .hero-stage
+    min-height 19rem
+  .hero-stats strong
+    font-size 1.7rem
+  .feature-grid
+    grid-template-columns 1fr 1fr
+  .feature-card
+    min-height 13rem
+  .section-header
+    display block
+  .section-header p
+    margin-top .8rem
+  .install-panel
+    flex-direction column
+    align-items stretch
+  .theme-default-content table
+    display block
+    overflow-x auto
+  .page .theme-default-content
+    padding 2rem 1.25rem
+  .theme-default-content div[class*='language-']
+    margin 1rem 0
+    border-radius 4px
+
+@media (max-width: 460px)
+  .feature-grid
+    grid-template-columns 1fr
+  .hero-stats small, .hero-stats em
+    font-size .53rem
+  .hero-stats div
+    padding .6rem .35rem
+  .stage-sticker
+    font-size .55rem
+
+@media (prefers-reduced-motion: reduce)
+  .hero-actions a, .feature-card
+    transition none

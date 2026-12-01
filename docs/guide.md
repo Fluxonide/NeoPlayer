@@ -1,28 +1,13 @@
 ---
 sidebar: auto
+permalink: /guide/
 ---
+
+<ThemeToggle />
 
 # Guide
 
-# NeoPlayer
-
-🪩 Who said video players had to be boring?
-
-<NeoPlayer :immediate="true"></NeoPlayer>
-
-&nbsp;
-
-## Special Thanks
-
-### Sponsors
-
-&nbsp;
-
-<div>
-<a href="https://www.dogecloud.com/?ref=dplayer" target="_blank">
-    <img height="60px" src="https://player.dogecloud.com/img/logo_with_product3.png">
-</a>
-</div>
+Get a NeoPlayer instance on the page, then add the controls and media features you need.
 
 ## Installation
 
@@ -30,761 +15,167 @@ sidebar: auto
 npm install neoplayer
 ```
 
-## Quick Start
+## Quick start
 
-At first, let's initialize a simplest NeoPlayer
-
-Load NeoPlayer files
+Add a container to your page. Import NeoPlayer and its stylesheet in your application code.
 
 ```html
-<div id="dplayer"></div>
-<link rel="stylesheet" href="NeoPlayer.css">
-<script src="NeoPlayer.min.js"></script>
+<div id="player"></div>
 ```
 
-Or work with module bundler:
-
-```js
+```ts
 import NeoPlayer from 'neoplayer';
+import 'neoplayer/dist/NeoPlayer.css';
 
-const dp = new NeoPlayer(options);
-```
+const container = document.getElementById('player');
 
-Initialization in js:
-
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    screenshot: true,
-    video: {
-        url: 'demo.mp4',
-        pic: 'demo.jpg',
-        thumbnails: 'thumbnails.jpg',
-    },
-    subtitle: {
-        url: 'webvtt.vtt',
-    },
-    danmaku: {
-        id: 'demo',
-        api: 'https://api.prprpr.me/dplayer/',
-    },
-});
-```
-
-## Options
-
-You can custom your player instance by those options
-
-| Name                 | Default                            | Description                                                                                                                                                |
-| -------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| container            | document.querySelector('.dplayer') | player container                                                                                                                                           |
-| live                 | false                              | enable live mode, see [#live](#live)                                                                                                                       |
-| autoplay             | false                              | video autoplay                                                                                                                                             |
-| theme                | '#b7daff'                          | main color                                                                                                                                                 |
-| loop                 | false                              | video loop                                                                                                                                                 |
-| lang                 | navigator.language.toLowerCase()   | values: 'en', 'zh-cn', 'zh-tw'                                                                                                                             |
-| screenshot           | false                              | enable screenshot, if true, video and video poster must enable Cross-Origin                                                                                |
-| airplay              | false                              | enable airplay in Safari                                                                                                                                   |
-| chromecast           | false                              | enable Chromecast                                                                                                                                          |
-| hotkey               | true                               | enable hotkey, support FF, FR, volume control, play & pause                                                                                                |
-| preload              | 'auto'                             | values: 'none', 'metadata', 'auto'                                                                                                                         |
-| volume               | 0.7                                | default volume, notice that player will remember user setting, default volume will not work after user set volume themselves                               |
-| playbackSpeed        | [0.5, 0.75, 1, 1.25, 1.5, 2]       | optional playback speed, or or you can set a custom one                                                                                                    |
-| logo                 | -                                  | showing logo in the top left corner, you can adjust its size and position by CSS                                                                           |
-| apiBackend           | -                                  | getting and sending danmaku in your way, see [#live](#live)                                                                                                |
-| preventClickToggle   | false                              | prevent toggle video play/pause status when click player                                                                                                   |
-| video                | -                                  | video info                                                                                                                                                 |
-| video.quality        | -                                  | see [#Quality switching](#quality-switching)                                                                                                               |
-| video.defaultQuality | -                                  | see [#Quality switching](#quality-switching)                                                                                                               |
-| video.url            | -                                  | video url                                                                                                                                                  |
-| video.pic            | -                                  | video poster                                                                                                                                               |
-| video.thumbnails     | -                                  | video thumbnails, generated by [DPlayer-thumbnails](https://github.com/Fluxonide/DPlayer-thumbnails)                                                       |
-| video.type           | 'auto'                             | values: 'auto', 'hls', 'flv', 'dash', 'webtorrent', 'normal' or other custom type, see [#MSE support](#mse-support)                                        |
-| video.customType     | -                                  | custom video type, see [#MSE support](#mse-support)                                                                                                        |
-| subtitle             | -                                  | external subtitle                                                                                                                                          |
-| subtitle.url         | `required`                         | subtitle url                                                                                                                                               |
-| subtitle.type        | 'webvtt'                           | subtitle type, values: 'webvtt', 'ass', but only webvtt is supported for now                                                                               |
-| subtitle.fontSize    | '20px'                             | subtitle font size                                                                                                                                         |
-| subtitle.bottom      | '40px'                             | the distance between the subtitle and player bottom, values like: '10px' '10%'                                                                             |
-| subtitle.color       | '#fff'                             | subtitle color                                                                                                                                             |
-| danmaku              | -                                  | showing danmaku                                                                                                                                            |
-| danmaku.id           | `required`                         | danmaku pool id, it must be unique                                                                                                                         |
-| danmaku.api          | `required`                         | see [#Danmaku API](#danmaku-api)                                                                                                                           |
-| danmaku.token        | -                                  | back end verification token                                                                                                                                |
-| danmaku.maximum      | -                                  | danmaku maximum quantity                                                                                                                                   |
-| danmaku.addition     | -                                  | additional danmaku, see [#bilibili danmaku](#bilibili-danmaku)                                                                                             |
-| danmaku.user         | 'Fluxonide'                           | danmaku user name                                                                                                                                          |
-| danmaku.bottom       | -                                  | values like: '10px' '10%', the distance between the danmaku bottom and player bottom, in order to prevent warding off subtitle                             |
-| danmaku.unlimited    | false                              | display all danmaku even though danmaku overlap, notice that player will remember user setting, default setting will not work after user set it themselves |
-| danmaku.speedRate    | 1                                  | danmaku speed multiplier, the larger the faster                                                                                                            |
-| contextmenu          | []                                 | custom contextmenu                                                                                                                                         |
-| highlight            | []                                 | custom time markers upon progress bar                                                                                                                      |
-| mutex                | true                               | prevent to play multiple player at the same time, pause other players when this player start play                                                          |
-
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    autoplay: false,
-    theme: '#FADFA3',
-    loop: true,
-    lang: 'zh-cn',
-    screenshot: true,
-    hotkey: true,
-    preload: 'auto',
-    logo: 'logo.png',
-    volume: 0.7,
-    mutex: true,
-    video: {
-        url: 'dplayer.mp4',
-        pic: 'dplayer.png',
-        thumbnails: 'thumbnails.jpg',
-        type: 'auto',
-    },
-    subtitle: {
-        url: 'dplayer.vtt',
-        type: 'webvtt',
-        fontSize: '25px',
-        bottom: '10%',
-        color: '#b7daff',
-    },
-    danmaku: {
-        id: '9E2E3368B56CDBB4',
-        api: 'https://api.prprpr.me/dplayer/',
-        token: 'tokendemo',
-        maximum: 1000,
-        addition: ['https://api.prprpr.me/dplayer/v3/bilibili?aid=4157142'],
-        user: 'DIYgod',
-        bottom: '15%',
-        unlimited: true,
-        speedRate: 0.5,
-    },
-    contextmenu: [
-        {
-            text: 'custom1',
-            link: 'https://github.com/DIYgod/DPlayer',
+if (container) {
+    const player = new NeoPlayer({
+        container,
+        video: {
+            url: '/movie.mp4',
+            type: 'normal',
         },
-        {
-            text: 'custom2',
-            click: (player) => {
-                console.log(player);
-            },
-        },
-    ],
-    highlight: [
-        {
-            text: 'marker for 20s',
-            time: 20,
-        },
-        {
-            text: 'marker for 2mins',
-            time: 120,
-        },
-    ],
-});
-```
-
-## API
-
--   `dp.play()`: play video
-
--   `dp.pause()`: pause video
-
--   `dp.seek(time: number)`: seek to specified time
-
-    ```js
-    dp.seek(100);
-    ```
-
--   `dp.toggle()`: toggle between play and pause
-
--   `dp.on(event: string, handler: function)`: bind video and player events, [see more details](https://dplayer.Fluxonide.dev/guide.html#event-binding)
-
--   `dp.switchVideo(video, danmaku)`: switch to a new video
-
-    ```js
-    dp.switchVideo(
-        {
-            url: 'second.mp4',
-            pic: 'second.png',
-            thumbnails: 'second.jpg',
-        },
-        {
-            id: 'test',
-            api: 'https://api.prprpr.me/dplayer/',
-            maximum: 3000,
-            user: 'DIYgod',
-        }
-    );
-    ```
-
--   `dp.notice(text: string, time: number, opacity: number)`: show message, the unit of time is millisecond, the default of time is 2000, the default of opacity is 0.8
-
-    ```js
-    dp.notice('Amazing player', 2000, 0.8);
-    ```
-
--   `dp.switchQuality(index: number)`: switch quality
-
--   `dp.destroy()`: destroy player
-
--   `dp.speed(rate: number)`: set video speed
-
--   `dp.volume(percentage: number, nostorage: boolean, nonotice: boolean)`: set video volume
-
-    ```js
-    dp.volume(0.1, true, false);
-    ```
-
--   `dp.video`: native video
-
--   `dp.video.currentTime`: returns the current playback position
-
--   `dp.video.duration`: returns video total time
-
--   `dp.video.paused`: returns whether the video paused
-
--   most [native api](http://www.w3schools.com/tags/ref_av_dom.asp) are supported
-
--   `dp.danmaku`
-
--   `dp.danmaku.send(danmaku, callback: function)`: submit a new danmaku to back end
-
-    ```js
-    dp.danmaku.send(
-        {
-            text: 'dplayer is amazing',
-            color: '#b7daff',
-            type: 'right', // should be `top` `bottom` or `right`
-        },
-        function () {
-            console.log('success');
-        }
-    );
-    ```
-
--   `dp.danmaku.draw(danmaku)`: draw a new danmaku to player in real time
-
-    ```js
-    dp.danmaku.draw({
-        text: 'DIYgod is amazing',
-        color: '#fff',
-        type: 'top',
     });
-    ```
+}
+```
 
--   `dp.danmaku.opacity(percentage: number)`: set danmaku opacity, opacity should between 0 and 1
+Give the container a width. NeoPlayer fills that width and keeps the video's aspect ratio.
 
-    ```js
-    dp.danmaku.opacity(0.5);
-    ```
+```css
+#player {
+    max-width: 960px;
+}
+```
 
--   `dp.danmaku.clear()`: clear all danmakus
+## Video sources
 
--   `dp.danmaku.hide()`: hide danmaku
+Set `video.url` to the media URL. NeoPlayer detects common streaming formats when `type` is `auto`.
 
--   `dp.danmaku.show()`: show danmaku
+| Type | Format | Extra library |
+| --- | --- | --- |
+| `normal` | MP4, WebM and browser-supported video | None |
+| `hls` | HLS playlists | hls.js |
+| `dash` | MPEG-DASH | dash.js |
+| `flv` | FLV | flv.js |
+| `webtorrent` | WebTorrent | WebTorrent |
 
--   `dp.fullScreen`: two type: `web` or `browser`, the default one is `browser`
+Load the relevant library before creating the player. You can also supply a custom playback function through `video.customType`.
 
--   `dp.fullScreen.request(type: string)`: request fullscreen
-
-    ```js
-    dp.fullScreen.request('web');
-    ```
-
--   `dp.fullScreen.cancel(type: string)`: cancel fullscreen
-
-    ```js
-    dp.fullScreen.cancel('web');
-    ```
-
-## Event binding
-
-`dp.on(event, handler)`
-
-```js
-dp.on('ended', function () {
-    console.log('player ended');
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
+    video: {
+        url: '/stream.m3u8',
+        type: 'hls',
+    },
 });
 ```
 
-Video events
+### Quality selection
 
--   abort
--   canplay
--   canplaythrough
--   durationchange
--   emptied
--   ended
--   error
--   loadeddata
--   loadedmetadata
--   loadstart
--   mozaudioavailable
--   pause
--   play
--   playing
--   progress
--   ratechange
--   seeked
--   seeking
--   stalled
--   suspend
--   timeupdate
--   volumechange
--   waiting
+Provide a list of sources and the initial quality index.
 
-Player events
-
--   screenshot
--   thumbnails_show
--   thumbnails_hide
--   danmaku_show
--   danmaku_hide
--   danmaku_clear
--   danmaku_loaded
--   danmaku_send
--   danmaku_opacity
--   contextmenu_show
--   contextmenu_hide
--   notice_show
--   notice_hide
--   quality_start
--   quality_end
--   destroy
--   resize
--   fullscreen
--   fullscreen_cancel
--   webfullscreen
--   webfullscreen_cancel
--   subtitle_show
--   subtitle_hide
--   subtitle_change
-
-## Quality switching
-
-Set video url and video type in `video.quality`, set default quality by `video.defaultQuality`.
-
-<NeoPlayer :options="{
-    video: {
-        quality: [{
-            name: 'HD',
-            url: 'https://api.dogecloud.com/player/get.m3u8?vcode=5ac682e6f8231991&userId=17&ext=.m3u8',
-            type: 'hls'
-        }, {
-            name: 'SD',
-            url: 'https://api.dogecloud.com/player/get.mp4?vcode=5ac682e6f8231991&userId=17&ext=.mp4',
-            type: 'normal'
-        }],
-        defaultQuality: 0,
-        pic: 'https://i.loli.net/2019/06/06/5cf8c5d9c57b510947.png',
-        thumbnails: 'https://i.loli.net/2019/06/06/5cf8c5d9cec8510758.jpg'
-    }
-}"></NeoPlayer>
-
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
     video: {
         quality: [
-            {
-                name: 'HD',
-                url: 'demo.m3u8',
-                type: 'hls',
-            },
-            {
-                name: 'SD',
-                url: 'demo.mp4',
-                type: 'normal',
-            },
+            { name: '1080p', url: '/movie-1080.mp4', type: 'normal' },
+            { name: '720p', url: '/movie-720.mp4', type: 'normal' },
         ],
         defaultQuality: 0,
-        pic: 'demo.png',
-        thumbnails: 'thumbnails.jpg',
     },
 });
 ```
+
+## Player options
+
+| Option | Purpose |
+| --- | --- |
+| `container` | Required HTML element for the player |
+| `video` | Required media source or quality list |
+| `autoplay` | Start playback when allowed by the browser |
+| `theme` | Accent color, such as `'#dafa75'` |
+| `loop` | Repeat the current video |
+| `volume` | Initial volume from `0` to `1` |
+| `hotkey` | Enable player keyboard shortcuts |
+| `screenshot` | Show the camera button |
+| `lang` | Interface language |
+| `subtitle` | External subtitle track |
+| `danmaku` | Timed comment connection |
+| `contextmenu` | Additional menu items |
+| `highlight` | Mark selected moments on the progress bar |
+
+## Keyboard shortcuts
+
+Keyboard shortcuts work when the player has focus.
+
+| Key | Action |
+| --- | --- |
+| `Space` | Play or pause |
+| `←` / `→` | Seek back or forward 5 seconds |
+| `↑` / `↓` | Change volume |
+| `A` / `D` | Seek back or forward 5 seconds |
+| `+` / `-` | Change playback speed |
+| `Backspace` | Reset playback speed |
+| `P` | Download the current frame as a PNG |
+| `F` | Browser fullscreen |
+| `W` / `E` | Web fullscreen |
+| `M` | Mute or unmute |
+| `0`–`9` | Jump to 0%–90% of the video |
+
+## Screenshots
+
+Set `screenshot: true` to show the camera control. The camera button and `P` shortcut capture the current video frame at its original resolution.
+
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
+    screenshot: true,
+    video: { url: '/movie.mp4', type: 'normal' },
+});
+```
+
+The video source must allow canvas access. A local file or a cross-origin source with the appropriate CORS headers works.
 
 ## Danmaku
 
-### Danmaku API
+Set `danmaku` when you have a compatible comment API. The `id` identifies the video in that service.
 
-`danmaku.api`
-
-**Ready-made API**
-
-url: https://api.prprpr.me/dplayer/
-
-Daily backup data: [DPlayer-data](https://github.com/DIYgod/DPlayer-data)
-
-**Setting up yourself**
-
-[DPlayer-node](https://github.com/MoePlayer/DPlayer-node)
-
-### bilibili danmaku
-
-`danmaku.addition`
-
-API: <https://api.prprpr.me/dplayer/v3/bilibili?aid=[aid]>
-
-```js
-const option = {
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
+    video: { url: '/movie.mp4', type: 'normal' },
     danmaku: {
-        // ...
-        addition: ['https://api.prprpr.me/dplayer/v3/bilibili?aid=[aid]'],
-    },
-};
-```
-
-## MSE support
-
-### HLS
-
-It requires the library [hls.js](https://github.com/video-dev/hls.js) and it should be loaded before `NeoPlayer.min.js`.
-
-<NeoPlayer :options="{
-    video: {
-        url: 'https://api.dogecloud.com/player/get.m3u8?vcode=5ac682e6f8231991&userId=17&ext=.m3u8',
-        type: 'hls'
-    }
-}"></NeoPlayer>
-
-```html
-<div id="dplayer"></div>
-<script src="hls.min.js"></script>
-<link rel="stylesheet" href="NeoPlayer.css">
-<script src="NeoPlayer.min.js"></script>
-```
-
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'demo.m3u8',
-        type: 'hls',
-    },
-    pluginOptions: {
-        hls: {
-            // hls config
-        },
-    },
-});
-console.log(dp.plugins.hls); // Hls instance
-```
-
-```js
-// another way, use customType
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'demo.m3u8',
-        type: 'customHls',
-        customType: {
-            customHls: function (video, player) {
-                const hls = new Hls();
-                hls.loadSource(video.src);
-                hls.attachMedia(video);
-            },
-        },
+        id: 'movie-1',
+        api: 'https://your-comment-service.example/api/',
+        user: 'viewer',
     },
 });
 ```
 
-### MPEG DASH
+## JavaScript API
 
-It requires the library [dash.js](https://github.com/Dash-Industry-Forum/dash.js) and it should be loaded before `NeoPlayer.min.js`.
+Use the player instance to control playback or react to events.
 
-```html
-<div id="dplayer"></div>
-<script src="dash.min.js"></script>
-<link rel="stylesheet" href="NeoPlayer.css">
-<script src="NeoPlayer.min.js"></script>
+```ts
+player.play();
+player.pause();
+player.seek(30);
+player.volume(0.5);
+player.speed(1.25);
+player.switchQuality(1);
+player.switchVideo({ url: '/another-movie.mp4', type: 'normal' });
+
+player.on('play', () => console.log('Playback started'));
+player.on('screenshot', () => console.log('Frame captured'));
+
+player.destroy();
 ```
 
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'demo.mpd',
-        type: 'dash',
-    },
-    pluginOptions: {
-        dash: {
-            // dash config
-        },
-    },
-});
-console.log(dp.plugins.dash); // Dash instance
-```
+`switchQuality` applies when `video.quality` is configured. Call `destroy()` when removing the player from the page.
 
-```js
-// another way, use customType
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'demo.mpd',
-        type: 'customDash',
-        customType: {
-            customDash: function (video, player) {
-                dashjs.MediaPlayer().create().initialize(video, video.src, false);
-            },
-        },
-    },
-});
-```
+## Live demo
 
-### MPEG DASH (Shaka)
-
-It requires the library [shaka-player](https://github.com/google/shaka-player) and it should be loaded before `NeoPlayer.min.js`.
-
-```html
-<div id="dplayer"></div>
-<script src="shaka-player.compiled.js"></script>
-<link rel="stylesheet" href="NeoPlayer.css">
-<script src="NeoPlayer.min.js"></script>
-```
-
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    screenshot: true,
-    video: {
-        url: 'demo.mpd',
-        type: 'shakaDash',
-        customType: {
-            shakaDash: function (video, player) {
-                var src = video.src;
-                var playerShaka = new shaka.Player(video); // Updates video.src
-                playerShaka.load(src);
-            },
-        },
-    },
-});
-```
-
-### FLV
-
-It requires the library [flv.js](https://github.com/Bilibili/flv.js) and it should be loaded before `NeoPlayer.min.js`.
-
-<NeoPlayer :options="{
-    video: {
-        url: 'https://api.dogecloud.com/player/get.flv?vcode=5ac682e6f8231991&userId=17&ext=.flv',
-        type: 'flv'
-    }
-}"></NeoPlayer>
-
-```html
-<div id="dplayer"></div>
-<script src="flv.min.js"></script>
-<link rel="stylesheet" href="NeoPlayer.css">
-<script src="NeoPlayer.min.js"></script>
-```
-
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'demo.flv',
-        type: 'flv',
-    },
-    pluginOptions: {
-        flv: {
-            // refer to https://github.com/bilibili/flv.js/blob/master/docs/api.md#flvjscreateplayer
-            mediaDataSource: {
-                // mediaDataSource config
-            },
-            config: {
-                // config
-            },
-        },
-    },
-});
-console.log(dp.plugins.flv); // flv instance
-```
-
-```js
-// another way, use customType
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'demo.flv',
-        type: 'customFlv',
-        customType: {
-            customFlv: function (video, player) {
-                const flvPlayer = flvjs.createPlayer({
-                    type: 'flv',
-                    url: video.src,
-                });
-                flvPlayer.attachMediaElement(video);
-                flvPlayer.load();
-            },
-        },
-    },
-});
-```
-
-### WebTorrent
-
-It requires the library [webtorrent](https://github.com/webtorrent/webtorrent) and it should be loaded before `NeoPlayer.min.js`.
-
-<NeoPlayer :options="{
-    video: {
-        url: 'magnet:?xt=urn:btih:08ada5a7a6183aae1e09d831df6748d566095a10&dn=Sintel&tr=udp%3A%2F%2Fexplodie.org%3A6969&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Ftracker.empire-js.us%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=wss%3A%2F%2Ftracker.btorrent.xyz&tr=wss%3A%2F%2Ftracker.fastcast.nz&tr=wss%3A%2F%2Ftracker.openwebtorrent.com&ws=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2F&xs=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2Fsintel.torrent',
-        type: 'webtorrent'
-    }
-}"></NeoPlayer>
-
-```html
-<div id="dplayer"></div>
-<script src="webtorrent.min.js"></script>
-<link rel="stylesheet" href="NeoPlayer.css">
-<script src="NeoPlayer.min.js"></script>
-```
-
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'magnet:demo',
-        type: 'webtorrent',
-    },
-    pluginOptions: {
-        webtorrent: {
-            // webtorrent config
-        },
-    },
-});
-console.log(dp.plugins.webtorrent); // WebTorrent instance
-```
-
-```js
-// another way, use customType
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'magnet:demo',
-        type: 'customWebTorrent',
-        customType: {
-            customWebTorrent: function (video, player) {
-                player.container.classList.add('dplayer-loading');
-                const client = new WebTorrent();
-                const torrentId = video.src;
-                client.add(torrentId, (torrent) => {
-                    const file = torrent.files.find((file) => file.name.endsWith('.mp4'));
-                    file.renderTo(
-                        video,
-                        {
-                            autoplay: player.options.autoplay,
-                        },
-                        () => {
-                            player.container.classList.remove('dplayer-loading');
-                        }
-                    );
-                });
-            },
-        },
-    },
-});
-```
-
-### Work with other MSE library
-
-NeoPlayer can work with any MSE library via `customType` option.
-
-```html
-<div id="dplayer"></div>
-<script src="https://cdn.jsdelivr.net/npm/cdnbye@latest"></script>
-<link rel="stylesheet" href="NeoPlayer.css">
-<script src="NeoPlayer.min.js"></script>
-```
-
-```js
-var type = 'normal';
-if (Hls.isSupported() && Hls.WEBRTC_SUPPORT) {
-    type = 'customHls';
-}
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    video: {
-        url: 'demo.m3u8',
-        type: type,
-        customType: {
-            customHls: function (video, player) {
-                const hls = new Hls({
-                    debug: false,
-                    // Other hlsjsConfig options provided by hls.js
-                    p2pConfig: {
-                        live: false,
-                        // Other p2pConfig options provided by CDNBye http://www.cdnbye.com/en/
-                    },
-                });
-                hls.loadSource(video.src);
-                hls.attachMedia(video);
-            },
-        },
-    },
-});
-```
-
-## Live
-
-You can use NeoPlayer in live, but if you want live danmaku, you should prepare a WebSocket backend yourself.
-
-<NeoPlayer :options="{
-    live: true,
-    video: {
-        url: 'https://api.dogecloud.com/player/get.m3u8?vcode=5ac682e6f8231991&userId=17&ext=.m3u8',
-        type: 'hls'
-    }
-}"></NeoPlayer>
-
-Init player:
-
-```js
-const dp = new NeoPlayer({
-    container: document.getElementById('dplayer'),
-    live: true,
-    danmaku: true,
-    apiBackend: {
-        read: function (options) {
-            console.log('Pretend to connect WebSocket');
-            options.success([]);
-        },
-        send: function (options) {
-            console.log('Pretend to send danmaku via WebSocket', options.data);
-            options.success();
-        },
-    },
-    video: {
-        url: 'demo.m3u8',
-        type: 'hls',
-    },
-});
-```
-
-Draw danmaku after getting a danmaku via WebSocket:
-
-```js
-const danmaku = {
-    text: 'Get a danmaku via WebSocket',
-    color: '#fff',
-    type: 'right',
-};
-dp.danmaku.draw(danmaku);
-```
-
-## FAQ
-
-### Why can't player be full screen?
-
-If player is contained in a iframe, try adding the `allowfullscreen` attribute to the iframe.
-
-For full browser support it should look like this:
-
-```html
-<iframe src="example.com" allowfullscreen="allowfullscreen" mozallowfullscreen="mozallowfullscreen" msallowfullscreen="msallowfullscreen" oallowfullscreen="oallowfullscreen" webkitallowfullscreen="webkitallowfullscreen"></iframe>
-```
-
-### Why can't player autoplay in some mobile browsers?
-
-Most mobile browsers forbid video autoplay, you wont be able to achieve it without hacks.
+<NeoPlayer :immediate="true"></NeoPlayer>
