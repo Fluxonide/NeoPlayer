@@ -1,4 +1,8 @@
+<img src="docs/.vuepress/public/neoplayer-icon.svg" alt="NeoPlayer icon" width="88" height="88">
+
 # NeoPlayer
+
+> 🪩 Who said video players had to be boring?
 
 ## Introduction
 
