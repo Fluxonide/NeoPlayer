@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">NeoPlayer</title>
+  <rect x="8" y="8" width="84" height="84" rx="22" fill="#151926"/>
+  <rect x="4" y="4" width="84" height="84" rx="22" fill="#282d44" stroke="#151926" stroke-width="3"/>
+  <defs>
+    <clipPath id="ball-edge">
+      <circle cx="45" cy="47" r="26"/>
+    </clipPath>
+  </defs>
+  <circle cx="45" cy="47" r="26" fill="#aebaff"/>
+  <path d="M17 31q28 11 56 0M17 47h56M17 63q28-11 56 0M45 21c-17 12-17 40 0 52m0-52c17 12 17 40 0 52" fill="none" stroke="#41496f" stroke-width="2" clip-path="url(#ball-edge)"/>
+  <circle cx="45" cy="47" r="26" fill="none" stroke="#151926" stroke-width="2.5"/>
+  <path d="M39 34a2 2 0 0 0-3 1.7v22.6a2 2 0 0 0 3 1.7l19-11.3a2 2 0 0 0 0-3.4Z" fill="#dafa75" stroke="#151926" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M70 17a8 8 0 0 0 8 8 8 8 0 0 0-8 8 8 8 0 0 0-8-8 8 8 0 0 0 8-8Z" fill="#f7f2ff" stroke="#282d44" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
