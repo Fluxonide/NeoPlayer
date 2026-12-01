@@ -1,6 +1,6 @@
 {
     "name": "neoplayer",
-    "version": "2.0.1",
+    "version": "1.0.0",
     "description": "NeoPlayer is an HTML5 danmaku video player with comprehensive keyboard shortcuts.",
     "main": "dist/NeoPlayer.min.js",
     "module": "dist/NeoPlayer.esm.js",
