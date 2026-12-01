@@ -63,4 +63,4 @@ See the [NeoPlayer guide](docs/guide.md) for setup and configuration.
 
 ## License
 
-NeoPlayer changes © Fluxonide. Upstream portions © DIYgod. [MIT License](LICENSE).
+NeoPlayer © Fluxonide. [MIT License](LICENSE).
