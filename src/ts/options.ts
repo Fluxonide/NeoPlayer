@@ -77,7 +77,7 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
         },
         {
             text: `NeoPlayer v${NEOPLAYER_VERSION}`,
-            link: 'https://github.com/Fluxonide/dplayer-enhanced',
+            link: 'https://github.com/Fluxonide/NeoPlayer',
         },
     ]);
 
