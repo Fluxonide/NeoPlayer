@@ -1,8 +1,8 @@
-# NeoPlayer
+<h1 align="center">NeoPlayer</h1>
 
-<img src="docs/.vuepress/public/neoplayer-icon.svg" alt="NeoPlayer icon" width="88" height="88">
+<p align="center"><img src="docs/.vuepress/public/neoplayer-icon.svg" alt="NeoPlayer icon" width="88" height="88"></p>
 
-> 🪩 Who said video players had to be boring?
+<p align="center">🪩 Who said video players had to be boring?</p>
 
 ## Introduction
 
