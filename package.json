@@ -41,7 +41,7 @@
         "dist/types"
     ],
     "repository": {
-        "url": "git+https://github.com/Fluxonide/dplayer-enhanced.git",
+        "url": "git+https://github.com/Fluxonide/NeoPlayer.git",
         "type": "git"
     },
     "keywords": [
@@ -53,9 +53,9 @@
     "author": "Fluxonide",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/Fluxonide/dplayer-enhanced/issues"
+        "url": "https://github.com/Fluxonide/NeoPlayer/issues"
     },
-    "homepage": "https://github.com/Fluxonide/dplayer-enhanced#readme",
+    "homepage": "https://github.com/Fluxonide/NeoPlayer#readme",
     "devDependencies": {
         "@rollup/plugin-commonjs": "^26.0.1",
         "@rollup/plugin-node-resolve": "^15.2.3",
