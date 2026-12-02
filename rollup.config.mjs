@@ -68,7 +68,7 @@ if (isDev) {
             exports: 'default',
             sourcemap: true,
         },
-        plugins: await makePlugins({ extractCss: false, inlineSources: true, devServer: true }),
+        plugins: await makePlugins({ extractCss: 'NeoPlayer.css', inlineSources: true, devServer: true }),
         external: [],
     };
 } else {
