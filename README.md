@@ -4,6 +4,11 @@
 
 <p align="center">🪩 Who said video players had to be boring?</p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/neoplayer"><img src="https://img.shields.io/npm/v/neoplayer" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/neoplayer"><img src="https://img.shields.io/npm/dm/neoplayer" alt="npm downloads"></a>
+</p>
+
 ## Introduction
 
 ![NeoPlayer playing Sol Levante with the playback controls visible](docs/.vuepress/public/neoplayer-preview.png)
