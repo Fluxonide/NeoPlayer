@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dplayer-icon-neobrutalist" viewBox="0 0 24 24"
     aria-hidden="true" focusable="false" fill="none" stroke="#fff" stroke-width="2.5">
-    <path d="M5 2.5 L21 12 L5 21.5 Z" fill="#ffdf6e" stroke="none"/>
+    <path d="M5 2.5 L21 12 L5 21.5 Z" fill="var(--neoplayer-theme, #ffdf6e)" stroke="none"/>
 </svg>

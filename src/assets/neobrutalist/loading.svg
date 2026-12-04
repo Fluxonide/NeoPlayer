@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dplayer-icon-neobrutalist" viewBox="0 0 24 24"
-    aria-hidden="true" focusable="false" fill="#ffdf6e">
+    aria-hidden="true" focusable="false" fill="var(--neoplayer-theme, #ffdf6e)">
     <rect class="diplayer-loading-dot diplayer-loading-dot-0" x="10" y="2" width="4" height="4"/>
     <rect class="diplayer-loading-dot diplayer-loading-dot-1" x="17" y="3" width="4" height="4"/>
     <rect class="diplayer-loading-dot diplayer-loading-dot-2" x="18" y="10" width="4" height="4"/>
