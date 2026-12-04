@@ -1,5 +1,5 @@
 module.exports = {
-    base: process.env.DOCS_BASE || '/NeoPlayer/',
+    base: process.env.DOCS_BASE || (process.env.CF_PAGES ? '/' : '/NeoPlayer/'),
     plugins: {
         '@vuepress/back-to-top': true,
     },
