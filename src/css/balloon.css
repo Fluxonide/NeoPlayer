@@ -1,0 +1,36 @@
+.neoplayer [data-balloon] {
+    position: relative;
+
+    &::after {
+        content: attr(data-balloon);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translate(-50%, 4px);
+        padding: 0.3em 0.7em;
+        background: var(--neoplayer-surface);
+        border: 1px solid #68665e;
+        box-shadow: 3px 3px 0 #101010;
+        border-radius: 0;
+        color: #fff;
+        font-size: 12px;
+        line-height: 1.2;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition:
+            opacity 0.18s ease-out,
+            transform 0.18s ease-out;
+        z-index: 10;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.neoplayer [data-balloon=""]::after {
+    display: none;
+}

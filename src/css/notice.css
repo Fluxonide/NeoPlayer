@@ -2,17 +2,19 @@
     position: absolute;
     top: 10px;
     left: 10px;
-    // Prevent stacking - show only latest notice
+    /* Prevent stacking - show only latest notice */
     display: flex;
     flex-direction: column;
     max-height: 50px;
     overflow: visible;
 
     .neoplayer-notice {
-        .player-panel();
+        background: var(--neoplayer-surface);
+        border: 1px solid #68665e;
+        box-shadow: 3px 3px 0 #101010;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         overflow: hidden;
-        color: @player-accent;
+        color: var(--neoplayer-accent);
         display: table;
         pointer-events: none;
         padding: 5px 10px;
@@ -21,7 +23,7 @@
         animation: showNotice 0.3s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards;
 
         &:not(:last-child) {
-            display: none; // Hide all but the latest notice
+            display: none; /* Hide all but the latest notice */
         }
     }
 

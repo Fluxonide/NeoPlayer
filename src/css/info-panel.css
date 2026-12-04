@@ -6,7 +6,9 @@
     max-width: calc(100% - 20px);
     max-height: calc(100% - 20px);
     overflow-y: auto;
-    .player-panel();
+    background: var(--neoplayer-surface);
+    border: 1px solid #68665e;
+    box-shadow: 3px 3px 0 #101010;
     padding: 12px 14px;
     color: #fff;
     font-size: 12px;
@@ -14,7 +16,7 @@
     user-select: text;
     box-sizing: border-box;
 
-    &-hide {
+    &.neoplayer-info-panel-hide {
         display: none;
     }
 

@@ -1,0 +1,17 @@
+@import "./global.css";
+@import "./player.css";
+@import "./balloon.css";
+@import "./bezel.css";
+@import "./controller.css";
+@import "./danmaku.css";
+@import "./logo.css";
+@import "./menu.css";
+@import "./notice.css";
+@import "./subtitle.css";
+@import "./video.css";
+@import "./info-panel.css";
+
+.neoplayer {
+    --neoplayer-accent: var(--neoplayer-theme, #ffdf6e);
+    --neoplayer-surface: #20201e;
+}

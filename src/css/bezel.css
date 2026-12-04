@@ -1,0 +1,103 @@
+.neoplayer-bezel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    font-size: 22px;
+    color: #fff;
+    pointer-events: none;
+    .neoplayer-bezel-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin: -26px 0 0 -26px;
+        height: 52px;
+        width: 52px;
+        padding: 12px;
+        box-sizing: border-box;
+        background: var(--neoplayer-surface);
+        border: 1px solid #68665e;
+        box-shadow: 3px 3px 0 #101010;
+        opacity: 0;
+        pointer-events: none;
+        &.neoplayer-bezel-transition {
+            animation: bezel-hide 0.5s linear;
+        }
+    }
+    .neoplayer-danloading {
+        position: absolute;
+        top: 50%;
+        margin-top: -7px;
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+        line-height: 14px;
+        animation: my-face 5s infinite ease-in-out;
+    }
+    .diplayer-loading-icon {
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin: -18px 0 0 -18px;
+        height: 36px;
+        width: 36px;
+        pointer-events: none;
+        .diplayer-loading-hide {
+            display: none;
+        }
+        .diplayer-loading-dot {
+            animation: diplayer-loading-dot-fade 0.8s ease infinite;
+            opacity: 0;
+            transform-origin: 4px 4px;
+            &.diplayer-loading-dot-1 {
+                animation-delay: 0.1s;
+            }
+            &.diplayer-loading-dot-2 {
+                animation-delay: 0.2s;
+            }
+            &.diplayer-loading-dot-3 {
+                animation-delay: 0.3s;
+            }
+            &.diplayer-loading-dot-4 {
+                animation-delay: 0.4s;
+            }
+            &.diplayer-loading-dot-5 {
+                animation-delay: 0.5s;
+            }
+            &.diplayer-loading-dot-6 {
+                animation-delay: 0.6s;
+            }
+            &.diplayer-loading-dot-7 {
+                animation-delay: 0.7s;
+            }
+        }
+    }
+}
+
+@keyframes bezel-hide {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+@keyframes diplayer-loading-dot-fade {
+    0% {
+        opacity: 0.7;
+        transform: scale(1.2, 1.2);
+    }
+    50% {
+        opacity: 0.25;
+        transform: scale(0.9, 0.9);
+    }
+    to {
+        opacity: 0.25;
+        transform: scale(0.85, 0.85);
+    }
+}

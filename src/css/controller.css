@@ -1,18 +1,3 @@
-.player-popup-motion() {
-    transform: translateY(10px) scale(0.95);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.player-popup-motion-open() {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
 .neoplayer-controller-mask {
     background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAADGCAYAAAAT+OqFAAAAdklEQVQoz42QQQ7AIAgEF/T/D+kbq/RWAlnQyyazA4aoAB4FsBSA/bFjuF1EOL7VbrIrBuusmrt4ZZORfb6ehbWdnRHEIiITaEUKa5EJqUakRSaEYBJSCY2dEstQY7AuxahwXFrvZmWl2rh4JZ07z9dLtesfNj5q0FU3A5ObbwAAAABJRU5ErkJggg==)
         repeat-x bottom;
@@ -97,7 +82,7 @@
                 left: 50%;
                 top: -24px;
                 padding: 5px 8px;
-                background-color: @player-surface;
+                background-color: var(--neoplayer-surface);
                 color: #fff;
                 font-size: 12px;
                 white-space: nowrap;
@@ -130,7 +115,7 @@
             left: 0px;
             top: -20px;
             padding: 5px 7px;
-            background-color: @player-surface;
+            background-color: var(--neoplayer-surface);
             color: #fff;
             font-size: 12px;
             text-align: center;
@@ -218,7 +203,9 @@
 
             .neoplayer-comment-setting-box {
                 position: absolute;
-                .player-panel();
+                background: var(--neoplayer-surface);
+                border: 1px solid #68665e;
+                box-shadow: 3px 3px 0 #101010;
 
                 bottom: 41px;
                 left: 0;
@@ -239,7 +226,7 @@
                     pointer-events: auto;
                 }
 
-                input[type='radio'] {
+                input[type="radio"] {
                     display: none;
                 }
 
@@ -275,7 +262,7 @@
                     }
 
                     input:checked + span {
-                        background: @player-accent;
+                        background: var(--neoplayer-accent);
                         color: #1c1c1c;
                     }
                 }
@@ -358,7 +345,7 @@
             height: 6px;
             vertical-align: 4%;
             margin-right: 5px;
-            content: '';
+            content: "";
         }
 
         .neoplayer-speed-wrap {
@@ -376,7 +363,7 @@
             box-sizing: border-box;
             min-width: 44px;
             padding: 0 5px;
-            color: @player-accent;
+            color: var(--neoplayer-accent);
             text-shadow: 1px 1px 0 #191919;
             font-size: 13px;
             font-weight: 700;
@@ -521,15 +508,20 @@
                 position: absolute;
                 right: 0;
                 bottom: 50px;
-                .player-popup-motion();
+                transform: translateY(10px) scale(0.95);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 width: fit-content;
                 max-width: 240px;
                 min-width: 120px;
-                .player-panel();
-
+                background: var(--neoplayer-surface);
+                border: 1px solid #68665e;
+                box-shadow: 3px 3px 0 #101010;
 
                 padding: 7px 0;
-                    overflow: auto;
+                overflow: auto;
                 z-index: 2;
 
                 &.neoplayer-subtitles-panel {
@@ -537,7 +529,10 @@
                 }
 
                 &.neoplayer-subtitles-box-open {
-                    .player-popup-motion-open();
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                    visibility: visible;
+                    pointer-events: auto;
                 }
             }
 
@@ -562,9 +557,15 @@
                 position: absolute;
                 right: 0;
                 bottom: 50px;
-                .player-popup-motion();
+                transform: translateY(10px) scale(0.95);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 width: 180px;
-                .player-panel();
+                background: var(--neoplayer-surface);
+                border: 1px solid #68665e;
+                box-shadow: 3px 3px 0 #101010;
 
                 padding: 7px 0;
                 overflow: hidden;
@@ -579,7 +580,10 @@
                 }
 
                 &.neoplayer-setting-box-open {
-                    .player-popup-motion-open();
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                    visibility: visible;
+                    pointer-events: auto;
                 }
 
                 &.neoplayer-setting-box-speed {
@@ -638,11 +642,11 @@
                     background: transparent;
                     color: #f7f5ec;
                     padding: 0;
-                    font: 600 12px/18px inherit;
+                    font: 600 12px / 18px inherit;
                     cursor: pointer;
 
                     &:hover {
-                        color: @player-accent;
+                        color: var(--neoplayer-accent);
                     }
                 }
 
@@ -658,7 +662,7 @@
                 }
 
                 .neoplayer-setting-speed-current {
-                    color: @player-accent;
+                    color: var(--neoplayer-accent);
                     font-size: 12px;
                     font-weight: 700;
                     white-space: nowrap;
@@ -698,7 +702,7 @@
 
                     &::before,
                     &.neoplayer-speed-slider-btn-plus::after {
-                        content: '';
+                        content: "";
                         position: absolute;
                         inset: 0;
                         width: 12px;
@@ -732,7 +736,7 @@
                     cursor: pointer;
 
                     &::before {
-                        content: '';
+                        content: "";
                         position: absolute;
                         left: 0;
                         top: 50%;
@@ -749,7 +753,7 @@
                     top: 50%;
                     transform: translateY(-50%);
                     height: 4px;
-                    background: @player-accent;
+                    background: var(--neoplayer-accent);
                     pointer-events: none;
                     z-index: 1;
                 }
@@ -759,7 +763,7 @@
                     top: 50%;
                     width: 12px;
                     height: 12px;
-                    background: @player-accent;
+                    background: var(--neoplayer-accent);
                     border: 2px solid #20201e;
                     transform: translate(-50%, -50%);
                     cursor: grab;
@@ -783,7 +787,7 @@
 
                     &.neoplayer-speed-slider-tick-filled,
                     &.neoplayer-speed-slider-tick-active {
-                        background: @player-accent;
+                        background: var(--neoplayer-accent);
                     }
                 }
 
@@ -815,7 +819,9 @@
                 border: 0;
                 background: #30302d;
                 color: #eee;
-                font: 600 11px/16px system-ui, sans-serif;
+                font:
+                    600 11px / 16px system-ui,
+                    sans-serif;
                 text-align: center;
                 white-space: nowrap;
                 cursor: pointer;
@@ -826,7 +832,7 @@
                 }
 
                 &.neoplayer-setting-speed-item-active {
-                    background: @player-accent;
+                    background: var(--neoplayer-accent);
                     color: #191919;
                 }
             }
@@ -950,7 +956,9 @@
                 display: none;
                 font-size: 12px;
                 width: 80px;
-                .player-panel();
+                background: var(--neoplayer-surface);
+                border: 1px solid #68665e;
+                box-shadow: 3px 3px 0 #101010;
                 padding: 5px 0;
                 transition: all 0.3s ease-in-out;
                 overflow: hidden;
@@ -1011,7 +1019,7 @@
             }
 
             input + label:before {
-                content: '';
+                content: "";
                 position: absolute;
                 display: block;
                 height: 18px;
@@ -1022,7 +1030,7 @@
             }
 
             input + label:after {
-                content: '';
+                content: "";
                 position: absolute;
                 display: block;
                 left: 0;
@@ -1043,7 +1051,7 @@
             }
 
             input:checked + label:after {
-                background: @player-accent;
+                background: var(--neoplayer-accent);
                 left: 12px;
             }
         }
