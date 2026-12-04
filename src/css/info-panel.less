@@ -2,28 +2,49 @@
     position: absolute;
     top: 10px;
     left: 10px;
-    width: 400px;
+    width: 430px;
+    max-width: calc(100% - 20px);
+    max-height: calc(100% - 20px);
+    overflow-y: auto;
     .player-panel();
-    padding: 10px;
+    padding: 12px 14px;
     color: #fff;
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    user-select: text;
+    box-sizing: border-box;
 
     &-hide {
         display: none;
     }
 
-    .dplayer-info-panel-close {
-        cursor: pointer;
+    .dplayer-info-panel-actions {
         position: absolute;
         right: 10px;
         top: 10px;
+        display: flex;
+        gap: 8px;
+        z-index: 1;
+    }
+
+    .dplayer-info-panel-copy,
+    .dplayer-info-panel-close {
+        cursor: pointer;
+        opacity: 0.75;
+        transition: opacity 0.15s ease;
+
+        &:hover {
+            opacity: 1;
+        }
     }
 
     .dplayer-info-panel-item {
+        line-height: 18px;
+
         & > span {
             display: inline-block;
             vertical-align: middle;
-            line-height: 15px;
+            line-height: 18px;
             white-space: nowrap;
             text-overflow: ellipsis;
             overflow: hidden;
@@ -31,12 +52,13 @@
     }
 
     .dplayer-info-panel-item-title {
-        width: 100px;
+        width: 110px;
         text-align: right;
-        margin-right: 10px;
+        margin-right: 12px;
+        color: rgba(255, 255, 255, 0.7);
     }
-    
+
     .dplayer-info-panel-item-data {
-        width: 260px;
+        width: calc(100% - 126px);
     }
 }

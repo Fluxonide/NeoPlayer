@@ -115,14 +115,19 @@ class Template {
     // Info panel
     infoPanel!: HTMLElement;
     infoPanelClose!: HTMLElement;
+    infoPanelCopy!: HTMLElement;
     infoVersion!: HTMLElement;
     infoFPS!: HTMLElement;
-    infoType!: HTMLElement;
     infoUrl!: HTMLElement;
+    infoCodecs!: HTMLElement;
+    infoBitrate!: HTMLElement;
+    infoConnection!: HTMLElement;
     infoResolution!: HTMLElement;
     infoDuration!: HTMLElement;
-    infoDanmakuId!: HTMLElement;
-    infoDanmakuApi!: HTMLElement;
+    infoFrames!: HTMLElement;
+    infoBuffer!: HTMLElement;
+    infoPlayback!: HTMLElement;
+    infoTracks!: HTMLElement;
     infoDanmakuAmount!: HTMLElement;
 
     constructor(options: TemplateConstructorOptions) {
@@ -230,14 +235,19 @@ class Template {
         this.noticeList = q('.dplayer-notice-list');
         this.infoPanel = q('.dplayer-info-panel');
         this.infoPanelClose = q('.dplayer-info-panel-close');
+        this.infoPanelCopy = q('.dplayer-info-panel-copy');
         this.infoVersion = q('.dplayer-info-panel-item-version .dplayer-info-panel-item-data');
         this.infoFPS = q('.dplayer-info-panel-item-fps .dplayer-info-panel-item-data');
-        this.infoType = q('.dplayer-info-panel-item-type .dplayer-info-panel-item-data');
         this.infoUrl = q('.dplayer-info-panel-item-url .dplayer-info-panel-item-data');
+        this.infoCodecs = q('.dplayer-info-panel-item-codecs .dplayer-info-panel-item-data');
+        this.infoBitrate = q('.dplayer-info-panel-item-bitrate .dplayer-info-panel-item-data');
+        this.infoConnection = q('.dplayer-info-panel-item-connection .dplayer-info-panel-item-data');
         this.infoResolution = q('.dplayer-info-panel-item-resolution .dplayer-info-panel-item-data');
         this.infoDuration = q('.dplayer-info-panel-item-duration .dplayer-info-panel-item-data');
-        this.infoDanmakuId = q('.dplayer-info-panel-item-danmaku-id .dplayer-info-panel-item-data');
-        this.infoDanmakuApi = q('.dplayer-info-panel-item-danmaku-api .dplayer-info-panel-item-data');
+        this.infoFrames = q('.dplayer-info-panel-item-frames .dplayer-info-panel-item-data');
+        this.infoBuffer = q('.dplayer-info-panel-item-buffer .dplayer-info-panel-item-data');
+        this.infoPlayback = q('.dplayer-info-panel-item-playback .dplayer-info-panel-item-data');
+        this.infoTracks = q('.dplayer-info-panel-item-tracks .dplayer-info-panel-item-data');
         this.infoDanmakuAmount = q('.dplayer-info-panel-item-danmaku-amount .dplayer-info-panel-item-data');
     }
 

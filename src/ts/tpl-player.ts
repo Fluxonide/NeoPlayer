@@ -164,14 +164,6 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const infoDanmakuHtml = options.danmaku
         ? `
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-danmaku-id">
-        <span class="dplayer-info-panel-item-title">Danmaku id</span>
-        <span class="dplayer-info-panel-item-data"></span>
-    </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-danmaku-api">
-        <span class="dplayer-info-panel-item-title">Danmaku api</span>
-        <span class="dplayer-info-panel-item-data"></span>
-    </div>
     <div class="dplayer-info-panel-item dplayer-info-panel-item-danmaku-amount">
         <span class="dplayer-info-panel-item-title">Danmaku amount</span>
         <span class="dplayer-info-panel-item-data"></span>
@@ -307,17 +299,12 @@ export function tplPlayer(data: PlayerTplData): string {
     </div>
 </div>
 <div class="dplayer-info-panel dplayer-info-panel-hide">
-    <div class="dplayer-info-panel-close">[x]</div>
+    <div class="dplayer-info-panel-actions">
+        <span class="dplayer-info-panel-copy" title="Copy stats">[Copy]</span>
+        <span class="dplayer-info-panel-close" title="Close">[x]</span>
+    </div>
     <div class="dplayer-info-panel-item dplayer-info-panel-item-version">
         <span class="dplayer-info-panel-item-title">Player version</span>
-        <span class="dplayer-info-panel-item-data"></span>
-    </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-fps">
-        <span class="dplayer-info-panel-item-title">Player FPS</span>
-        <span class="dplayer-info-panel-item-data"></span>
-    </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-type">
-        <span class="dplayer-info-panel-item-title">Video type</span>
         <span class="dplayer-info-panel-item-data"></span>
     </div>
     <div class="dplayer-info-panel-item dplayer-info-panel-item-url">
@@ -325,11 +312,43 @@ export function tplPlayer(data: PlayerTplData): string {
         <span class="dplayer-info-panel-item-data"></span>
     </div>
     <div class="dplayer-info-panel-item dplayer-info-panel-item-resolution">
-        <span class="dplayer-info-panel-item-title">Video resolution</span>
+        <span class="dplayer-info-panel-item-title">Viewport / Res</span>
+        <span class="dplayer-info-panel-item-data"></span>
+    </div>
+    <div class="dplayer-info-panel-item dplayer-info-panel-item-fps">
+        <span class="dplayer-info-panel-item-title">Video FPS</span>
+        <span class="dplayer-info-panel-item-data"></span>
+    </div>
+    <div class="dplayer-info-panel-item dplayer-info-panel-item-codecs">
+        <span class="dplayer-info-panel-item-title">Codecs</span>
+        <span class="dplayer-info-panel-item-data"></span>
+    </div>
+    <div class="dplayer-info-panel-item dplayer-info-panel-item-bitrate">
+        <span class="dplayer-info-panel-item-title">Bitrate</span>
+        <span class="dplayer-info-panel-item-data"></span>
+    </div>
+    <div class="dplayer-info-panel-item dplayer-info-panel-item-connection">
+        <span class="dplayer-info-panel-item-title">Connection</span>
         <span class="dplayer-info-panel-item-data"></span>
     </div>
     <div class="dplayer-info-panel-item dplayer-info-panel-item-duration">
-        <span class="dplayer-info-panel-item-title">Video duration</span>
+        <span class="dplayer-info-panel-item-title">Time / Duration</span>
+        <span class="dplayer-info-panel-item-data"></span>
+    </div>
+    <div class="dplayer-info-panel-item dplayer-info-panel-item-frames">
+        <span class="dplayer-info-panel-item-title">Dropped frames</span>
+        <span class="dplayer-info-panel-item-data"></span>
+    </div>
+    <div class="dplayer-info-panel-item dplayer-info-panel-item-buffer">
+        <span class="dplayer-info-panel-item-title">Buffer health</span>
+        <span class="dplayer-info-panel-item-data"></span>
+    </div>
+    <div class="dplayer-info-panel-item dplayer-info-panel-item-playback">
+        <span class="dplayer-info-panel-item-title">Playback</span>
+        <span class="dplayer-info-panel-item-data"></span>
+    </div>
+    <div class="dplayer-info-panel-item dplayer-info-panel-item-tracks">
+        <span class="dplayer-info-panel-item-title">Tracks</span>
         <span class="dplayer-info-panel-item-data"></span>
     </div>
     ${infoDanmakuHtml}
