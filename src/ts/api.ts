@@ -1,5 +1,4 @@
-import axios from 'axios';
-import { ApiBackend, ApiSendOptions, ApiReadOptions, DanmakuItem } from './types';
+import type { ApiBackend, ApiReadOptions, ApiSendOptions, DanmakuItem } from './types';
 
 interface DanmakuApiResponse {
     code: number;
@@ -7,12 +6,24 @@ interface DanmakuApiResponse {
     data?: Array<[number, number, number, string, string]>;
 }
 
+async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+    const response = await fetch(url, init);
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+    }
+    return response.json() as Promise<T>;
+}
+
 const defaultApiBackend: ApiBackend = {
     send(options: ApiSendOptions): void {
-        axios
-            .post<DanmakuApiResponse>(options.url, options.data)
-            .then((response) => {
-                const data = response.data;
+        requestJson<DanmakuApiResponse>(options.url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(options.data),
+        })
+            .then((data) => {
                 if (!data || data.code !== 0) {
                     options.error?.(data?.msg);
                     return;
@@ -26,10 +37,8 @@ const defaultApiBackend: ApiBackend = {
     },
 
     read(options: ApiReadOptions): void {
-        axios
-            .get<DanmakuApiResponse>(options.url)
-            .then((response) => {
-                const data = response.data;
+        requestJson<DanmakuApiResponse>(options.url)
+            .then((data) => {
                 if (!data || data.code !== 0) {
                     options.error?.(data?.msg);
                     return;

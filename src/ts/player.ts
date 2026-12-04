@@ -1,30 +1,27 @@
 /* global NEOPLAYER_VERSION */
-import Promise from 'promise-polyfill';
 
-import utils from './utils';
-import handleOption from './options';
-import { i18n } from './i18n';
-import Template from './template';
-import Icons from './icons';
+import Bar from './bar';
+import Bezel from './bezel';
+import Comment from './comment';
+import ContextMenu from './contextmenu';
+import Controller from './controller';
 import Danmaku from './danmaku';
 import Events from './events';
 import FullScreen from './fullscreen';
-import User from './user';
+import HotKey from './hotkey';
+import { i18n } from './i18n';
+import Icons from './icons';
+import InfoPanel from './info-panel';
+import handleOption from './options';
+import Setting from './setting';
 import Subtitle from './subtitle';
 import Subtitles from './subtitles';
-import Bar from './bar';
+import Template from './template';
 import Timer from './timer';
-import Bezel from './bezel';
-import Controller from './controller';
-import Setting from './setting';
-import Comment from './comment';
-import HotKey from './hotkey';
-import ContextMenu from './contextmenu';
-import InfoPanel from './info-panel';
-
-import { NeoPlayerOptions, VideoOptions, VideoQualityOption, DanmakuOptions, AllEventName, EventCallback } from './types';
-
 import { tplVideo } from './tpl-video';
+import type { AllEventName, DanmakuOptions, EventCallback, NeoPlayerOptions, VideoOptions, VideoQualityOption } from './types';
+import User from './user';
+import utils from './utils';
 
 let index = 0;
 const instances: NeoPlayer[] = [];
@@ -191,7 +188,7 @@ class NeoPlayer {
             document.addEventListener('click', this.docClickFun, true);
             this.container.addEventListener('click', this.containerClickFun, true);
         }
- 
+
         this.visibilityChangeFun = () => {
             if (document.hidden) {
                 this._tabHidden = true;
@@ -453,7 +450,9 @@ class NeoPlayer {
             Events?: Record<string, string>;
             ErrorTypes?: Record<string, string>;
             ErrorDetails?: Record<string, string>;
-            new (opts: unknown): {
+            new (
+                opts: unknown
+            ): {
                 loadSource(src: string): void;
                 attachMedia(v: HTMLVideoElement): void;
                 destroy(): void;
