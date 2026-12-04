@@ -8,4 +8,4 @@ wxw
 .vscode
 package-lock.json
 docs/.vuepress/dist
-dist
+distdemo/test-keyboard.html
