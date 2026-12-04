@@ -38,4 +38,14 @@ jobs:
         run: npm run build
 
       - name: Publish to npm
-        run: npm publish --provenance --access public --tag latest
+        run: |
+          if [[ "$GITHUB_REF_NAME" == *-rc* ]]; then
+            DIST_TAG=rc
+          elif [[ "$GITHUB_REF_NAME" == *-beta* ]]; then
+            DIST_TAG=beta
+          elif [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            DIST_TAG=next
+          else
+            DIST_TAG=latest
+          fi
+          npm publish --provenance --access public --tag "$DIST_TAG"
