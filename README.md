@@ -1,6 +1,6 @@
 <h1 align="center">NeoPlayer</h1>
 
-<p align="center"><img src="docs/.vuepress/public/neoplayer-icon.svg" alt="NeoPlayer icon" width="88" height="88"></p>
+<p align="center"><img src="docs/public/neoplayer-icon.svg" alt="NeoPlayer icon" width="88" height="88"></p>
 
 <p align="center">🪩 Who said video players had to be boring?</p>
 
@@ -11,7 +11,7 @@
 
 ## Introduction
 
-![NeoPlayer playing Sol Levante with the playback controls visible](docs/.vuepress/public/neoplayer-preview.png)
+![NeoPlayer playing Sol Levante with the playback controls visible](docs/public/neoplayer-preview.png)
 
 _Video still from [Sol Levante](https://commons.wikimedia.org/wiki/File:Sol_Levante.webm) by Akira Saitoh, Production I.G, and Netflix, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)._
 
