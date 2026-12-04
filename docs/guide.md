@@ -58,7 +58,6 @@ Set `video.url` to the media URL. NeoPlayer detects common streaming formats whe
 | `hls` | HLS playlists | hls.js |
 | `dash` | MPEG-DASH | dash.js |
 | `flv` | FLV | flv.js |
-| `webtorrent` | WebTorrent | WebTorrent |
 
 Load the relevant library before creating the player. You can also supply a custom playback function through `video.customType`.
 
@@ -96,16 +95,56 @@ const player = new NeoPlayer({
 | `container` | Required HTML element for the player |
 | `video` | Required media source or quality list |
 | `autoplay` | Start playback when allowed by the browser |
-| `theme` | Accent color, such as `'#dafa75'` |
+| `theme` | Accent color for icons, bars, sliders, and toggles (e.g. `'#dafa75'`) |
 | `loop` | Repeat the current video |
+| `live` | Enable live stream UI badge and behavior |
 | `volume` | Initial volume from `0` to `1` |
+| `playbackSpeed` | Custom list of speed presets (defaults to `[0.25, 0.5, 0.75, 1, 1.25, 1.5, 2]`) |
 | `hotkey` | Enable player keyboard shortcuts |
+| `globalHotkey` | Listen for keyboard shortcuts even when the player is not focused |
 | `screenshot` | Show the camera button |
-| `lang` | Interface language |
-| `subtitle` | External subtitle track |
+| `airplay` | Show AirPlay control when supported |
+| `chromecast` | Show Chromecast control when supported |
+| `lang` | Interface language (`en`, `zh-cn`, `zh-tw`, `ko`, `de`, `ja`, `ru`) |
+| `subtitle` | External subtitle track or list of tracks |
 | `danmaku` | Timed comment connection |
-| `contextmenu` | Additional menu items |
+| `contextmenu` | Additional right-click menu items |
 | `highlight` | Mark selected moments on the progress bar |
+
+## Theming
+
+Set `theme` in the player options to recolor **all** player accents—neobrutalist icons (play, pause, loading, volume, subtitle, camera, danmaku), progress & volume bars, thumbs, live dot, and speed controls:
+
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
+    theme: '#ffdf6e',
+    video: { url: '/movie.mp4', type: 'normal' },
+});
+```
+
+NeoPlayer binds that value to `--neoplayer-theme` on the container element, so you can also change the theme dynamically at runtime via CSS or JavaScript:
+
+```js
+player.container.style.setProperty('--neoplayer-theme', '#00e5ff');
+```
+
+## Video info & stats
+
+Right-click the player and select **Video info** to open a live diagnostics overlay with:
+
+- **Viewport / Res**: rendered viewport size (with DPR) and native video resolution
+- **Video FPS**: decoded frame rate (or stream metadata FPS)
+- **Codecs**: video and audio codecs (`hls.js`, `dash.js`, `flv.js`, or container MIME)
+- **Bitrate & Connection**: stream/decoded bitrate and estimated CDN bandwidth
+- **Time / Duration**, **Buffer health**, **Dropped frames**, **Playback**, **Tracks** (active audio/subtitle), and **Danmaku amount**
+- **`[Copy]` button**: copies the full stats snapshot to the clipboard
+
+> If you use a `customType` handler for `hls.js`, assign `player.plugins.hls = hls` inside your handler so NeoPlayer can read live codecs and bandwidth estimates.
+
+## Playback speed
+
+Open **Settings → Speed** to adjust playback speed with presets (`0.25x`–`2x`) or the continuous slider, or use `+`, `-`, and `Backspace` keyboard shortcuts.
 
 ## Keyboard shortcuts
 

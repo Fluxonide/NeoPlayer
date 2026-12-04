@@ -12,6 +12,8 @@ footer: NeoPlayer by Fluxonide · MIT licensed
   <a class="sidebar-link" :href="$withBase('/guide/')"><span>▤</span> Guide <b>02</b></a>
   <div class="sidebar-group-label">FEATURES</div>
   <a class="sidebar-link" :href="$withBase('/guide/#video-sources')"><span class="sidebar-icon purple">▶</span> Video sources</a>
+  <a class="sidebar-link" :href="$withBase('/guide/#theming')"><span class="sidebar-icon yellow">◈</span> Theming</a>
+  <a class="sidebar-link" :href="$withBase('/guide/#video-info-stats')"><span class="sidebar-icon green">▤</span> Video info</a>
   <a class="sidebar-link" :href="$withBase('/guide/#keyboard-shortcuts')"><span class="sidebar-icon yellow">⌨</span> Shortcuts</a>
   <a class="sidebar-link" :href="$withBase('/guide/#screenshots')"><span class="sidebar-icon green">▣</span> Screenshots</a>
   <a class="sidebar-link" :href="$withBase('/guide/#danmaku')"><span class="sidebar-icon pink">✳</span> Danmaku</a>
@@ -25,7 +27,7 @@ footer: NeoPlayer by Fluxonide · MIT licensed
     <div class="hero-kicker"><i></i> THE VIDEO PLAYER WITH PERSONALITY</div>
     <h1>PLAY<br>YOUR<br><span>WAY.</span></h1>
     <p class="hero-tagline">Who said video players had to be boring?</p>
-    <p class="hero-description">Video, danmaku, frame capture, and keyboard control. All in one player you can make your own.</p>
+    <p class="hero-description">Video, danmaku, live playback stats, frame capture, custom theming, and keyboard control. All in one player you can make your own.</p>
     <div class="hero-actions"><a class="button-primary" :href="$withBase('/guide/')">Read the guide <span>↗</span></a><a class="button-secondary" href="#live-demo">Try the player <span>↓</span></a></div>
     <div class="hero-stats"><div><small>MEDIA</small><strong>05<span>+</span></strong><em>formats</em></div><div><small>CAPTURE</small><strong>1080<span>p</span></strong><em>demo clip</em></div><div><small>LICENSE</small><strong>MIT</strong><em>open source</em></div></div>
   </div>
@@ -34,9 +36,9 @@ footer: NeoPlayer by Fluxonide · MIT licensed
 
 <section class="dashboard-section" id="features"><div class="section-header"><div><div class="section-kicker">01 / EXPLORE</div><h2>Everything you need<br>to hit play.</h2></div><p>Choose the parts that fit your app. NeoPlayer handles the rest.</p></div><div class="feature-grid">
   <a class="feature-card" :href="$withBase('/guide/#video-sources')"><span class="feature-number">01 / MEDIA</span><span class="feature-symbol purple">▶</span><h3>Video sources</h3><p>MP4, WebM, HLS, DASH, FLV, and custom playback handlers.</p><span class="feature-arrow">↗</span></a>
-  <a class="feature-card" :href="$withBase('/guide/#keyboard-shortcuts')"><span class="feature-number">02 / CONTROL</span><span class="feature-symbol yellow">⌨</span><h3>Keyboard shortcuts</h3><p>Seek, change speed, control volume, and toggle fullscreen.</p><span class="feature-arrow">↗</span></a>
-  <a class="feature-card" :href="$withBase('/guide/#screenshots')"><span class="feature-number">03 / CAPTURE</span><span class="feature-symbol green">▣</span><h3>Frame capture</h3><p>Save the current video frame as a PNG with the camera control or P.</p><span class="feature-arrow">↗</span></a>
-  <a class="feature-card" :href="$withBase('/guide/#danmaku')"><span class="feature-number">04 / COMMENTS</span><span class="feature-symbol pink">✳</span><h3>Danmaku</h3><p>Connect a comment API for timed messages across the screen.</p><span class="feature-arrow">↗</span></a>
+  <a class="feature-card" :href="$withBase('/guide/#theming')"><span class="feature-number">02 / THEME</span><span class="feature-symbol yellow">◈</span><h3>Theme &amp; icons</h3><p>Match your site with one color option or CSS variable across icons, bars, and sliders.</p><span class="feature-arrow">↗</span></a>
+  <a class="feature-card" :href="$withBase('/guide/#video-info-stats')"><span class="feature-number">03 / STATS</span><span class="feature-symbol green">▤</span><h3>Live video info</h3><p>Inspect FPS, codecs, bitrate, buffer health, dropped frames, and copy stats in one click.</p><span class="feature-arrow">↗</span></a>
+  <a class="feature-card" :href="$withBase('/guide/#keyboard-shortcuts')"><span class="feature-number">04 / CONTROL</span><span class="feature-symbol yellow">⌨</span><h3>Keyboard &amp; speed</h3><p>Seek, adjust 0.25x–2x speed, control volume, capture PNG frames, and toggle fullscreen.</p><span class="feature-arrow">↗</span></a>
 </div></section>
 
 <section class="install-panel"><div><div class="section-kicker">02 / GET STARTED</div><h2>One command.<br>Then play.</h2><a :href="$withBase('/guide/')">Setup and API reference ↗</a></div><div class="install-command"><small>TERMINAL</small><code>npm install neoplayer</code><span>⌘ C</span></div></section>
