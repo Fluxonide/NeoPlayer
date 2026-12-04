@@ -7,6 +7,7 @@ DPlayer.log*
 wxw
 .vscode
 package-lock.json
-docs/.vuepress/dist
+docs/.vitepress/dist
+docs/.vitepress/cache
 dist
 demo/test-keyboard.html

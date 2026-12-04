@@ -1,6 +1,5 @@
 ---
-sidebar: auto
-permalink: /guide/
+outline: deep
 ---
 
 <ThemeToggle />
@@ -52,12 +51,12 @@ Give the container a width. NeoPlayer fills that width and keeps the video's asp
 
 Set `video.url` to the media URL. NeoPlayer detects common streaming formats when `type` is `auto`.
 
-| Type | Format | Extra library |
-| --- | --- | --- |
-| `normal` | MP4, WebM and browser-supported video | None |
-| `hls` | HLS playlists | hls.js |
-| `dash` | MPEG-DASH | dash.js |
-| `flv` | FLV | flv.js |
+| Type     | Format                                | Extra library |
+| -------- | ------------------------------------- | ------------- |
+| `normal` | MP4, WebM and browser-supported video | None          |
+| `hls`    | HLS playlists                         | hls.js        |
+| `dash`   | MPEG-DASH                             | dash.js       |
+| `flv`    | FLV                                   | flv.js        |
 
 Load the relevant library before creating the player. You can also supply a custom playback function through `video.customType`.
 
@@ -90,26 +89,26 @@ const player = new NeoPlayer({
 
 ## Player options
 
-| Option | Purpose |
-| --- | --- |
-| `container` | Required HTML element for the player |
-| `video` | Required media source or quality list |
-| `autoplay` | Start playback when allowed by the browser |
-| `theme` | Accent color for icons, bars, sliders, and toggles (e.g. `'#dafa75'`) |
-| `loop` | Repeat the current video |
-| `live` | Enable live stream UI badge and behavior |
-| `volume` | Initial volume from `0` to `1` |
+| Option          | Purpose                                                                         |
+| --------------- | ------------------------------------------------------------------------------- |
+| `container`     | Required HTML element for the player                                            |
+| `video`         | Required media source or quality list                                           |
+| `autoplay`      | Start playback when allowed by the browser                                      |
+| `theme`         | Accent color for icons, bars, sliders, and toggles (e.g. `'#dafa75'`)           |
+| `loop`          | Repeat the current video                                                        |
+| `live`          | Enable live stream UI badge and behavior                                        |
+| `volume`        | Initial volume from `0` to `1`                                                  |
 | `playbackSpeed` | Custom list of speed presets (defaults to `[0.25, 0.5, 0.75, 1, 1.25, 1.5, 2]`) |
-| `hotkey` | Enable player keyboard shortcuts |
-| `globalHotkey` | Listen for keyboard shortcuts even when the player is not focused |
-| `screenshot` | Show the camera button |
-| `airplay` | Show AirPlay control when supported |
-| `chromecast` | Show Chromecast control when supported |
-| `lang` | Interface language (`en`, `zh-cn`, `zh-tw`, `ko`, `de`, `ja`, `ru`) |
-| `subtitle` | External subtitle track or list of tracks |
-| `danmaku` | Timed comment connection |
-| `contextmenu` | Additional right-click menu items |
-| `highlight` | Mark selected moments on the progress bar |
+| `hotkey`        | Enable player keyboard shortcuts                                                |
+| `globalHotkey`  | Listen for keyboard shortcuts even when the player is not focused               |
+| `screenshot`    | Show the camera button                                                          |
+| `airplay`       | Show AirPlay control when supported                                             |
+| `chromecast`    | Show Chromecast control when supported                                          |
+| `lang`          | Interface language (`en`, `zh-cn`, `zh-tw`, `ko`, `de`, `ja`, `ru`)             |
+| `subtitle`      | External subtitle track or list of tracks                                       |
+| `danmaku`       | Timed comment connection                                                        |
+| `contextmenu`   | Additional right-click menu items                                               |
+| `highlight`     | Mark selected moments on the progress bar                                       |
 
 ## Theming
 
@@ -150,19 +149,19 @@ Open **Settings → Speed** to adjust playback speed with presets (`0.25x`–`2x
 
 Keyboard shortcuts work when the player has focus.
 
-| Key | Action |
-| --- | --- |
-| `Space` | Play or pause |
-| `←` / `→` | Seek back or forward 5 seconds |
-| `↑` / `↓` | Change volume |
-| `A` / `D` | Seek back or forward 5 seconds |
-| `+` / `-` | Change playback speed |
-| `Backspace` | Reset playback speed |
-| `P` | Download the current frame as a PNG |
-| `F` | Browser fullscreen |
-| `W` / `E` | Web fullscreen |
-| `M` | Mute or unmute |
-| `0`–`9` | Jump to 0%–90% of the video |
+| Key         | Action                              |
+| ----------- | ----------------------------------- |
+| `Space`     | Play or pause                       |
+| `←` / `→`   | Seek back or forward 5 seconds      |
+| `↑` / `↓`   | Change volume                       |
+| `A` / `D`   | Seek back or forward 5 seconds      |
+| `+` / `-`   | Change playback speed               |
+| `Backspace` | Reset playback speed                |
+| `P`         | Download the current frame as a PNG |
+| `F`         | Browser fullscreen                  |
+| `W` / `E`   | Web fullscreen                      |
+| `M`         | Mute or unmute                      |
+| `0`–`9`     | Jump to 0%–90% of the video         |
 
 ## Screenshots
 
