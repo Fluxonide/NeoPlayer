@@ -387,12 +387,41 @@ class NeoPlayer {
         }
     }
 
+    private attachHlsCodecListeners(hlsInst: unknown): void {
+        const hls = hlsInst as { on?: (event: string, cb: (e: string, data: unknown) => void) => void };
+        if (typeof hls?.on !== 'function') return;
+
+        const win = window as typeof window & { Hls?: { Events?: Record<string, string> } };
+        type CodecTrack = { codec?: string; levelCodec?: string; container?: string };
+        type CodecPayload = {
+            video?: CodecTrack;
+            audio?: CodecTrack;
+            audiovideo?: CodecTrack;
+            tracks?: { video?: CodecTrack; audio?: CodecTrack; audiovideo?: CodecTrack };
+        };
+        const captureHlsCodecs = (_event: string, raw: unknown): void => {
+            const data = raw as CodecPayload;
+            const tracks = data?.tracks ?? data;
+            const vCodec = tracks?.video?.levelCodec || tracks?.video?.codec || tracks?.audiovideo?.levelCodec || tracks?.audiovideo?.codec;
+            const aCodec = tracks?.audio?.levelCodec || tracks?.audio?.codec;
+            if (vCodec || aCodec) {
+                this.plugins.hlsCodecs = { video: vCodec, audio: aCodec };
+            }
+        };
+
+        hls.on(win.Hls?.Events?.BUFFER_CODECS ?? 'hlsBufferCodecs', captureHlsCodecs);
+        hls.on(win.Hls?.Events?.BUFFER_CREATED ?? 'hlsBufferCreated', captureHlsCodecs);
+    }
+
     initMSE(video: HTMLVideoElement, type: string): void {
         this.type = type;
 
         if (this.options.video.customType?.[type]) {
             if (typeof this.options.video.customType[type] === 'function') {
                 this.options.video.customType[type](this.video, this);
+                if (this.plugins.hls) {
+                    this.attachHlsCodecListeners(this.plugins.hls);
+                }
             } else {
                 console.error(`Illegal customType: ${type}`);
             }
@@ -460,26 +489,9 @@ class NeoPlayer {
                         };
                         const hls = new win.Hls(Object.assign(defaultHlsConfig, this.options.pluginOptions?.hls ?? {}));
                         this.plugins.hls = hls;
+                        this.attachHlsCodecListeners(hls);
 
                         if (typeof hls.on === 'function') {
-                            type CodecTrack = { codec?: string; levelCodec?: string; container?: string };
-                            type CodecPayload = {
-                                video?: CodecTrack;
-                                audio?: CodecTrack;
-                                audiovideo?: CodecTrack;
-                                tracks?: { video?: CodecTrack; audio?: CodecTrack; audiovideo?: CodecTrack };
-                            };
-                            const captureHlsCodecs = (_event: string, data: CodecPayload): void => {
-                                const tracks = data?.tracks ?? data;
-                                const vCodec = tracks?.video?.levelCodec || tracks?.video?.codec || tracks?.audiovideo?.levelCodec || tracks?.audiovideo?.codec;
-                                const aCodec = tracks?.audio?.levelCodec || tracks?.audio?.codec;
-                                if (vCodec || aCodec) {
-                                    this.plugins.hlsCodecs = { video: vCodec, audio: aCodec };
-                                }
-                            };
-                            hls.on(win.Hls.Events?.BUFFER_CODECS ?? 'hlsBufferCodecs', captureHlsCodecs);
-                            hls.on(win.Hls.Events?.BUFFER_CREATED ?? 'hlsBufferCreated', captureHlsCodecs);
-
                             hls.on(win.Hls.Events?.ERROR ?? 'hlsError', (_event: string, data: { fatal?: boolean; type?: string; details?: string }) => {
                                 if (data.fatal) {
                                     switch (data.type) {
