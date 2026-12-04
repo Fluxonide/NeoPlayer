@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/neoplayer"><img src="https://img.shields.io/npm/v/neoplayer?style=for-the-badge&label=npm&labelColor=151926&color=dafa75&logo=npm&logoColor=dafa75" alt="npm version"></a>
-  <a href="https://www.npmjs.com/package/neoplayer"><img src="https://img.shields.io/npm/dm/neoplayer?style=for-the-badge&label=downloads&labelColor=151926&color=aebaff" alt="npm downloads"></a>
+  <a href="https://www.npmjs.com/package/neoplayer"><img src="https://img.shields.io/npm/d18m/neoplayer.svg?style=for-the-badge&label=downloads&labelColor=151926&color=aebaff" alt="npm downloads"></a>
 </p>
 
 ## Introduction
