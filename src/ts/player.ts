@@ -426,7 +426,7 @@ class NeoPlayer {
                 destroy(): void;
                 startLoad(): void;
                 recoverMediaError(): void;
-                on(event: string, cb: (e: string, data: { fatal?: boolean; type?: string; details?: string }) => void): void;
+                on(event: string, cb: (e: string, data: any) => void): void;
             };
         };
         type FlvLib = { isSupported(): boolean; createPlayer(ds: unknown, cfg: unknown): { attachMediaElement(v: HTMLVideoElement): void; load(): void; unload(): void; detachMediaElement(): void; destroy(): void } };
@@ -462,6 +462,24 @@ class NeoPlayer {
                         this.plugins.hls = hls;
 
                         if (typeof hls.on === 'function') {
+                            type CodecTrack = { codec?: string; levelCodec?: string; container?: string };
+                            type CodecPayload = {
+                                video?: CodecTrack;
+                                audio?: CodecTrack;
+                                audiovideo?: CodecTrack;
+                                tracks?: { video?: CodecTrack; audio?: CodecTrack; audiovideo?: CodecTrack };
+                            };
+                            const captureHlsCodecs = (_event: string, data: CodecPayload): void => {
+                                const tracks = data?.tracks ?? data;
+                                const vCodec = tracks?.video?.levelCodec || tracks?.video?.codec || tracks?.audiovideo?.levelCodec || tracks?.audiovideo?.codec;
+                                const aCodec = tracks?.audio?.levelCodec || tracks?.audio?.codec;
+                                if (vCodec || aCodec) {
+                                    this.plugins.hlsCodecs = { video: vCodec, audio: aCodec };
+                                }
+                            };
+                            hls.on(win.Hls.Events?.BUFFER_CODECS ?? 'hlsBufferCodecs', captureHlsCodecs);
+                            hls.on(win.Hls.Events?.BUFFER_CREATED ?? 'hlsBufferCreated', captureHlsCodecs);
+
                             hls.on(win.Hls.Events?.ERROR ?? 'hlsError', (_event: string, data: { fatal?: boolean; type?: string; details?: string }) => {
                                 if (data.fatal) {
                                     switch (data.type) {
@@ -486,6 +504,7 @@ class NeoPlayer {
                         this.events.on('destroy', () => {
                             hls.destroy();
                             delete this.plugins.hls;
+                            delete this.plugins.hlsCodecs;
                         });
                     } else {
                         this.notice('Error: Hls is not supported.');

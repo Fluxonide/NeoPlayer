@@ -23,7 +23,16 @@ interface HlsPlugin {
     levels?: HlsLevel[];
     currentLevel?: number;
     loadLevel?: number;
+    audioTrack?: number;
+    audioTracks?: Array<{ audioCodec?: string; codec?: string }>;
     bandwidthEstimate?: number;
+    bufferController?: {
+        tracks?: {
+            video?: { codec?: string; levelCodec?: string };
+            audio?: { codec?: string; levelCodec?: string };
+            audiovideo?: { codec?: string; levelCodec?: string };
+        };
+    };
 }
 
 interface DashPlugin {
@@ -45,11 +54,6 @@ interface FlvPlugin {
     statisticsInfo?: {
         speed?: number;
     };
-}
-
-interface NetworkInfo {
-    downlink?: number;
-    effectiveType?: string;
 }
 
 class InfoPanel {
@@ -234,10 +238,26 @@ class InfoPanel {
             const idx = hls.currentLevel !== undefined && hls.currentLevel >= 0 ? hls.currentLevel : (hls.loadLevel ?? 0);
             const level = hls.levels[idx];
             if (level) {
-                const parts = [level.videoCodec, level.audioCodec].filter(Boolean);
+                const audioTrackCodec = hls.audioTracks?.[hls.audioTrack ?? 0]?.audioCodec || hls.audioTracks?.[hls.audioTrack ?? 0]?.codec;
+                const parts = [level.videoCodec, level.audioCodec || audioTrackCodec].filter(Boolean);
                 if (parts.length > 0) return parts.join(' / ');
                 if (level.codecs) return level.codecs;
+                if (level.attrs?.CODECS) return level.attrs.CODECS;
             }
+        }
+
+        const hlsCodecs = this.player.plugins.hlsCodecs as { video?: string; audio?: string } | undefined;
+        if (hlsCodecs) {
+            const parts = [hlsCodecs.video, hlsCodecs.audio].filter(Boolean);
+            if (parts.length > 0) return parts.join(' / ');
+        }
+
+        const bufTracks = hls?.bufferController?.tracks;
+        if (bufTracks) {
+            const vCodec = bufTracks.video?.levelCodec || bufTracks.video?.codec || bufTracks.audiovideo?.levelCodec || bufTracks.audiovideo?.codec;
+            const aCodec = bufTracks.audio?.levelCodec || bufTracks.audio?.codec;
+            const parts = [vCodec, aCodec].filter(Boolean);
+            if (parts.length > 0) return parts.join(' / ');
         }
 
         const dash = this.player.plugins.dash as DashPlugin | undefined;
@@ -255,7 +275,9 @@ class InfoPanel {
             if (flv.mediaInfo.mimeType) return flv.mediaInfo.mimeType;
         }
 
-        const cleanUrl = (this.video.currentSrc || url).split(/[?#]/)[0].toLowerCase();
+        const isBlob = Boolean(this.video.currentSrc?.startsWith('blob:'));
+        const effectiveSrc = this.video.currentSrc && !isBlob ? this.video.currentSrc : url;
+        const cleanUrl = effectiveSrc.split(/[?#]/)[0].toLowerCase();
         const ext = cleanUrl.includes('.') ? cleanUrl.split('.').pop() : '';
         const mimeMap: Record<string, string> = {
             mp4: 'MP4 (video/mp4)',
@@ -264,12 +286,15 @@ class InfoPanel {
             ogv: 'Ogg (video/ogg)',
             ogg: 'Ogg (video/ogg)',
             mov: 'MOV (video/quicktime)',
-            m3u8: 'HLS (application/vnd.apple.mpegurl)',
-            mpd: 'DASH (application/dash+xml)',
-            flv: 'FLV (video/x-flv)',
+            m3u8: isBlob ? 'HLS (MSE)' : 'HLS (application/vnd.apple.mpegurl)',
+            mpd: isBlob ? 'DASH (MSE)' : 'DASH (application/dash+xml)',
+            flv: isBlob ? 'FLV (MSE)' : 'FLV (video/x-flv)',
         };
         if (ext && mimeMap[ext]) {
-            return `${mimeMap[ext]} · native`;
+            return isBlob ? mimeMap[ext] : `${mimeMap[ext]} · native`;
+        }
+        if (this.player.type === 'hls') {
+            return 'HLS (MSE)';
         }
         return 'Native (browser-managed)';
     }
@@ -324,34 +349,22 @@ class InfoPanel {
     }
 
     private formatConnection(): string {
-        const parts: string[] = [];
-
         const hls = this.player.plugins.hls as HlsPlugin | undefined;
         const dash = this.player.plugins.dash as DashPlugin | undefined;
         const flv = this.player.plugins.flvjs as FlvPlugin | undefined;
 
         if (hls?.bandwidthEstimate && hls.bandwidthEstimate > 0) {
-            parts.push(`${this.formatBps(hls.bandwidthEstimate)} est.`);
-        } else if (dash?.getAverageThroughput) {
+            return `${this.formatBps(hls.bandwidthEstimate)} est.`;
+        }
+        if (dash?.getAverageThroughput) {
             const tp = dash.getAverageThroughput('video');
-            if (tp > 0) parts.push(`${this.formatBps(tp * 1000)} est.`);
-        } else if (flv?.statisticsInfo?.speed && flv.statisticsInfo.speed > 0) {
-            parts.push(`${flv.statisticsInfo.speed.toFixed(1)} KB/s`);
+            if (tp > 0) return `${this.formatBps(tp * 1000)} est.`;
+        }
+        if (flv?.statisticsInfo?.speed && flv.statisticsInfo.speed > 0) {
+            return `${flv.statisticsInfo.speed.toFixed(1)} KB/s`;
         }
 
-        const nav = navigator as Navigator & { connection?: NetworkInfo };
-        if (nav.connection) {
-            const net: string[] = [];
-            if (typeof nav.connection.downlink === 'number' && nav.connection.downlink > 0) {
-                net.push(`${nav.connection.downlink.toFixed(1)} Mbps`);
-            }
-            if (nav.connection.effectiveType) {
-                net.push(nav.connection.effectiveType);
-            }
-            if (net.length > 0) parts.push(net.join(' · '));
-        }
-
-        return parts.length > 0 ? parts.join(' | ') : 'N/A';
+        return 'N/A';
     }
 
     private formatBps(bps: number): string {
