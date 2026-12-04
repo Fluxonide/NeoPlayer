@@ -86,12 +86,12 @@ class Timer {
                 currentPlayPos = this.player.video.currentTime;
 
                 if (!bufferingDetected && currentPlayPos === lastPlayPos && !this.player.video.paused) {
-                    this.player.container.classList.add('dplayer-loading');
+                    this.player.container.classList.add('neoplayer-loading');
                     bufferingDetected = true;
                 }
 
                 if (bufferingDetected && currentPlayPos > lastPlayPos && !this.player.video.paused) {
-                    this.player.container.classList.remove('dplayer-loading');
+                    this.player.container.classList.remove('neoplayer-loading');
                     bufferingDetected = false;
                     this.stalledCount = 0;
                 }

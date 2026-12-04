@@ -51,30 +51,30 @@ class Comment {
 
     show(): void {
         this.player.controller.disableAutoHide = true;
-        this.player.template.controller.classList.add('dplayer-controller-comment');
-        this.player.template.mask.classList.add('dplayer-mask-show');
-        this.player.container.classList.add('dplayer-show-controller');
+        this.player.template.controller.classList.add('neoplayer-controller-comment');
+        this.player.template.mask.classList.add('neoplayer-mask-show');
+        this.player.container.classList.add('neoplayer-show-controller');
         this.player.template.commentInput.focus();
     }
 
     hide(): void {
-        this.player.template.controller.classList.remove('dplayer-controller-comment');
-        this.player.template.mask.classList.remove('dplayer-mask-show');
-        this.player.container.classList.remove('dplayer-show-controller');
+        this.player.template.controller.classList.remove('neoplayer-controller-comment');
+        this.player.template.mask.classList.remove('neoplayer-mask-show');
+        this.player.container.classList.remove('neoplayer-show-controller');
         this.player.controller.disableAutoHide = false;
         this.hideSetting();
     }
 
     showSetting(): void {
-        this.player.template.commentSettingBox.classList.add('dplayer-comment-setting-open');
+        this.player.template.commentSettingBox.classList.add('neoplayer-comment-setting-open');
     }
 
     hideSetting(): void {
-        this.player.template.commentSettingBox.classList.remove('dplayer-comment-setting-open');
+        this.player.template.commentSettingBox.classList.remove('neoplayer-comment-setting-open');
     }
 
     toggleSetting(): void {
-        if (this.player.template.commentSettingBox.classList.contains('dplayer-comment-setting-open')) {
+        if (this.player.template.commentSettingBox.classList.contains('neoplayer-comment-setting-open')) {
             this.hideSetting();
         } else {
             this.showSetting();
@@ -90,8 +90,8 @@ class Comment {
             return;
         }
 
-        const colorInput = this.player.container.querySelector<HTMLInputElement>('.dplayer-comment-setting-color input:checked');
-        const typeInput = this.player.container.querySelector<HTMLInputElement>('.dplayer-comment-setting-type input:checked');
+        const colorInput = this.player.container.querySelector<HTMLInputElement>('.neoplayer-comment-setting-color input:checked');
+        const typeInput = this.player.container.querySelector<HTMLInputElement>('.neoplayer-comment-setting-type input:checked');
 
         this.player.danmaku!.send(
             {

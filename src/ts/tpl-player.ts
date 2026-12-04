@@ -31,23 +31,23 @@ export function tplPlayer(data: PlayerTplData): string {
     const theme = escAttr(options.theme ?? '#b7daff');
     const speeds = options.playbackSpeed ?? [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
 
-    const speedTicks = speeds.map((v) => `<div class="dplayer-speed-slider-tick${v === 1 ? ' dplayer-speed-slider-tick-active' : ''}" data-speed="${v}"></div>`).join('');
+    const speedTicks = speeds.map((v) => `<div class="neoplayer-speed-slider-tick${v === 1 ? ' neoplayer-speed-slider-tick-active' : ''}" data-speed="${v}"></div>`).join('');
 
     const speedMenuItems = speeds
         .filter((v) => v >= 1)
         .map(
             (v) =>
-                `<button type="button" class="dplayer-setting-speed-item${v === 1 ? ' dplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`
+                `<button type="button" class="neoplayer-setting-speed-item${v === 1 ? ' neoplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`
         )
         .join('');
 
     const qualityHtml = options.video.quality
         ? `
-        <div class="dplayer-quality">
-            <button class="dplayer-icon dplayer-quality-icon">${escText(options.video.quality[options.video.defaultQuality ?? 0].name)}</button>
-            <div class="dplayer-quality-mask">
-                <div class="dplayer-quality-list">
-                    ${options.video.quality.map((q, i) => `<div class="dplayer-quality-item" data-index="${i}">${escText(q.name)}</div>`).join('')}
+        <div class="neoplayer-quality">
+            <button class="neoplayer-icon neoplayer-quality-icon">${escText(options.video.quality[options.video.defaultQuality ?? 0].name)}</button>
+            <div class="neoplayer-quality-mask">
+                <div class="neoplayer-quality-list">
+                    ${options.video.quality.map((q, i) => `<div class="neoplayer-quality-item" data-index="${i}">${escText(q.name)}</div>`).join('')}
                 </div>
             </div>
         </div>`
@@ -55,22 +55,22 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const screenshotHtml = options.screenshot
         ? `
-        <div class="dplayer-icon dplayer-camera-icon" data-balloon="${escAttr(tran('screenshot'))}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">${icons.camera}</span>
+        <div class="neoplayer-icon neoplayer-camera-icon" data-balloon="${escAttr(tran('screenshot'))}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">${icons.camera}</span>
         </div>`
         : '';
 
     const airplayHtml = options.airplay
         ? `
-        <div class="dplayer-icon dplayer-airplay-icon" data-balloon="${escAttr(tran('airplay'))}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">${icons.airplay}</span>
+        <div class="neoplayer-icon neoplayer-airplay-icon" data-balloon="${escAttr(tran('airplay'))}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">${icons.airplay}</span>
         </div>`
         : '';
 
     const chromecastHtml = options.chromecast
         ? `
-        <div class="dplayer-icon dplayer-chromecast-icon" data-balloon="${escAttr(tran('chromecast'))}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">${icons.chromecast}</span>
+        <div class="neoplayer-icon neoplayer-chromecast-icon" data-balloon="${escAttr(tran('chromecast'))}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">${icons.chromecast}</span>
         </div>`
         : '';
 
@@ -78,84 +78,84 @@ export function tplPlayer(data: PlayerTplData): string {
     if (options.subtitle) {
         if (typeof options.subtitle.url === 'string') {
             subtitleHtml = `
-            <div class="dplayer-subtitle-btn">
-                <button class="dplayer-icon dplayer-subtitle-icon" data-balloon="${escAttr(tran('hide-subs'))}" data-balloon-pos="up">
-                    <span class="dplayer-icon-content">${icons.subtitle}</span>
+            <div class="neoplayer-subtitle-btn">
+                <button class="neoplayer-icon neoplayer-subtitle-icon" data-balloon="${escAttr(tran('hide-subs'))}" data-balloon-pos="up">
+                    <span class="neoplayer-icon-content">${icons.subtitle}</span>
                 </button>
             </div>`;
         } else {
             const items = (options.subtitle.url as SubtitleUrlItem[])
                 .map((sub) => {
                     const label = sub.lang ? (sub.name ? `${escText(sub.name)} (${escText(tran(sub.lang))})` : escText(tran(sub.lang))) : escText(sub.name ?? '');
-                    return `<div class="dplayer-subtitles-item" data-subtitle="${escAttr(sub.subtitle ?? '')}"><span class="dplayer-label">${label}</span></div>`;
+                    return `<div class="neoplayer-subtitles-item" data-subtitle="${escAttr(sub.subtitle ?? '')}"><span class="neoplayer-label">${label}</span></div>`;
                 })
                 .join('');
             subtitleHtml = `
-            <div class="dplayer-subtitles">
-                <button class="dplayer-icon dplayer-subtitles-icon" data-balloon="${escAttr(tran('subtitle'))}" data-balloon-pos="up">
-                    <span class="dplayer-icon-content">${icons.subtitle}</span>
+            <div class="neoplayer-subtitles">
+                <button class="neoplayer-icon neoplayer-subtitles-icon" data-balloon="${escAttr(tran('subtitle'))}" data-balloon-pos="up">
+                    <span class="neoplayer-icon-content">${icons.subtitle}</span>
                 </button>
-                <div class="dplayer-subtitles-box">
-                    <div class="dplayer-subtitles-panel">${items}</div>
+                <div class="neoplayer-subtitles-box">
+                    <div class="neoplayer-subtitles-panel">${items}</div>
                 </div>
             </div>`;
         }
     }
 
-    const logoHtml = (options as NeoPlayerOptions & { logo?: string }).logo ? `<div class="dplayer-logo"><img src="${escAttr((options as NeoPlayerOptions & { logo?: string }).logo)}"></div>` : '';
+    const logoHtml = (options as NeoPlayerOptions & { logo?: string }).logo ? `<div class="neoplayer-logo"><img src="${escAttr((options as NeoPlayerOptions & { logo?: string }).logo)}"></div>` : '';
 
     const commentBoxHtml = options.danmaku
         ? `
-    <div class="dplayer-icons dplayer-comment-box">
-        <button class="dplayer-icon dplayer-comment-setting-icon" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">${icons.pallette}</span>
+    <div class="neoplayer-icons neoplayer-comment-box">
+        <button class="neoplayer-icon neoplayer-comment-setting-icon" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">${icons.pallette}</span>
         </button>
-        <div class="dplayer-comment-setting-box">
-            <div class="dplayer-comment-setting-color">
-                <div class="dplayer-comment-setting-title">${escText(tran('set-danmaku-color'))}</div>
-                <label><input type="radio" name="dplayer-danmaku-color-${index}" value="#fff" checked><span style="background:#fff"></span></label>
-                <label><input type="radio" name="dplayer-danmaku-color-${index}" value="#e54256"><span style="background:#e54256"></span></label>
-                <label><input type="radio" name="dplayer-danmaku-color-${index}" value="#ffe133"><span style="background:#ffe133"></span></label>
-                <label><input type="radio" name="dplayer-danmaku-color-${index}" value="#64DD17"><span style="background:#64DD17"></span></label>
-                <label><input type="radio" name="dplayer-danmaku-color-${index}" value="#39ccff"><span style="background:#39ccff"></span></label>
-                <label><input type="radio" name="dplayer-danmaku-color-${index}" value="#D500F9"><span style="background:#D500F9"></span></label>
+        <div class="neoplayer-comment-setting-box">
+            <div class="neoplayer-comment-setting-color">
+                <div class="neoplayer-comment-setting-title">${escText(tran('set-danmaku-color'))}</div>
+                <label><input type="radio" name="neoplayer-danmaku-color-${index}" value="#fff" checked><span style="background:#fff"></span></label>
+                <label><input type="radio" name="neoplayer-danmaku-color-${index}" value="#e54256"><span style="background:#e54256"></span></label>
+                <label><input type="radio" name="neoplayer-danmaku-color-${index}" value="#ffe133"><span style="background:#ffe133"></span></label>
+                <label><input type="radio" name="neoplayer-danmaku-color-${index}" value="#64DD17"><span style="background:#64DD17"></span></label>
+                <label><input type="radio" name="neoplayer-danmaku-color-${index}" value="#39ccff"><span style="background:#39ccff"></span></label>
+                <label><input type="radio" name="neoplayer-danmaku-color-${index}" value="#D500F9"><span style="background:#D500F9"></span></label>
             </div>
-            <div class="dplayer-comment-setting-type">
-                <div class="dplayer-comment-setting-title">${escText(tran('set-danmaku-type'))}</div>
-                <label><input type="radio" name="dplayer-danmaku-type-${index}" value="1"><span>${escText(tran('top'))}</span></label>
-                <label><input type="radio" name="dplayer-danmaku-type-${index}" value="0" checked><span>${escText(tran('rolling'))}</span></label>
-                <label><input type="radio" name="dplayer-danmaku-type-${index}" value="2"><span>${escText(tran('bottom'))}</span></label>
+            <div class="neoplayer-comment-setting-type">
+                <div class="neoplayer-comment-setting-title">${escText(tran('set-danmaku-type'))}</div>
+                <label><input type="radio" name="neoplayer-danmaku-type-${index}" value="1"><span>${escText(tran('top'))}</span></label>
+                <label><input type="radio" name="neoplayer-danmaku-type-${index}" value="0" checked><span>${escText(tran('rolling'))}</span></label>
+                <label><input type="radio" name="neoplayer-danmaku-type-${index}" value="2"><span>${escText(tran('bottom'))}</span></label>
             </div>
         </div>
-        <input class="dplayer-comment-input" type="text" placeholder="${escAttr(tran('input-danmaku-enter'))}" maxlength="30">
-        <button class="dplayer-icon dplayer-send-icon" data-balloon="${escAttr(tran('send'))}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">${icons.send}</span>
+        <input class="neoplayer-comment-input" type="text" placeholder="${escAttr(tran('input-danmaku-enter'))}" maxlength="30">
+        <button class="neoplayer-icon neoplayer-send-icon" data-balloon="${escAttr(tran('send'))}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">${icons.send}</span>
         </button>
     </div>`
         : '';
 
     const danmakuSettingsHtml = options.danmaku
         ? `
-                    <div class="dplayer-setting-item dplayer-setting-showdan">
-                        <span class="dplayer-label">${escText(tran('show-danmaku'))}</span>
-                        <div class="dplayer-toggle">
-                            <input class="dplayer-showdan-setting-input" type="checkbox" name="dplayer-toggle-dan">
-                            <label for="dplayer-toggle-dan"></label>
+                    <div class="neoplayer-setting-item neoplayer-setting-showdan">
+                        <span class="neoplayer-label">${escText(tran('show-danmaku'))}</span>
+                        <div class="neoplayer-toggle">
+                            <input class="neoplayer-showdan-setting-input" type="checkbox" name="neoplayer-toggle-dan">
+                            <label for="neoplayer-toggle-dan"></label>
                         </div>
                     </div>
-                    <div class="dplayer-setting-item dplayer-setting-danunlimit">
-                        <span class="dplayer-label">${escText(tran('unlimited-danmaku'))}</span>
-                        <div class="dplayer-toggle">
-                            <input class="dplayer-danunlimit-setting-input" type="checkbox" name="dplayer-toggle-danunlimit">
-                            <label for="dplayer-toggle-danunlimit"></label>
+                    <div class="neoplayer-setting-item neoplayer-setting-danunlimit">
+                        <span class="neoplayer-label">${escText(tran('unlimited-danmaku'))}</span>
+                        <div class="neoplayer-toggle">
+                            <input class="neoplayer-danunlimit-setting-input" type="checkbox" name="neoplayer-toggle-danunlimit">
+                            <label for="neoplayer-toggle-danunlimit"></label>
                         </div>
                     </div>
-                    <div class="dplayer-setting-item dplayer-setting-danmaku">
-                        <span class="dplayer-label">${escText(tran('opacity-danmaku'))}</span>
-                        <div class="dplayer-danmaku-bar-wrap">
-                            <div class="dplayer-danmaku-bar">
-                                <div class="dplayer-danmaku-bar-inner">
-                                    <span class="dplayer-thumb"></span>
+                    <div class="neoplayer-setting-item neoplayer-setting-danmaku">
+                        <span class="neoplayer-label">${escText(tran('opacity-danmaku'))}</span>
+                        <div class="neoplayer-danmaku-bar-wrap">
+                            <div class="neoplayer-danmaku-bar">
+                                <div class="neoplayer-danmaku-bar-inner">
+                                    <span class="neoplayer-thumb"></span>
                                 </div>
                             </div>
                         </div>
@@ -164,9 +164,9 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const infoDanmakuHtml = options.danmaku
         ? `
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-danmaku-amount">
-        <span class="dplayer-info-panel-item-title">Danmaku amount</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-danmaku-amount">
+        <span class="neoplayer-info-panel-item-title">Danmaku amount</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>`
         : '';
 
@@ -175,185 +175,185 @@ export function tplPlayer(data: PlayerTplData): string {
             const href = item.link ? escAttr(item.link) : 'javascript:void(0);';
             const target = item.link ? ' target="_blank"' : '';
             const label = item.key ? escText(tran(item.key)) : escText(item.text ?? '');
-            return `<div class="dplayer-menu-item"><a${target} href="${href}">${label}</a></div>`;
+            return `<div class="neoplayer-menu-item"><a${target} href="${href}">${label}</a></div>`;
         })
         .join('');
 
-    const liveBadge = options.live ? `<span class="dplayer-live-badge"><span class="dplayer-live-dot" style="background:var(--neoplayer-theme, ${theme});"></span>${escText(tran('live'))}</span>` : '';
+    const liveBadge = options.live ? `<span class="neoplayer-live-badge"><span class="neoplayer-live-dot" style="background:var(--neoplayer-theme, ${theme});"></span>${escText(tran('live'))}</span>` : '';
 
-    return `<div class="dplayer-mask"></div>
-<div class="dplayer-video-wrap">
+    return `<div class="neoplayer-mask"></div>
+<div class="neoplayer-video-wrap">
     ${tplVideo(data.video)}
     ${logoHtml}
-    <div class="dplayer-danmaku"${options.danmaku?.bottom ? ` style="margin-bottom:${escAttr(options.danmaku.bottom)}"` : ''}>
-        <div class="dplayer-danmaku-item dplayer-danmaku-item--demo"></div>
+    <div class="neoplayer-danmaku"${options.danmaku?.bottom ? ` style="margin-bottom:${escAttr(options.danmaku.bottom)}"` : ''}>
+        <div class="neoplayer-danmaku-item neoplayer-danmaku-item--demo"></div>
     </div>
-    <div class="dplayer-subtitle"></div>
-    <div class="dplayer-bezel">
-        <span class="dplayer-bezel-icon"></span>
-        ${options.danmaku ? `<span class="dplayer-danloading">${escText(tran('danmaku-loading'))}</span>` : ''}
+    <div class="neoplayer-subtitle"></div>
+    <div class="neoplayer-bezel">
+        <span class="neoplayer-bezel-icon"></span>
+        ${options.danmaku ? `<span class="neoplayer-danloading">${escText(tran('danmaku-loading'))}</span>` : ''}
         <span class="diplayer-loading-icon">${icons.loading}</span>
     </div>
 </div>
-<div class="dplayer-controller-mask"></div>
-<div class="dplayer-controller">
+<div class="neoplayer-controller-mask"></div>
+<div class="neoplayer-controller">
     ${commentBoxHtml}
-    <div class="dplayer-icons dplayer-icons-left">
-        <button class="dplayer-icon dplayer-play-icon">
-            <span class="dplayer-icon-content">${icons.play}</span>
+    <div class="neoplayer-icons neoplayer-icons-left">
+        <button class="neoplayer-icon neoplayer-play-icon">
+            <span class="neoplayer-icon-content">${icons.play}</span>
         </button>
-        <div class="dplayer-volume">
-            <button class="dplayer-icon dplayer-volume-icon">
-                <span class="dplayer-icon-content">${icons.volumeDown}</span>
+        <div class="neoplayer-volume">
+            <button class="neoplayer-icon neoplayer-volume-icon">
+                <span class="neoplayer-icon-content">${icons.volumeDown}</span>
             </button>
-            <div class="dplayer-volume-bar-wrap" data-balloon-pos="up">
-                <div class="dplayer-volume-bar">
-                    <div class="dplayer-volume-bar-inner" style="background:var(--neoplayer-theme, ${theme});">
-                        <span class="dplayer-thumb" style="background:var(--neoplayer-theme, ${theme})"></span>
+            <div class="neoplayer-volume-bar-wrap" data-balloon-pos="up">
+                <div class="neoplayer-volume-bar">
+                    <div class="neoplayer-volume-bar-inner" style="background:var(--neoplayer-theme, ${theme});">
+                        <span class="neoplayer-thumb" style="background:var(--neoplayer-theme, ${theme})"></span>
                     </div>
                 </div>
             </div>
         </div>
-        <span class="dplayer-time">
-            <span class="dplayer-ptime">0:00</span> /
-            <span class="dplayer-dtime">0:00</span>
+        <span class="neoplayer-time">
+            <span class="neoplayer-ptime">0:00</span> /
+            <span class="neoplayer-dtime">0:00</span>
         </span>
-        <div class="dplayer-speed-wrap">
-            <button type="button" aria-expanded="false" class="dplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
+        <div class="neoplayer-speed-wrap">
+            <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
         </div>
         ${liveBadge}
     </div>
-    <div class="dplayer-icons dplayer-icons-right">
+    <div class="neoplayer-icons neoplayer-icons-right">
         ${qualityHtml}
         ${screenshotHtml}
         ${airplayHtml}
         ${chromecastHtml}
-        <div class="dplayer-comment">
-            <button class="dplayer-icon dplayer-comment-icon" data-balloon="${escAttr(tran('send-danmaku'))}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">${icons.comment}</span>
+        <div class="neoplayer-comment">
+            <button class="neoplayer-icon neoplayer-comment-icon" data-balloon="${escAttr(tran('send-danmaku'))}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">${icons.comment}</span>
             </button>
         </div>
         ${subtitleHtml}
-        <div class="dplayer-setting">
-            <button class="dplayer-icon dplayer-setting-icon" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">${icons.setting}</span>
+        <div class="neoplayer-setting">
+            <button class="neoplayer-icon neoplayer-setting-icon" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">${icons.setting}</span>
             </button>
-            <div class="dplayer-setting-box">
-                <div class="dplayer-setting-origin-panel">
-                    <div class="dplayer-setting-item dplayer-setting-speed">
-                        <span class="dplayer-label">${escText(tran('speed'))}</span>
-                        <span class="dplayer-setting-speed-value">${escText(tran('normal'))}</span>
+            <div class="neoplayer-setting-box">
+                <div class="neoplayer-setting-origin-panel">
+                    <div class="neoplayer-setting-item neoplayer-setting-speed">
+                        <span class="neoplayer-label">${escText(tran('speed'))}</span>
+                        <span class="neoplayer-setting-speed-value">${escText(tran('normal'))}</span>
                     </div>
-                    <div class="dplayer-setting-item dplayer-setting-loop">
-                        <span class="dplayer-label">${escText(tran('loop'))}</span>
-                        <div class="dplayer-toggle">
-                            <input class="dplayer-toggle-setting-input" type="checkbox" name="dplayer-toggle">
-                            <label for="dplayer-toggle"></label>
+                    <div class="neoplayer-setting-item neoplayer-setting-loop">
+                        <span class="neoplayer-label">${escText(tran('loop'))}</span>
+                        <div class="neoplayer-toggle">
+                            <input class="neoplayer-toggle-setting-input" type="checkbox" name="neoplayer-toggle">
+                            <label for="neoplayer-toggle"></label>
                         </div>
                     </div>
                     ${danmakuSettingsHtml}
                 </div>
-                <div class="dplayer-setting-speed-panel">
-                    <div class="dplayer-setting-speed-header">
-                        <button type="button" class="dplayer-setting-speed-back" aria-label="${escAttr(tran('speed'))}">
-                            <span class="dplayer-setting-speed-back-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></span>
-                            <span class="dplayer-setting-speed-title">${escText(tran('speed'))}</span>
+                <div class="neoplayer-setting-speed-panel">
+                    <div class="neoplayer-setting-speed-header">
+                        <button type="button" class="neoplayer-setting-speed-back" aria-label="${escAttr(tran('speed'))}">
+                            <span class="neoplayer-setting-speed-back-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></span>
+                            <span class="neoplayer-setting-speed-title">${escText(tran('speed'))}</span>
                         </button>
-                        <span class="dplayer-setting-speed-current">1x</span>
+                        <span class="neoplayer-setting-speed-current">1x</span>
                     </div>
-                    <div class="dplayer-setting-speed-custom">
-                        <div class="dplayer-speed-slider-wrap">
-                            <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-minus" aria-label="Decrease speed">−</button>
-                            <div class="dplayer-speed-slider-inner">
-                                <div class="dplayer-speed-slider-track">
-                                    <div class="dplayer-speed-slider-filled"></div>
-                                    <div class="dplayer-speed-slider-thumb"></div>
+                    <div class="neoplayer-setting-speed-custom">
+                        <div class="neoplayer-speed-slider-wrap">
+                            <button type="button" class="neoplayer-speed-slider-btn neoplayer-speed-slider-btn-minus" aria-label="Decrease speed">−</button>
+                            <div class="neoplayer-speed-slider-inner">
+                                <div class="neoplayer-speed-slider-track">
+                                    <div class="neoplayer-speed-slider-filled"></div>
+                                    <div class="neoplayer-speed-slider-thumb"></div>
                                     ${speedTicks}
                                 </div>
                             </div>
-                            <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-plus" aria-label="Increase speed">+</button>
+                            <button type="button" class="neoplayer-speed-slider-btn neoplayer-speed-slider-btn-plus" aria-label="Increase speed">+</button>
                         </div>
                     </div>
-                    <div class="dplayer-setting-speed-list">${speedMenuItems}</div>
+                    <div class="neoplayer-setting-speed-list">${speedMenuItems}</div>
                 </div>
             </div>
         </div>
-        <div class="dplayer-full">
-            <button class="dplayer-icon dplayer-full-in-icon" data-balloon="${escAttr(tran('web-fullscreen'))}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">${icons.fullWeb}</span>
+        <div class="neoplayer-full">
+            <button class="neoplayer-icon neoplayer-full-in-icon" data-balloon="${escAttr(tran('web-fullscreen'))}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">${icons.fullWeb}</span>
             </button>
-            <button class="dplayer-icon dplayer-full-icon" data-balloon="${escAttr(tran('fullscreen'))}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">${icons.full}</span>
+            <button class="neoplayer-icon neoplayer-full-icon" data-balloon="${escAttr(tran('fullscreen'))}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">${icons.full}</span>
             </button>
         </div>
     </div>
-    <div class="dplayer-bar-wrap">
-        <div class="dplayer-bar-time hidden">00:00</div>
-        <div class="dplayer-bar-preview"></div>
-        <div class="dplayer-bar">
-            <div class="dplayer-loaded" style="width:0;"></div>
-            <div class="dplayer-played" style="width:0;background:var(--neoplayer-theme, ${theme})">
-                <span class="dplayer-thumb" style="background:var(--neoplayer-theme, ${theme})"></span>
+    <div class="neoplayer-bar-wrap">
+        <div class="neoplayer-bar-time hidden">00:00</div>
+        <div class="neoplayer-bar-preview"></div>
+        <div class="neoplayer-bar">
+            <div class="neoplayer-loaded" style="width:0;"></div>
+            <div class="neoplayer-played" style="width:0;background:var(--neoplayer-theme, ${theme})">
+                <span class="neoplayer-thumb" style="background:var(--neoplayer-theme, ${theme})"></span>
             </div>
         </div>
     </div>
 </div>
-<div class="dplayer-info-panel dplayer-info-panel-hide">
-    <div class="dplayer-info-panel-actions">
-        <span class="dplayer-info-panel-copy" title="Copy stats">[Copy]</span>
-        <span class="dplayer-info-panel-close" title="Close">[x]</span>
+<div class="neoplayer-info-panel neoplayer-info-panel-hide">
+    <div class="neoplayer-info-panel-actions">
+        <span class="neoplayer-info-panel-copy" title="Copy stats">[Copy]</span>
+        <span class="neoplayer-info-panel-close" title="Close">[x]</span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-version">
-        <span class="dplayer-info-panel-item-title">Player version</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-version">
+        <span class="neoplayer-info-panel-item-title">Player version</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-url">
-        <span class="dplayer-info-panel-item-title">Video url</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-url">
+        <span class="neoplayer-info-panel-item-title">Video url</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-resolution">
-        <span class="dplayer-info-panel-item-title">Viewport / Res</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-resolution">
+        <span class="neoplayer-info-panel-item-title">Viewport / Res</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-fps">
-        <span class="dplayer-info-panel-item-title">Video FPS</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-fps">
+        <span class="neoplayer-info-panel-item-title">Video FPS</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-codecs">
-        <span class="dplayer-info-panel-item-title">Codecs</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-codecs">
+        <span class="neoplayer-info-panel-item-title">Codecs</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-bitrate">
-        <span class="dplayer-info-panel-item-title">Bitrate</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-bitrate">
+        <span class="neoplayer-info-panel-item-title">Bitrate</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-connection">
-        <span class="dplayer-info-panel-item-title">Connection</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-connection">
+        <span class="neoplayer-info-panel-item-title">Connection</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-duration">
-        <span class="dplayer-info-panel-item-title">Time / Duration</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-duration">
+        <span class="neoplayer-info-panel-item-title">Time / Duration</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-frames">
-        <span class="dplayer-info-panel-item-title">Dropped frames</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-frames">
+        <span class="neoplayer-info-panel-item-title">Dropped frames</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-buffer">
-        <span class="dplayer-info-panel-item-title">Buffer health</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-buffer">
+        <span class="neoplayer-info-panel-item-title">Buffer health</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-playback">
-        <span class="dplayer-info-panel-item-title">Playback</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-playback">
+        <span class="neoplayer-info-panel-item-title">Playback</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-tracks">
-        <span class="dplayer-info-panel-item-title">Tracks</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-tracks">
+        <span class="neoplayer-info-panel-item-title">Tracks</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
     ${infoDanmakuHtml}
 </div>
-<div class="dplayer-menu">${menuHtml}</div>
-<div class="dplayer-notice-list"></div>
-<button class="dplayer-mobile-play">${icons.play}</button>`;
+<div class="neoplayer-menu">${menuHtml}</div>
+<div class="neoplayer-notice-list"></div>
+<button class="neoplayer-mobile-play">${icons.play}</button>`;
 }

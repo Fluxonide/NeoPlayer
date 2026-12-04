@@ -87,17 +87,17 @@ class NeoPlayer {
         this.container = this.options.container;
         this.noticeList = {};
 
-        this.container.classList.add('dplayer');
-        if (!this.options.danmaku) this.container.classList.add('dplayer-no-danmaku');
+        this.container.classList.add('neoplayer');
+        if (!this.options.danmaku) this.container.classList.add('neoplayer-no-danmaku');
         if (this.options.live) {
-            this.container.classList.add('dplayer-live');
+            this.container.classList.add('neoplayer-live');
         } else {
-            this.container.classList.remove('dplayer-live');
+            this.container.classList.remove('neoplayer-live');
         }
-        if (utils.isMobile) this.container.classList.add('dplayer-mobile');
+        if (utils.isMobile) this.container.classList.add('neoplayer-mobile');
 
         this.arrow = this.container.offsetWidth <= 500;
-        if (this.arrow) this.container.classList.add('dplayer-arrow');
+        if (this.arrow) this.container.classList.add('neoplayer-arrow');
 
         // Multi-subtitle: resolve default subtitle index
         if (this.options.subtitle && Array.isArray(this.options.subtitle.url)) {
@@ -289,8 +289,8 @@ class NeoPlayer {
         }
 
         this.timer.enable('loading');
-        this.container.classList.remove('dplayer-paused');
-        this.container.classList.add('dplayer-playing');
+        this.container.classList.remove('neoplayer-paused');
+        this.container.classList.add('neoplayer-playing');
         this.danmaku?.play();
 
         if (this.options.mutex) {
@@ -307,7 +307,7 @@ class NeoPlayer {
         }
         this.paused = true;
         this._pausedAt = Date.now();
-        this.container.classList.remove('dplayer-loading');
+        this.container.classList.remove('neoplayer-loading');
 
         this.template.playButton.innerHTML = Icons.play;
         this.template.mobilePlayButton.innerHTML = Icons.play;
@@ -315,8 +315,8 @@ class NeoPlayer {
         if (!fromNative) this.video.pause();
 
         this.timer.disable('loading');
-        this.container.classList.remove('dplayer-playing');
-        this.container.classList.add('dplayer-paused');
+        this.container.classList.remove('neoplayer-playing');
+        this.container.classList.add('neoplayer-paused');
         this.danmaku?.pause();
     }
 
@@ -569,13 +569,13 @@ class NeoPlayer {
             case 'webtorrent':
                 if (win.WebTorrent) {
                     if (win.WebTorrent.WEBRTC_SUPPORT) {
-                        this.container.classList.add('dplayer-loading');
+                        this.container.classList.add('neoplayer-loading');
                         const client = new win.WebTorrent(this.options.pluginOptions?.webtorrent ?? {});
                         this.plugins.webtorrent = client;
                         const torrentId = video.src;
                         video.src = '';
                         video.preload = 'metadata';
-                        video.addEventListener('durationchange', () => this.container.classList.remove('dplayer-loading'), { once: true });
+                        video.addEventListener('durationchange', () => this.container.classList.remove('neoplayer-loading'), { once: true });
                         client.add(torrentId, (torrent) => {
                             const file = torrent.files.find((f) => f.name.endsWith('.mp4'));
                             file?.renderTo(this.video, {
@@ -723,7 +723,7 @@ class NeoPlayer {
                     return;
                 }
                 this.template.videoWrap.removeChild(this.prevVideo);
-                this.video.classList.add('dplayer-video-current');
+                this.video.classList.add('neoplayer-video-current');
                 if (!paused) this.video.play();
                 this.prevVideo = null;
                 this.notice(`${this.tran('switched-quality').replace('%q', this.quality!.name)}`, undefined, undefined, 'switch-quality');

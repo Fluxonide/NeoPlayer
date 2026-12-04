@@ -8,11 +8,11 @@ class User {
 
     constructor(player: NeoPlayerInstance) {
         this.storageName = {
-            opacity: 'dplayer-danmaku-opacity',
-            volume: 'dplayer-volume',
-            unlimited: 'dplayer-danmaku-unlimited',
-            danmaku: 'dplayer-danmaku-show',
-            subtitle: 'dplayer-subtitle-show',
+            opacity: 'neoplayer-danmaku-opacity',
+            volume: 'neoplayer-volume',
+            unlimited: 'neoplayer-danmaku-unlimited',
+            danmaku: 'neoplayer-danmaku-show',
+            subtitle: 'neoplayer-subtitle-show',
         };
 
         this.default = {

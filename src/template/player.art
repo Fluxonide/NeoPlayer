@@ -1,177 +1,177 @@
-<div class="dplayer-mask"></div>
-<div class="dplayer-video-wrap">
+<div class="neoplayer-mask"></div>
+<div class="neoplayer-video-wrap">
     {{ include './video.art' video }}
     {{ if options.logo }}
-    <div class="dplayer-logo">
+    <div class="neoplayer-logo">
         <img src="{{ options.logo }}">
     </div>
     {{ /if }}
-    <div class="dplayer-danmaku"{{ if options.danmaku && options.danmaku.bottom }} style="margin-bottom:{{ options.danmaku.bottom }}"{{ /if }}>
-        <div class="dplayer-danmaku-item dplayer-danmaku-item--demo"></div>
+    <div class="neoplayer-danmaku"{{ if options.danmaku && options.danmaku.bottom }} style="margin-bottom:{{ options.danmaku.bottom }}"{{ /if }}>
+        <div class="neoplayer-danmaku-item neoplayer-danmaku-item--demo"></div>
     </div>
-    <div class="dplayer-subtitle"></div>
-    <div class="dplayer-bezel">
-        <span class="dplayer-bezel-icon"></span>
+    <div class="neoplayer-subtitle"></div>
+    <div class="neoplayer-bezel">
+        <span class="neoplayer-bezel-icon"></span>
         {{ if options.danmaku }}
-        <span class="dplayer-danloading">{{ tran('danmaku-loading') }}</span>
+        <span class="neoplayer-danloading">{{ tran('danmaku-loading') }}</span>
         {{ /if }}
         <span class="diplayer-loading-icon">{{@ icons.loading }}</span>
     </div>
 </div>
-<div class="dplayer-controller-mask"></div>
-<div class="dplayer-controller">
-    <div class="dplayer-icons dplayer-comment-box">
-        <button class="dplayer-icon dplayer-comment-setting-icon" data-balloon="{{ tran('setting') }}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">{{@ icons.pallette }}</span>
+<div class="neoplayer-controller-mask"></div>
+<div class="neoplayer-controller">
+    <div class="neoplayer-icons neoplayer-comment-box">
+        <button class="neoplayer-icon neoplayer-comment-setting-icon" data-balloon="{{ tran('setting') }}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">{{@ icons.pallette }}</span>
         </button>
-        <div class="dplayer-comment-setting-box">
-            <div class="dplayer-comment-setting-color">
-                <div class="dplayer-comment-setting-title">{{ tran('set-danmaku-color') }}</div>
+        <div class="neoplayer-comment-setting-box">
+            <div class="neoplayer-comment-setting-color">
+                <div class="neoplayer-comment-setting-title">{{ tran('set-danmaku-color') }}</div>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-color-{{ index }}" value="#fff" checked>
+                    <input type="radio" name="neoplayer-danmaku-color-{{ index }}" value="#fff" checked>
                     <span style="background: #fff;"></span>
                 </label>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-color-{{ index }}" value="#e54256">
+                    <input type="radio" name="neoplayer-danmaku-color-{{ index }}" value="#e54256">
                     <span style="background: #e54256"></span>
                 </label>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-color-{{ index }}" value="#ffe133">
+                    <input type="radio" name="neoplayer-danmaku-color-{{ index }}" value="#ffe133">
                     <span style="background: #ffe133"></span>
                 </label>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-color-{{ index }}" value="#64DD17">
+                    <input type="radio" name="neoplayer-danmaku-color-{{ index }}" value="#64DD17">
                     <span style="background: #64DD17"></span>
                 </label>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-color-{{ index }}" value="#39ccff">
+                    <input type="radio" name="neoplayer-danmaku-color-{{ index }}" value="#39ccff">
                     <span style="background: #39ccff"></span>
                 </label>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-color-{{ index }}" value="#D500F9">
+                    <input type="radio" name="neoplayer-danmaku-color-{{ index }}" value="#D500F9">
                     <span style="background: #D500F9"></span>
                 </label>
             </div>
-            <div class="dplayer-comment-setting-type">
-                <div class="dplayer-comment-setting-title">{{ tran('set-danmaku-type') }}</div>
+            <div class="neoplayer-comment-setting-type">
+                <div class="neoplayer-comment-setting-title">{{ tran('set-danmaku-type') }}</div>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-type-{{ index }}" value="1">
+                    <input type="radio" name="neoplayer-danmaku-type-{{ index }}" value="1">
                     <span>{{ tran('top') }}</span>
                 </label>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-type-{{ index }}" value="0" checked>
+                    <input type="radio" name="neoplayer-danmaku-type-{{ index }}" value="0" checked>
                     <span>{{ tran('rolling') }}</span>
                 </label>
                 <label>
-                    <input type="radio" name="dplayer-danmaku-type-{{ index }}" value="2">
+                    <input type="radio" name="neoplayer-danmaku-type-{{ index }}" value="2">
                     <span>{{ tran('bottom') }}</span>
                 </label>
             </div>
         </div>
-        <input class="dplayer-comment-input" type="text" placeholder="{{ tran('input-danmaku-enter') }}" maxlength="30">
-        <button class="dplayer-icon dplayer-send-icon" data-balloon="{{ tran('send') }}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">{{@ icons.send }}</span>
+        <input class="neoplayer-comment-input" type="text" placeholder="{{ tran('input-danmaku-enter') }}" maxlength="30">
+        <button class="neoplayer-icon neoplayer-send-icon" data-balloon="{{ tran('send') }}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">{{@ icons.send }}</span>
         </button>
     </div>
-    <div class="dplayer-icons dplayer-icons-left">
-        <button class="dplayer-icon dplayer-play-icon">
-            <span class="dplayer-icon-content">{{@ icons.play }}</span>
+    <div class="neoplayer-icons neoplayer-icons-left">
+        <button class="neoplayer-icon neoplayer-play-icon">
+            <span class="neoplayer-icon-content">{{@ icons.play }}</span>
         </button>
-        <div class="dplayer-volume">
-            <button class="dplayer-icon dplayer-volume-icon">
-                <span class="dplayer-icon-content">{{@ icons.volumeDown }}</span>
+        <div class="neoplayer-volume">
+            <button class="neoplayer-icon neoplayer-volume-icon">
+                <span class="neoplayer-icon-content">{{@ icons.volumeDown }}</span>
             </button>
-            <div class="dplayer-volume-bar-wrap" data-balloon-pos="up">
-                <div class="dplayer-volume-bar">
-                    <div class="dplayer-volume-bar-inner" style="background: var(--neoplayer-theme, {{ options.theme }});">
-                        <span class="dplayer-thumb" style="background: var(--neoplayer-theme, {{ options.theme }})"></span>
+            <div class="neoplayer-volume-bar-wrap" data-balloon-pos="up">
+                <div class="neoplayer-volume-bar">
+                    <div class="neoplayer-volume-bar-inner" style="background: var(--neoplayer-theme, {{ options.theme }});">
+                        <span class="neoplayer-thumb" style="background: var(--neoplayer-theme, {{ options.theme }})"></span>
                     </div>
                 </div>
             </div>
         </div>
-        <span class="dplayer-time">
-            <span class="dplayer-ptime">0:00</span> /
-            <span class="dplayer-dtime">0:00</span>
+        <span class="neoplayer-time">
+            <span class="neoplayer-ptime">0:00</span> /
+            <span class="neoplayer-dtime">0:00</span>
         </span>
-        <div class="dplayer-speed-wrap">
-            <button type="button" aria-expanded="false" class="dplayer-speed-indicator" data-balloon="{{ tran('speed') }}" data-balloon-pos="up">1x</button>
-            <div class="dplayer-speed-panel" inert>
-                <div class="dplayer-speed-panel-title">{{ tran('speed') }}</div>
-                <div class="dplayer-speed-slider-wrap">
-                    <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-minus">−</button>
-                    <div class="dplayer-speed-slider-inner">
-                        <div class="dplayer-speed-slider-track">
-                            <div class="dplayer-speed-slider-filled"></div>
-                            <div class="dplayer-speed-slider-thumb"></div>
+        <div class="neoplayer-speed-wrap">
+            <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" data-balloon="{{ tran('speed') }}" data-balloon-pos="up">1x</button>
+            <div class="neoplayer-speed-panel" inert>
+                <div class="neoplayer-speed-panel-title">{{ tran('speed') }}</div>
+                <div class="neoplayer-speed-slider-wrap">
+                    <button type="button" class="neoplayer-speed-slider-btn neoplayer-speed-slider-btn-minus">−</button>
+                    <div class="neoplayer-speed-slider-inner">
+                        <div class="neoplayer-speed-slider-track">
+                            <div class="neoplayer-speed-slider-filled"></div>
+                            <div class="neoplayer-speed-slider-thumb"></div>
                             {{ each options.playbackSpeed }}
-                                <div class="dplayer-speed-slider-tick{{ $value === 1 ? ' dplayer-speed-slider-tick-active' : '' }}" data-speed="{{ $value }}"></div>
+                                <div class="neoplayer-speed-slider-tick{{ $value === 1 ? ' neoplayer-speed-slider-tick-active' : '' }}" data-speed="{{ $value }}"></div>
                             {{ /each }}
                         </div>
                     </div>
-                    <button type="button" class="dplayer-speed-slider-btn dplayer-speed-slider-btn-plus">+</button>
+                    <button type="button" class="neoplayer-speed-slider-btn neoplayer-speed-slider-btn-plus">+</button>
                 </div>
-                <div class="dplayer-speed-slider-labels">
+                <div class="neoplayer-speed-slider-labels">
                     {{ each options.playbackSpeed }}
-                        <button type="button" class="dplayer-speed-slider-label{{ $value === 1 ? ' dplayer-speed-slider-label-active' : '' }}" data-speed="{{ $value }}">{{ $value }}x</button>
+                        <button type="button" class="neoplayer-speed-slider-label{{ $value === 1 ? ' neoplayer-speed-slider-label-active' : '' }}" data-speed="{{ $value }}">{{ $value }}x</button>
                     {{ /each }}
                 </div>
             </div>
         </div>
         {{ if options.live }}
-        <span class="dplayer-live-badge"><span class="dplayer-live-dot" style="background: var(--neoplayer-theme, {{ options.theme }});"></span>{{ tran('live') }}</span>
+        <span class="neoplayer-live-badge"><span class="neoplayer-live-dot" style="background: var(--neoplayer-theme, {{ options.theme }});"></span>{{ tran('live') }}</span>
         {{ /if }}
     </div>
-    <div class="dplayer-icons dplayer-icons-right">
+    <div class="neoplayer-icons neoplayer-icons-right">
         {{ if options.video.quality }}
-        <div class="dplayer-quality">
-            <button class="dplayer-icon dplayer-quality-icon">{{ options.video.quality[options.video.defaultQuality].name }}</button>
-            <div class="dplayer-quality-mask">
-                <div class="dplayer-quality-list">
+        <div class="neoplayer-quality">
+            <button class="neoplayer-icon neoplayer-quality-icon">{{ options.video.quality[options.video.defaultQuality].name }}</button>
+            <div class="neoplayer-quality-mask">
+                <div class="neoplayer-quality-list">
                 {{ each options.video.quality }}
-                    <div class="dplayer-quality-item" data-index="{{ $index }}">{{ $value.name }}</div>
+                    <div class="neoplayer-quality-item" data-index="{{ $index }}">{{ $value.name }}</div>
                 {{ /each }}
                 </div>
             </div>
         </div>
         {{ /if }}
         {{ if options.screenshot }}
-        <div class="dplayer-icon dplayer-camera-icon" data-balloon="{{ tran('screenshot') }}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">{{@ icons.camera }}</span>
+        <div class="neoplayer-icon neoplayer-camera-icon" data-balloon="{{ tran('screenshot') }}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">{{@ icons.camera }}</span>
         </div>
         {{ /if }}
         {{ if options.airplay }}
-        <div class="dplayer-icon dplayer-airplay-icon" data-balloon="{{ tran('airplay') }}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">{{@ icons.airplay }}</span>
+        <div class="neoplayer-icon neoplayer-airplay-icon" data-balloon="{{ tran('airplay') }}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">{{@ icons.airplay }}</span>
         </div>
         {{ /if }}
         {{ if options.chromecast }}
-        <div class="dplayer-icon dplayer-chromecast-icon" data-balloon="{{ tran('chromecast') }}" data-balloon-pos="up">
-            <span class="dplayer-icon-content">{{@ icons.chromecast }}</span>
+        <div class="neoplayer-icon neoplayer-chromecast-icon" data-balloon="{{ tran('chromecast') }}" data-balloon-pos="up">
+            <span class="neoplayer-icon-content">{{@ icons.chromecast }}</span>
         </div>
         {{ /if }}
-        <div class="dplayer-comment">
-            <button class="dplayer-icon dplayer-comment-icon" data-balloon="{{ tran('send-danmaku') }}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">{{@ icons.comment }}</span>
+        <div class="neoplayer-comment">
+            <button class="neoplayer-icon neoplayer-comment-icon" data-balloon="{{ tran('send-danmaku') }}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">{{@ icons.comment }}</span>
             </button>
         </div>
         {{ if options.subtitle }}
         {{ if (typeof options.subtitle.url === 'string') }}
-        <div class="dplayer-subtitle-btn">
-            <button class="dplayer-icon dplayer-subtitle-icon" data-balloon="{{ tran('hide-subs') }}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">{{@ icons.subtitle }}</span>
+        <div class="neoplayer-subtitle-btn">
+            <button class="neoplayer-icon neoplayer-subtitle-icon" data-balloon="{{ tran('hide-subs') }}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">{{@ icons.subtitle }}</span>
             </button>
         </div>
         {{ else }}
-        <div class="dplayer-subtitles">
-            <button class="dplayer-icon dplayer-subtitles-icon" data-balloon="{{ tran('subtitle') }}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">{{@ icons.subtitle }}</span>
+        <div class="neoplayer-subtitles">
+            <button class="neoplayer-icon neoplayer-subtitles-icon" data-balloon="{{ tran('subtitle') }}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">{{@ icons.subtitle }}</span>
             </button>
-            <div class="dplayer-subtitles-box">
-                <div class="dplayer-subtitles-panel">
+            <div class="neoplayer-subtitles-box">
+                <div class="neoplayer-subtitles-panel">
                     {{ each options.subtitle.url }}
-                        <div class="dplayer-subtitles-item" data-subtitle="{{ $value.url }}">
+                        <div class="neoplayer-subtitles-item" data-subtitle="{{ $value.url }}">
                             <!-- if lang, show tran(lang). if lang and name, show name + (tran(lang)). if name, show name. off option use lang for translation. -->
-                            <span class="dplayer-label">{{ $value.lang ? $value.name ?  $value.name+' ('+tran($value.lang)+')' : tran($value.lang) : $value.name }}</span>
+                            <span class="neoplayer-label">{{ $value.lang ? $value.name ?  $value.name+' ('+tran($value.lang)+')' : tran($value.lang) : $value.name }}</span>
                         </div>
                     {{ /each }}
                 </div>
@@ -179,145 +179,145 @@
         </div>
         {{ /if }}
         {{ /if }}
-        <div class="dplayer-setting">
-            <button class="dplayer-icon dplayer-setting-icon" data-balloon="{{ tran('setting') }}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">{{@ icons.setting }}</span>
+        <div class="neoplayer-setting">
+            <button class="neoplayer-icon neoplayer-setting-icon" data-balloon="{{ tran('setting') }}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">{{@ icons.setting }}</span>
             </button>
-            <div class="dplayer-setting-box">
-                <div class="dplayer-setting-origin-panel">
-                    <div class="dplayer-setting-item dplayer-setting-speed">
-                        <span class="dplayer-label">{{ tran('speed') }}</span>
-                        <div class="dplayer-toggle">{{@ icons.right }}</div>
+            <div class="neoplayer-setting-box">
+                <div class="neoplayer-setting-origin-panel">
+                    <div class="neoplayer-setting-item neoplayer-setting-speed">
+                        <span class="neoplayer-label">{{ tran('speed') }}</span>
+                        <div class="neoplayer-toggle">{{@ icons.right }}</div>
                     </div>
-                    <div class="dplayer-setting-item dplayer-setting-loop">
-                        <span class="dplayer-label">{{ tran('loop') }}</span>
-                        <div class="dplayer-toggle">
-                            <input class="dplayer-toggle-setting-input" type="checkbox" name="dplayer-toggle">
-                            <label for="dplayer-toggle"></label>
+                    <div class="neoplayer-setting-item neoplayer-setting-loop">
+                        <span class="neoplayer-label">{{ tran('loop') }}</span>
+                        <div class="neoplayer-toggle">
+                            <input class="neoplayer-toggle-setting-input" type="checkbox" name="neoplayer-toggle">
+                            <label for="neoplayer-toggle"></label>
                         </div>
                     </div>
-                    <div class="dplayer-setting-item dplayer-setting-showdan">
-                        <span class="dplayer-label">{{ tran('show-danmaku') }}</span>
-                        <div class="dplayer-toggle">
-                            <input class="dplayer-showdan-setting-input" type="checkbox" name="dplayer-toggle-dan">
-                            <label for="dplayer-toggle-dan"></label>
+                    <div class="neoplayer-setting-item neoplayer-setting-showdan">
+                        <span class="neoplayer-label">{{ tran('show-danmaku') }}</span>
+                        <div class="neoplayer-toggle">
+                            <input class="neoplayer-showdan-setting-input" type="checkbox" name="neoplayer-toggle-dan">
+                            <label for="neoplayer-toggle-dan"></label>
                         </div>
                     </div>
-                    <div class="dplayer-setting-item dplayer-setting-danunlimit">
-                        <span class="dplayer-label">{{ tran('unlimited-danmaku') }}</span>
-                        <div class="dplayer-toggle">
-                            <input class="dplayer-danunlimit-setting-input" type="checkbox" name="dplayer-toggle-danunlimit">
-                            <label for="dplayer-toggle-danunlimit"></label>
+                    <div class="neoplayer-setting-item neoplayer-setting-danunlimit">
+                        <span class="neoplayer-label">{{ tran('unlimited-danmaku') }}</span>
+                        <div class="neoplayer-toggle">
+                            <input class="neoplayer-danunlimit-setting-input" type="checkbox" name="neoplayer-toggle-danunlimit">
+                            <label for="neoplayer-toggle-danunlimit"></label>
                         </div>
                     </div>
-                    <div class="dplayer-setting-item dplayer-setting-danmaku">
-                        <span class="dplayer-label">{{ tran('opacity-danmaku') }}</span>
-                        <div class="dplayer-danmaku-bar-wrap">
-                            <div class="dplayer-danmaku-bar">
-                                <div class="dplayer-danmaku-bar-inner">
-                                    <span class="dplayer-thumb"></span>
+                    <div class="neoplayer-setting-item neoplayer-setting-danmaku">
+                        <span class="neoplayer-label">{{ tran('opacity-danmaku') }}</span>
+                        <div class="neoplayer-danmaku-bar-wrap">
+                            <div class="neoplayer-danmaku-bar">
+                                <div class="neoplayer-danmaku-bar-inner">
+                                    <span class="neoplayer-thumb"></span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="dplayer-setting-speed-panel">
+                <div class="neoplayer-setting-speed-panel">
                     {{ each options.playbackSpeed }}
-                        <div class="dplayer-setting-speed-item" data-speed="{{ $value }}">
-                            <span class="dplayer-label">{{ $value === 1 ? tran('normal') : $value }}</span>
+                        <div class="neoplayer-setting-speed-item" data-speed="{{ $value }}">
+                            <span class="neoplayer-label">{{ $value === 1 ? tran('normal') : $value }}</span>
                         </div>
                     {{ /each }}
                 </div>
             </div>
         </div>
-        <div class="dplayer-full">
-            <button class="dplayer-icon dplayer-full-in-icon" data-balloon="{{ tran('web-fullscreen') }}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">{{@ icons.fullWeb }}</span>
+        <div class="neoplayer-full">
+            <button class="neoplayer-icon neoplayer-full-in-icon" data-balloon="{{ tran('web-fullscreen') }}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">{{@ icons.fullWeb }}</span>
             </button>
-            <button class="dplayer-icon dplayer-full-icon" data-balloon="{{ tran('fullscreen') }}" data-balloon-pos="up">
-                <span class="dplayer-icon-content">{{@ icons.full }}</span>
+            <button class="neoplayer-icon neoplayer-full-icon" data-balloon="{{ tran('fullscreen') }}" data-balloon-pos="up">
+                <span class="neoplayer-icon-content">{{@ icons.full }}</span>
             </button>
         </div>
     </div>
-    <div class="dplayer-bar-wrap">
-        <div class="dplayer-bar-time hidden">00:00</div>
-        <div class="dplayer-bar-preview"></div>
-        <div class="dplayer-bar">
-            <div class="dplayer-loaded" style="width: 0;"></div>
-            <div class="dplayer-played" style="width: 0; background: var(--neoplayer-theme, {{ options.theme }})">
-                <span class="dplayer-thumb" style="background: var(--neoplayer-theme, {{ options.theme }})"></span>
+    <div class="neoplayer-bar-wrap">
+        <div class="neoplayer-bar-time hidden">00:00</div>
+        <div class="neoplayer-bar-preview"></div>
+        <div class="neoplayer-bar">
+            <div class="neoplayer-loaded" style="width: 0;"></div>
+            <div class="neoplayer-played" style="width: 0; background: var(--neoplayer-theme, {{ options.theme }})">
+                <span class="neoplayer-thumb" style="background: var(--neoplayer-theme, {{ options.theme }})"></span>
             </div>
         </div>
     </div>
 </div>
-<div class="dplayer-info-panel dplayer-info-panel-hide">
-    <div class="dplayer-info-panel-actions">
-        <span class="dplayer-info-panel-copy" title="Copy stats">[Copy]</span>
-        <span class="dplayer-info-panel-close" title="Close">[x]</span>
+<div class="neoplayer-info-panel neoplayer-info-panel-hide">
+    <div class="neoplayer-info-panel-actions">
+        <span class="neoplayer-info-panel-copy" title="Copy stats">[Copy]</span>
+        <span class="neoplayer-info-panel-close" title="Close">[x]</span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-version">
-        <span class="dplayer-info-panel-item-title">Player version</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-version">
+        <span class="neoplayer-info-panel-item-title">Player version</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-url">
-        <span class="dplayer-info-panel-item-title">Video url</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-url">
+        <span class="neoplayer-info-panel-item-title">Video url</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-resolution">
-        <span class="dplayer-info-panel-item-title">Viewport / Res</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-resolution">
+        <span class="neoplayer-info-panel-item-title">Viewport / Res</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-fps">
-        <span class="dplayer-info-panel-item-title">Video FPS</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-fps">
+        <span class="neoplayer-info-panel-item-title">Video FPS</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-codecs">
-        <span class="dplayer-info-panel-item-title">Codecs</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-codecs">
+        <span class="neoplayer-info-panel-item-title">Codecs</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-bitrate">
-        <span class="dplayer-info-panel-item-title">Bitrate</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-bitrate">
+        <span class="neoplayer-info-panel-item-title">Bitrate</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-connection">
-        <span class="dplayer-info-panel-item-title">Connection</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-connection">
+        <span class="neoplayer-info-panel-item-title">Connection</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-duration">
-        <span class="dplayer-info-panel-item-title">Time / Duration</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-duration">
+        <span class="neoplayer-info-panel-item-title">Time / Duration</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-frames">
-        <span class="dplayer-info-panel-item-title">Dropped frames</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-frames">
+        <span class="neoplayer-info-panel-item-title">Dropped frames</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-buffer">
-        <span class="dplayer-info-panel-item-title">Buffer health</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-buffer">
+        <span class="neoplayer-info-panel-item-title">Buffer health</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-playback">
-        <span class="dplayer-info-panel-item-title">Playback</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-playback">
+        <span class="neoplayer-info-panel-item-title">Playback</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-tracks">
-        <span class="dplayer-info-panel-item-title">Tracks</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-tracks">
+        <span class="neoplayer-info-panel-item-title">Tracks</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
     {{ if options.danmaku }}
-    <div class="dplayer-info-panel-item dplayer-info-panel-item-danmaku-amount">
-        <span class="dplayer-info-panel-item-title">Danmaku amount</span>
-        <span class="dplayer-info-panel-item-data"></span>
+    <div class="neoplayer-info-panel-item neoplayer-info-panel-item-danmaku-amount">
+        <span class="neoplayer-info-panel-item-title">Danmaku amount</span>
+        <span class="neoplayer-info-panel-item-data"></span>
     </div>
     {{ /if }}
 </div>
-<div class="dplayer-menu">
+<div class="neoplayer-menu">
     {{ each options.contextmenu }}
-        <div class="dplayer-menu-item">
+        <div class="neoplayer-menu-item">
             <a{{ if $value.link }} target="_blank"{{ /if }} href="{{ $value.link || 'javascript:void(0);' }}">{{ if $value.key }} {{ tran($value.key) }}{{ /if }}{{ if $value.text }} {{$value.text}}{{ /if }}</a>
         </div>
     {{ /each }}
 </div>
-<div class="dplayer-notice-list"></div>
-<button class="dplayer-mobile-play">
+<div class="neoplayer-notice-list"></div>
+<button class="neoplayer-mobile-play">
     {{@ icons.play }}
 </button>

@@ -29,7 +29,7 @@ class Subtitles {
                     this.player.template.subtrack.src = (items[i] as HTMLElement & { dataset: DOMStringMap }).dataset.subtitle ?? '';
                     // Track current index
                     this.player.options.subtitle!.index = i;
-                    if (this.player.template.subtitle.classList.contains('dplayer-subtitle-hide')) {
+                    if (this.player.template.subtitle.classList.contains('neoplayer-subtitle-hide')) {
                         this.subContainerShow();
                     }
                 }
@@ -49,24 +49,24 @@ class Subtitles {
     }
 
     subContainerShow(): void {
-        this.player.template.subtitle.classList.remove('dplayer-subtitle-hide');
+        this.player.template.subtitle.classList.remove('neoplayer-subtitle-hide');
         this.player.events.trigger('subtitle_show');
     }
 
     subContainerHide(): void {
-        this.player.template.subtitle.classList.add('dplayer-subtitle-hide');
+        this.player.template.subtitle.classList.add('neoplayer-subtitle-hide');
         this.player.events.trigger('subtitle_hide');
     }
 
     hide(): void {
-        this.player.template.subtitlesBox.classList.remove('dplayer-subtitles-box-open');
-        this.player.template.mask.classList.remove('dplayer-mask-show');
+        this.player.template.subtitlesBox.classList.remove('neoplayer-subtitles-box-open');
+        this.player.template.mask.classList.remove('neoplayer-mask-show');
         this.player.controller.disableAutoHide = false;
     }
 
     show(): void {
-        this.player.template.subtitlesBox.classList.add('dplayer-subtitles-box-open');
-        this.player.template.mask.classList.add('dplayer-mask-show');
+        this.player.template.subtitlesBox.classList.add('neoplayer-subtitles-box-open');
+        this.player.template.mask.classList.add('neoplayer-mask-show');
         this.player.controller.disableAutoHide = true;
     }
 

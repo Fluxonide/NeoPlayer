@@ -151,7 +151,7 @@ class Danmaku {
 
     opacity(percentage?: number): number {
         if (percentage !== undefined) {
-            const items = this.container.getElementsByClassName('dplayer-danmaku-item');
+            const items = this.container.getElementsByClassName('neoplayer-danmaku-item');
             for (let i = 0; i < items.length; i++) {
                 (items[i] as HTMLElement).style.opacity = String(percentage);
             }
@@ -220,8 +220,8 @@ class Danmaku {
             if (!d.color) d.color = 16777215;
 
             const item = document.createElement('div');
-            item.classList.add('dplayer-danmaku-item');
-            item.classList.add(`dplayer-danmaku-${d.type}`);
+            item.classList.add('neoplayer-danmaku-item');
+            item.classList.add(`neoplayer-danmaku-${d.type}`);
 
             if (d.border) {
                 item.innerHTML = `<span style="border:${d.border}">${d.text}</span>`;
@@ -265,7 +265,7 @@ class Danmaku {
             }
 
             if (tunnel! >= 0) {
-                item.classList.add('dplayer-danmaku-move');
+                item.classList.add('neoplayer-danmaku-move');
                 item.style.animationDuration = this._danAnimation(d.type as string);
                 docFragment.appendChild(item);
             }
@@ -285,7 +285,7 @@ class Danmaku {
 
     private _measure(text: string): number {
         if (!this.context) {
-            const existingItem = this.container.getElementsByClassName('dplayer-danmaku-item')[0] as HTMLElement | undefined;
+            const existingItem = this.container.getElementsByClassName('neoplayer-danmaku-item')[0] as HTMLElement | undefined;
             if (!existingItem) return 0;
             const measureStyle = getComputedStyle(existingItem, null);
             const canvas = document.createElement('canvas');
@@ -321,7 +321,7 @@ class Danmaku {
 
     resize(): void {
         const danWidth = this.container.offsetWidth;
-        const items = this.container.getElementsByClassName('dplayer-danmaku-item');
+        const items = this.container.getElementsByClassName('neoplayer-danmaku-item');
         for (let i = 0; i < items.length; i++) {
             (items[i] as HTMLElement).style.transform = `translateX(-${danWidth}px)`;
         }

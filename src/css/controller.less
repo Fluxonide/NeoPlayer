@@ -13,7 +13,7 @@
     pointer-events: auto;
 }
 
-.dplayer-controller-mask {
+.neoplayer-controller-mask {
     background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAADGCAYAAAAT+OqFAAAAdklEQVQoz42QQQ7AIAgEF/T/D+kbq/RWAlnQyyazA4aoAB4FsBSA/bFjuF1EOL7VbrIrBuusmrt4ZZORfb6ehbWdnRHEIiITaEUKa5EJqUakRSaEYBJSCY2dEstQY7AuxahwXFrvZmWl2rh4JZ07z9dLtesfNj5q0FU3A5ObbwAAAABJRU5ErkJggg==)
         repeat-x bottom;
     height: 98px;
@@ -23,7 +23,7 @@
     transition: all 0.3s ease;
 }
 
-.dplayer-controller {
+.neoplayer-controller {
     container-type: inline-size;
     position: absolute;
     bottom: 0;
@@ -34,17 +34,17 @@
     user-select: none;
     transition: all 0.3s ease;
 
-    &.dplayer-controller-comment {
-        .dplayer-icons {
+    &.neoplayer-controller-comment {
+        .neoplayer-icons {
             display: none;
         }
 
-        .dplayer-icons.dplayer-comment-box {
+        .neoplayer-icons.neoplayer-comment-box {
             display: block;
         }
     }
 
-    .dplayer-bar-wrap {
+    .neoplayer-bar-wrap {
         padding: 5px 0;
         cursor: pointer;
         position: absolute;
@@ -53,11 +53,11 @@
         height: 3px;
 
         &:hover {
-            .dplayer-bar .dplayer-played .dplayer-thumb {
+            .neoplayer-bar .neoplayer-played .neoplayer-thumb {
                 transform: scale(1);
             }
 
-            .dplayer-highlight {
+            .neoplayer-highlight {
                 display: block;
                 width: 8px;
                 transform: translateX(-4px);
@@ -66,7 +66,7 @@
             }
         }
 
-        .dplayer-highlight {
+        .neoplayer-highlight {
             z-index: 12;
             position: absolute;
             top: 5px;
@@ -78,20 +78,20 @@
             transition: all 0.2s ease-in-out;
 
             &:hover {
-                .dplayer-highlight-text {
+                .neoplayer-highlight-text {
                     display: block;
                 }
 
-                & ~ .dplayer-bar-preview {
+                & ~ .neoplayer-bar-preview {
                     opacity: 0;
                 }
 
-                & ~ .dplayer-bar-time {
+                & ~ .neoplayer-bar-time {
                     opacity: 0;
                 }
             }
 
-            .dplayer-highlight-text {
+            .neoplayer-highlight-text {
                 display: none;
                 position: absolute;
                 left: 50%;
@@ -105,7 +105,7 @@
             }
         }
 
-        .dplayer-bar-preview {
+        .neoplayer-bar-preview {
             position: absolute;
             background: #fff;
             pointer-events: none;
@@ -113,7 +113,7 @@
             background-size: 16000px 100%;
         }
 
-        .dplayer-bar-preview-canvas {
+        .neoplayer-bar-preview-canvas {
             position: absolute;
             width: 100%;
             height: 100%;
@@ -121,7 +121,7 @@
             pointer-events: none;
         }
 
-        .dplayer-bar-time {
+        .neoplayer-bar-time {
             &.hidden {
                 opacity: 0;
             }
@@ -142,14 +142,14 @@
             pointer-events: none;
         }
 
-        .dplayer-bar {
+        .neoplayer-bar {
             position: relative;
             height: 3px;
             width: 100%;
             background: rgba(255, 255, 255, 0.2);
             cursor: pointer;
 
-            .dplayer-loaded {
+            .neoplayer-loaded {
                 position: absolute;
                 left: 0;
                 top: 0;
@@ -160,7 +160,7 @@
                 will-change: width;
             }
 
-            .dplayer-played {
+            .neoplayer-played {
                 position: absolute;
                 left: 0;
                 top: 0;
@@ -168,7 +168,7 @@
                 height: 3px;
                 will-change: width;
 
-                .dplayer-thumb {
+                .neoplayer-thumb {
                     position: absolute;
                     top: 0;
                     right: 5px;
@@ -184,12 +184,12 @@
         }
     }
 
-    .dplayer-icons {
+    .neoplayer-icons {
         height: 38px;
         position: absolute;
         bottom: 0;
 
-        &.dplayer-comment-box {
+        &.neoplayer-comment-box {
             display: none;
             position: absolute;
             transition: all 0.3s ease-in-out;
@@ -200,23 +200,23 @@
             right: 20px;
             color: #fff;
 
-            .dplayer-icon {
+            .neoplayer-icon {
                 padding: 7px;
             }
 
-            .dplayer-comment-setting-icon {
+            .neoplayer-comment-setting-icon {
                 position: absolute;
                 left: 0;
                 top: 0;
             }
 
-            .dplayer-send-icon {
+            .neoplayer-send-icon {
                 position: absolute;
                 right: 0;
                 top: 0;
             }
 
-            .dplayer-comment-setting-box {
+            .neoplayer-comment-setting-box {
                 position: absolute;
                 .player-panel();
 
@@ -232,7 +232,7 @@
                 visibility: hidden;
                 pointer-events: none;
 
-                &.dplayer-comment-setting-open {
+                &.neoplayer-comment-setting-open {
                     opacity: 1;
                     transform: translateY(0) scale(1);
                     visibility: visible;
@@ -247,16 +247,16 @@
                     cursor: pointer;
                 }
 
-                .dplayer-comment-setting-title {
+                .neoplayer-comment-setting-title {
                     font-size: 13px;
                     color: #fff;
                     line-height: 30px;
                 }
 
-                .dplayer-comment-setting-type {
+                .neoplayer-comment-setting-type {
                     font-size: 0;
 
-                    .dplayer-comment-setting-title {
+                    .neoplayer-comment-setting-title {
                         margin-bottom: 6px;
                     }
 
@@ -280,7 +280,7 @@
                     }
                 }
 
-                .dplayer-comment-setting-color {
+                .neoplayer-comment-setting-color {
                     font-size: 0;
 
                     label {
@@ -303,7 +303,7 @@
                 }
             }
 
-            .dplayer-comment-input {
+            .neoplayer-comment-input {
                 outline: none;
                 border: none;
                 padding: 8px 31px;
@@ -328,22 +328,22 @@
             }
         }
 
-        &.dplayer-icons-left {
-            .dplayer-icon {
+        &.neoplayer-icons-left {
+            .neoplayer-icon {
                 padding: 7px;
             }
         }
 
-        &.dplayer-icons-right {
+        &.neoplayer-icons-right {
             right: 20px;
 
-            .dplayer-icon {
+            .neoplayer-icon {
                 padding: 8px;
             }
         }
 
-        .dplayer-time,
-        .dplayer-live-badge {
+        .neoplayer-time,
+        .neoplayer-live-badge {
             line-height: 38px;
             color: #eee;
             text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
@@ -352,7 +352,7 @@
             cursor: default;
         }
 
-        .dplayer-live-dot {
+        .neoplayer-live-dot {
             display: inline-block;
             width: 6px;
             height: 6px;
@@ -361,7 +361,7 @@
             content: '';
         }
 
-        .dplayer-speed-wrap {
+        .neoplayer-speed-wrap {
             display: inline-flex;
             align-items: center;
             height: 100%;
@@ -369,7 +369,7 @@
             margin-left: 10px;
         }
 
-        .dplayer-speed-indicator {
+        .neoplayer-speed-indicator {
             border: 0;
             background: transparent;
             font-family: inherit;
@@ -391,7 +391,7 @@
             }
         }
 
-        .dplayer-icon {
+        .neoplayer-icon {
             position: relative;
             width: 40px;
             height: 100%;
@@ -403,7 +403,7 @@
             box-sizing: border-box;
             display: inline-block;
 
-            svg.dplayer-icon-neobrutalist {
+            svg.neoplayer-icon-neobrutalist {
                 position: absolute;
                 inset: 0;
                 width: 22px;
@@ -412,70 +412,70 @@
                 pointer-events: none;
             }
 
-            .dplayer-icon-content {
+            .neoplayer-icon-content {
                 transition: all 0.2s ease-in-out;
                 opacity: 0.8;
             }
 
             &:hover {
-                .dplayer-icon-content {
+                .neoplayer-icon-content {
                     opacity: 1;
                 }
             }
 
-            &.dplayer-quality-icon {
+            &.neoplayer-quality-icon {
                 color: #fff;
                 width: auto;
                 line-height: 22px;
                 font-size: 14px;
             }
 
-            &.dplayer-comment-icon {
+            &.neoplayer-comment-icon {
                 padding: 10px 9px 9px;
             }
 
-            &.dplayer-setting-icon {
+            &.neoplayer-setting-icon {
                 padding-top: 8.5px;
             }
 
-            &.dplayer-volume-icon {
+            &.neoplayer-volume-icon {
                 width: 43px;
             }
         }
 
-        .dplayer-volume {
+        .neoplayer-volume {
             position: relative;
             display: inline-block;
             cursor: pointer;
             height: 100%;
 
             &:hover {
-                .dplayer-volume-bar-wrap .dplayer-volume-bar {
+                .neoplayer-volume-bar-wrap .neoplayer-volume-bar {
                     width: 45px;
                 }
 
-                .dplayer-volume-bar-wrap .dplayer-volume-bar .dplayer-volume-bar-inner .dplayer-thumb {
+                .neoplayer-volume-bar-wrap .neoplayer-volume-bar .neoplayer-volume-bar-inner .neoplayer-thumb {
                     transform: scale(1);
                 }
             }
 
-            &.dplayer-volume-active {
-                .dplayer-volume-bar-wrap .dplayer-volume-bar {
+            &.neoplayer-volume-active {
+                .neoplayer-volume-bar-wrap .neoplayer-volume-bar {
                     width: 45px;
                 }
 
-                .dplayer-volume-bar-wrap .dplayer-volume-bar .dplayer-volume-bar-inner .dplayer-thumb {
+                .neoplayer-volume-bar-wrap .neoplayer-volume-bar .neoplayer-volume-bar-inner .neoplayer-thumb {
                     transform: scale(1);
                 }
             }
 
-            .dplayer-volume-bar-wrap {
+            .neoplayer-volume-bar-wrap {
                 display: inline-block;
                 margin: 0 10px 0 -5px;
                 vertical-align: middle;
                 height: 100%;
 
-                .dplayer-volume-bar {
+                .neoplayer-volume-bar {
                     position: relative;
                     top: 17px;
                     width: 0;
@@ -483,7 +483,7 @@
                     background: #aaa;
                     transition: all 0.3s ease-in-out;
 
-                    .dplayer-volume-bar-inner {
+                    .neoplayer-volume-bar-inner {
                         position: absolute;
                         bottom: 0;
                         left: 0;
@@ -491,7 +491,7 @@
                         transition: all 0.1s ease;
                         will-change: width;
 
-                        .dplayer-thumb {
+                        .neoplayer-thumb {
                             position: absolute;
                             top: 0;
                             right: 5px;
@@ -508,16 +508,16 @@
             }
         }
 
-        .dplayer-subtitle-btn {
+        .neoplayer-subtitle-btn {
             display: inline-block;
             height: 100%;
         }
 
-        .dplayer-subtitles {
+        .neoplayer-subtitles {
             display: inline-block;
             height: 100%;
 
-            .dplayer-subtitles-box {
+            .neoplayer-subtitles-box {
                 position: absolute;
                 right: 0;
                 bottom: 50px;
@@ -532,16 +532,16 @@
                     overflow: auto;
                 z-index: 2;
 
-                &.dplayer-subtitles-panel {
+                &.neoplayer-subtitles-panel {
                     display: block;
                 }
 
-                &.dplayer-subtitles-box-open {
+                &.neoplayer-subtitles-box-open {
                     .player-popup-motion-open();
                 }
             }
 
-            .dplayer-subtitles-item {
+            .neoplayer-subtitles-item {
                 height: 30px;
                 padding: 5px 10px;
                 box-sizing: border-box;
@@ -554,11 +554,11 @@
             }
         }
 
-        .dplayer-setting {
+        .neoplayer-setting {
             display: inline-block;
             height: 100%;
 
-            .dplayer-setting-box {
+            .neoplayer-setting-box {
                 position: absolute;
                 right: 0;
                 bottom: 50px;
@@ -573,56 +573,56 @@
                 & > div {
                     display: none;
 
-                    &.dplayer-setting-origin-panel {
+                    &.neoplayer-setting-origin-panel {
                         display: block;
                     }
                 }
 
-                &.dplayer-setting-box-open {
+                &.neoplayer-setting-box-open {
                     .player-popup-motion-open();
                 }
 
-                &.dplayer-setting-box-speed {
+                &.neoplayer-setting-box-speed {
                     width: 240px;
                     padding: 0;
                     font-variant-numeric: tabular-nums;
 
-                    .dplayer-setting-origin-panel {
+                    .neoplayer-setting-origin-panel {
                         display: none;
                     }
 
-                    .dplayer-setting-speed-panel {
+                    .neoplayer-setting-speed-panel {
                         display: block;
                     }
                 }
             }
 
-            .dplayer-setting-speed {
+            .neoplayer-setting-speed {
                 display: flex;
                 align-items: center;
                 gap: 6px;
 
-                .dplayer-label {
+                .neoplayer-label {
                     flex: 1;
                 }
 
-                .dplayer-setting-speed-value {
+                .neoplayer-setting-speed-value {
                     color: rgba(255, 255, 255, 0.72);
                     font-size: 12px;
                     font-variant-numeric: tabular-nums;
                     white-space: nowrap;
                 }
 
-                .dplayer-toggle {
+                .neoplayer-toggle {
                     float: none;
                     flex-shrink: 0;
                 }
             }
 
-            .dplayer-setting-speed-panel {
+            .neoplayer-setting-speed-panel {
                 --speed-slider-control-size: 24px;
 
-                .dplayer-setting-speed-header {
+                .neoplayer-setting-speed-header {
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
@@ -630,7 +630,7 @@
                     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
                 }
 
-                .dplayer-setting-speed-back {
+                .neoplayer-setting-speed-back {
                     display: inline-flex;
                     align-items: center;
                     gap: 5px;
@@ -646,7 +646,7 @@
                     }
                 }
 
-                .dplayer-setting-speed-back-icon {
+                .neoplayer-setting-speed-back-icon {
                     display: inline-flex;
                     width: 15px;
                     height: 15px;
@@ -657,18 +657,18 @@
                     }
                 }
 
-                .dplayer-setting-speed-current {
+                .neoplayer-setting-speed-current {
                     color: @player-accent;
                     font-size: 12px;
                     font-weight: 700;
                     white-space: nowrap;
                 }
 
-                .dplayer-setting-speed-custom {
+                .neoplayer-setting-speed-custom {
                     padding: 8px 10px;
                 }
 
-                .dplayer-speed-slider-wrap {
+                .neoplayer-speed-slider-wrap {
                     position: relative;
                     width: 100%;
                     padding: 0;
@@ -678,7 +678,7 @@
                     gap: 8px;
                 }
 
-                .dplayer-speed-slider-btn {
+                .neoplayer-speed-slider-btn {
                     border-radius: 0;
                     position: relative;
                     flex-shrink: 0;
@@ -697,7 +697,7 @@
                         opacity 0.15s ease;
 
                     &::before,
-                    &.dplayer-speed-slider-btn-plus::after {
+                    &.neoplayer-speed-slider-btn-plus::after {
                         content: '';
                         position: absolute;
                         inset: 0;
@@ -707,7 +707,7 @@
                         background: currentColor;
                     }
 
-                    &.dplayer-speed-slider-btn-plus::after {
+                    &.neoplayer-speed-slider-btn-plus::after {
                         transform: rotate(90deg);
                     }
 
@@ -720,12 +720,12 @@
                     }
                 }
 
-                .dplayer-speed-slider-inner {
+                .neoplayer-speed-slider-inner {
                     flex: 1;
                     min-width: 0;
                 }
 
-                .dplayer-speed-slider-track {
+                .neoplayer-speed-slider-track {
                     position: relative;
                     width: 100%;
                     height: var(--speed-slider-control-size);
@@ -743,7 +743,7 @@
                     }
                 }
 
-                .dplayer-speed-slider-filled {
+                .neoplayer-speed-slider-filled {
                     position: absolute;
                     left: 0;
                     top: 50%;
@@ -754,7 +754,7 @@
                     z-index: 1;
                 }
 
-                .dplayer-speed-slider-thumb {
+                .neoplayer-speed-slider-thumb {
                     position: absolute;
                     top: 50%;
                     width: 12px;
@@ -765,12 +765,12 @@
                     cursor: grab;
                     z-index: 3;
 
-                    &.dplayer-speed-slider-thumb-active {
+                    &.neoplayer-speed-slider-thumb-active {
                         cursor: grabbing;
                     }
                 }
 
-                .dplayer-speed-slider-tick {
+                .neoplayer-speed-slider-tick {
                     position: absolute;
                     top: 50%;
                     width: 5px;
@@ -781,13 +781,13 @@
                     pointer-events: none;
                     transition: background 0.15s ease;
 
-                    &.dplayer-speed-slider-tick-filled,
-                    &.dplayer-speed-slider-tick-active {
+                    &.neoplayer-speed-slider-tick-filled,
+                    &.neoplayer-speed-slider-tick-active {
                         background: @player-accent;
                     }
                 }
 
-                .dplayer-setting-speed-list {
+                .neoplayer-setting-speed-list {
                     display: flex;
                     flex-wrap: wrap;
                     gap: 6px;
@@ -795,7 +795,7 @@
                 }
             }
 
-            .dplayer-setting-item {
+            .neoplayer-setting-item {
                 height: 30px;
                 padding: 5px 10px;
                 box-sizing: border-box;
@@ -807,7 +807,7 @@
                 }
             }
 
-            .dplayer-setting-speed-item {
+            .neoplayer-setting-speed-item {
                 border-radius: 0;
                 flex: 1 1 0;
                 min-width: 0;
@@ -825,41 +825,41 @@
                     background: #45453f;
                 }
 
-                &.dplayer-setting-speed-item-active {
+                &.neoplayer-setting-speed-item-active {
                     background: @player-accent;
                     color: #191919;
                 }
             }
 
-            .dplayer-setting-danmaku {
+            .neoplayer-setting-danmaku {
                 padding: 5px 0;
 
-                .dplayer-label {
+                .neoplayer-label {
                     padding: 0 10px;
                     display: inline;
                 }
 
                 &:hover {
-                    .dplayer-label {
+                    .neoplayer-label {
                         display: none;
                     }
 
-                    .dplayer-danmaku-bar-wrap {
+                    .neoplayer-danmaku-bar-wrap {
                         display: inline-block;
                     }
                 }
 
-                &.dplayer-setting-danmaku-active {
-                    .dplayer-label {
+                &.neoplayer-setting-danmaku-active {
+                    .neoplayer-label {
                         display: none;
                     }
 
-                    .dplayer-danmaku-bar-wrap {
+                    .neoplayer-danmaku-bar-wrap {
                         display: inline-block;
                     }
                 }
 
-                .dplayer-danmaku-bar-wrap {
+                .neoplayer-danmaku-bar-wrap {
                     padding: 0 10px;
                     box-sizing: border-box;
                     display: none;
@@ -867,7 +867,7 @@
                     height: 100%;
                     width: 100%;
 
-                    .dplayer-danmaku-bar {
+                    .neoplayer-danmaku-bar {
                         position: relative;
                         top: 8.5px;
                         width: 100%;
@@ -875,7 +875,7 @@
                         background: #fff;
                         transition: all 0.3s ease-in-out;
 
-                        .dplayer-danmaku-bar-inner {
+                        .neoplayer-danmaku-bar-inner {
                             position: absolute;
                             bottom: 0;
                             left: 0;
@@ -884,7 +884,7 @@
                             background: #aaa;
                             will-change: width;
 
-                            .dplayer-thumb {
+                            .neoplayer-thumb {
                                 position: absolute;
                                 top: 0;
                                 right: 5px;
@@ -902,18 +902,18 @@
             }
         }
 
-        .dplayer-full {
+        .neoplayer-full {
             display: inline-block;
             height: 100%;
             position: relative;
 
             &:hover {
-                .dplayer-full-in-icon {
+                .neoplayer-full-in-icon {
                     display: block;
                 }
             }
 
-            .dplayer-full-in-icon {
+            .neoplayer-full-in-icon {
                 position: absolute;
                 top: -30px;
                 z-index: 1;
@@ -921,23 +921,23 @@
             }
         }
 
-        .dplayer-quality {
+        .neoplayer-quality {
             position: relative;
             display: inline-block;
             height: 100%;
             z-index: 2;
 
             &:hover {
-                .dplayer-quality-list {
+                .neoplayer-quality-list {
                     display: block;
                 }
 
-                .dplayer-quality-mask {
+                .neoplayer-quality-mask {
                     display: block;
                 }
             }
 
-            .dplayer-quality-mask {
+            .neoplayer-quality-mask {
                 display: none;
                 position: absolute;
                 bottom: 38px;
@@ -946,7 +946,7 @@
                 padding-bottom: 12px;
             }
 
-            .dplayer-quality-list {
+            .neoplayer-quality-list {
                 display: none;
                 font-size: 12px;
                 width: 80px;
@@ -958,7 +958,7 @@
                 text-align: center;
             }
 
-            .dplayer-quality-item {
+            .neoplayer-quality-item {
                 height: 25px;
                 box-sizing: border-box;
                 cursor: pointer;
@@ -970,12 +970,12 @@
             }
         }
 
-        .dplayer-comment {
+        .neoplayer-comment {
             display: inline-block;
             height: 100%;
         }
 
-        .dplayer-label {
+        .neoplayer-label {
             color: #eee;
             font-size: 13px;
             display: inline-block;
@@ -983,7 +983,7 @@
             white-space: nowrap;
         }
 
-        .dplayer-toggle {
+        .neoplayer-toggle {
             width: 32px;
             height: 20px;
             text-align: center;
@@ -1050,7 +1050,7 @@
     }
 }
 
-.dplayer-mobile-play {
+.neoplayer-mobile-play {
     display: none;
     width: 50px;
     height: 50px;

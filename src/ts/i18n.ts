@@ -5,8 +5,8 @@ export type TranslationKey =
     | 'rolling'
     | 'input-danmaku-enter'
     | 'about-author'
-    | 'dplayer-feedback'
-    | 'about-dplayer'
+    | 'neoplayer-feedback'
+    | 'about-neoplayer'
     | 'loop'
     | 'speed'
     | 'opacity-danmaku'
@@ -50,8 +50,8 @@ const standard: Record<TranslationKey, string> = {
     rolling: 'Rolling',
     'input-danmaku-enter': 'Input danmaku, hit Enter',
     'about-author': 'About author',
-    'dplayer-feedback': 'NeoPlayer feedback',
-    'about-dplayer': 'About NeoPlayer',
+    'neoplayer-feedback': 'NeoPlayer feedback',
+    'about-neoplayer': 'About NeoPlayer',
     loop: 'Loop',
     speed: 'Speed',
     'opacity-danmaku': 'Opacity for danmaku',
@@ -94,8 +94,8 @@ const tranTxt: TranslationStore = {
         rolling: '滚动',
         'input-danmaku-enter': '输入弹幕，回车发送',
         'about-author': '关于作者',
-        'dplayer-feedback': '播放器意见反馈',
-        'about-dplayer': '关于 NeoPlayer 播放器',
+        'neoplayer-feedback': '播放器意见反馈',
+        'about-neoplayer': '关于 NeoPlayer 播放器',
         loop: '洗脑循环',
         speed: '速度',
         'opacity-danmaku': '弹幕透明度',
@@ -135,8 +135,8 @@ const tranTxt: TranslationStore = {
         rolling: '滾動',
         'input-danmaku-enter': '輸入彈幕，Enter 發送',
         'about-author': '關於作者',
-        'dplayer-feedback': '播放器意見回饋',
-        'about-dplayer': '關於 NeoPlayer 播放器',
+        'neoplayer-feedback': '播放器意見回饋',
+        'about-neoplayer': '關於 NeoPlayer 播放器',
         loop: '循環播放',
         speed: '速度',
         'opacity-danmaku': '彈幕透明度',
@@ -176,8 +176,8 @@ const tranTxt: TranslationStore = {
         rolling: 'Rolling',
         'input-danmaku-enter': 'Danmaku를 입력하고 Enter를 누르세요.',
         'about-author': '만든이',
-        'dplayer-feedback': '피드백 보내기',
-        'about-dplayer': 'NeoPlayer 정보',
+        'neoplayer-feedback': '피드백 보내기',
+        'about-neoplayer': 'NeoPlayer 정보',
         loop: '반복',
         speed: '배속',
         'opacity-danmaku': 'Danmaku 불투명도',
@@ -217,8 +217,8 @@ const tranTxt: TranslationStore = {
         rolling: 'Rollend',
         'input-danmaku-enter': 'Drücke Enter nach dem Einfügen vom Danmaku',
         'about-author': 'Über den Autor',
-        'dplayer-feedback': 'NeoPlayer Feedback',
-        'about-dplayer': 'Über NeoPlayer',
+        'neoplayer-feedback': 'NeoPlayer Feedback',
+        'about-neoplayer': 'Über NeoPlayer',
         loop: 'Wiederholen',
         speed: 'Geschwindigkeit',
         'opacity-danmaku': 'Transparenz für Danmaku',
@@ -258,8 +258,8 @@ const tranTxt: TranslationStore = {
         rolling: 'スクロール',
         'input-danmaku-enter': 'コメントを入力し，Enter で送信',
         'about-author': '作者について',
-        'dplayer-feedback': 'NeoPlayer についての意見・要望',
-        'about-dplayer': 'NeoPlayer について',
+        'neoplayer-feedback': 'NeoPlayer についての意見・要望',
+        'about-neoplayer': 'NeoPlayer について',
         loop: 'くり返し',
         speed: '再生速度',
         'opacity-danmaku': 'コメントの透明度',
@@ -299,8 +299,8 @@ const tranTxt: TranslationStore = {
         rolling: 'Лента',
         'input-danmaku-enter': 'Введите комментарий, нажмите Enter',
         'about-author': 'Об авторе',
-        'dplayer-feedback': 'Обратная связь',
-        'about-dplayer': 'О плеере',
+        'neoplayer-feedback': 'Обратная связь',
+        'about-neoplayer': 'О плеере',
         loop: 'Закольцевать',
         speed: 'Скорость',
         'opacity-danmaku': 'Прозрачность',

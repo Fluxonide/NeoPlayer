@@ -4,7 +4,7 @@ import { NeoPlayerOptions } from './types';
 
 export default function handleOption(options: Partial<NeoPlayerOptions> & { video: NeoPlayerOptions['video'] }): NeoPlayerOptions {
     const defaultOption: NeoPlayerOptions = {
-        container: (options.element ?? document.getElementsByClassName('dplayer')[0]) as HTMLElement,
+        container: (options.element ?? document.getElementsByClassName('neoplayer')[0]) as HTMLElement,
         live: false,
         autoplay: false,
         theme: '#b7daff',

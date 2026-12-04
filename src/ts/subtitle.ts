@@ -42,17 +42,17 @@ class Subtitle {
     }
 
     show(): void {
-        this.container.classList.remove('dplayer-subtitle-hide');
+        this.container.classList.remove('neoplayer-subtitle-hide');
         this.events.trigger('subtitle_show');
     }
 
     hide(): void {
-        this.container.classList.add('dplayer-subtitle-hide');
+        this.container.classList.add('neoplayer-subtitle-hide');
         this.events.trigger('subtitle_hide');
     }
 
     toggle(): void {
-        if (this.container.classList.contains('dplayer-subtitle-hide')) {
+        if (this.container.classList.contains('neoplayer-subtitle-hide')) {
             this.show();
         } else {
             this.hide();

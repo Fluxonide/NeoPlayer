@@ -1,4 +1,4 @@
-.dplayer {
+.neoplayer {
     position: relative;
     overflow: hidden;
     user-select: none;
@@ -12,14 +12,14 @@
         width: 100%;
         height: 100%;
 
-        &:not(.dplayer-icon-neobrutalist) {
+        &:not(.neoplayer-icon-neobrutalist) {
             path,
             circle {
                 fill: #fff;
             }
         }
 
-        &.dplayer-icon-neobrutalist {
+        &.neoplayer-icon-neobrutalist {
             filter: drop-shadow(1px 1px 0 #191919);
 
             .diplayer-loading-dot {
@@ -48,113 +48,113 @@
         
     }
 
-    &.dplayer-no-danmaku {
-        .dplayer-controller .dplayer-icons .dplayer-setting .dplayer-setting-box {
-            .dplayer-setting-showdan,
-            .dplayer-setting-danmaku,
-            .dplayer-setting-danunlimit {
+    &.neoplayer-no-danmaku {
+        .neoplayer-controller .neoplayer-icons .neoplayer-setting .neoplayer-setting-box {
+            .neoplayer-setting-showdan,
+            .neoplayer-setting-danmaku,
+            .neoplayer-setting-danunlimit {
                 display: none;
             }
         }
 
-        .dplayer-controller .dplayer-icons .dplayer-comment {
+        .neoplayer-controller .neoplayer-icons .neoplayer-comment {
             display: none;
         }
 
-        .dplayer-danmaku {
+        .neoplayer-danmaku {
             display: none;
         }
     }
 
-    &.dplayer-live {
-        .dplayer-time {
+    &.neoplayer-live {
+        .neoplayer-time {
             display: none;
         }
-        .dplayer-bar-wrap {
+        .neoplayer-bar-wrap {
             display: none;
         }
-        .dplayer-setting-speed {
+        .neoplayer-setting-speed {
             display: none;
         }
-        .dplayer-setting-loop {
+        .neoplayer-setting-loop {
             display: none;
         }
 
-        &.dplayer-no-danmaku {
-            .dplayer-setting {
+        &.neoplayer-no-danmaku {
+            .neoplayer-setting {
                 display: none;
             }
         }
     }
 
-    &.dplayer-arrow {
-        .dplayer-danmaku {
+    &.neoplayer-arrow {
+        .neoplayer-danmaku {
             font-size: 18px;
         }
-        .dplayer-icon {
+        .neoplayer-icon {
             margin: 0 -3px;
         }
     }
 
-    &.dplayer-playing {
-        .dplayer-danmaku .dplayer-danmaku-move {
+    &.neoplayer-playing {
+        .neoplayer-danmaku .neoplayer-danmaku-move {
             animation-play-state: running;
         }
 
         @media (min-width: 900px) {
-            .dplayer-controller-mask {
+            .neoplayer-controller-mask {
                 opacity: 0;
             }
-            .dplayer-controller {
+            .neoplayer-controller {
                 opacity: 0;
             }
 
             &:hover {
-                .dplayer-controller-mask {
+                .neoplayer-controller-mask {
                     opacity: 1;
                 }
-                .dplayer-controller {
+                .neoplayer-controller {
                     opacity: 1;
                 }
             }
         }
     }
 
-    &.dplayer-loading {
-        .dplayer-bezel .diplayer-loading-icon {
+    &.neoplayer-loading {
+        .neoplayer-bezel .diplayer-loading-icon {
             display: block;
         }
     }
 
-    &.dplayer-loading,
-    &.dplayer-paused {
-        .dplayer-danmaku,
-        .dplayer-danmaku-move {
+    &.neoplayer-loading,
+    &.neoplayer-paused {
+        .neoplayer-danmaku,
+        .neoplayer-danmaku-move {
             animation-play-state: paused;
         }
     }
 
-    &.dplayer-hide-controller {
+    &.neoplayer-hide-controller {
         cursor: none;
 
-        .dplayer-controller-mask {
+        .neoplayer-controller-mask {
             opacity: 0;
             transform: translateY(100%);
         }
-        .dplayer-controller {
+        .neoplayer-controller {
             opacity: 0;
             transform: translateY(100%);
         }
     }
-    &.dplayer-show-controller {
-        .dplayer-controller-mask {
+    &.neoplayer-show-controller {
+        .neoplayer-controller-mask {
             opacity: 1;
         }
-        .dplayer-controller {
+        .neoplayer-controller {
             opacity: 1;
         }
     }
-    &.dplayer-fulled {
+    &.neoplayer-fulled {
         position: fixed;
         z-index: 100000;
         left: 0;
@@ -163,46 +163,46 @@
         height: 100% !important;
     }
 
-    &.dplayer-mobile {
-        &:is(.dplayer-fulled, :fullscreen, :-webkit-full-screen) {
-            .dplayer-video-wrap,
-            .dplayer-controller-mask {
+    &.neoplayer-mobile {
+        &:is(.neoplayer-fulled, :fullscreen, :-webkit-full-screen) {
+            .neoplayer-video-wrap,
+            .neoplayer-controller-mask {
                 touch-action: manipulation;
             }
         }
 
-        .dplayer-controller .dplayer-icons {
-            .dplayer-volume,
-            .dplayer-camera-icon,
-            .dplayer-airplay-icon,
-            .dplayer-chromecast-icon,
-            .dplayer-play-icon {
+        .neoplayer-controller .neoplayer-icons {
+            .neoplayer-volume,
+            .neoplayer-camera-icon,
+            .neoplayer-airplay-icon,
+            .neoplayer-chromecast-icon,
+            .neoplayer-play-icon {
                 display: none;
             }
-            .dplayer-full .dplayer-full-in-icon {
+            .neoplayer-full .neoplayer-full-in-icon {
                 position: static;
                 display: inline-block;
             }
         }
 
-        .dplayer-bar-time {
+        .neoplayer-bar-time {
             display: none;
         }
 
-        &.dplayer-hide-controller {
-            .dplayer-mobile-play {
+        &.neoplayer-hide-controller {
+            .neoplayer-mobile-play {
                 display: none;
             }
         }
 
-        .dplayer-mobile-play {
+        .neoplayer-mobile-play {
             display: block;
         }
     }
 }
 
 // To hide scroll bar, apply this class to <body>
-.dplayer-web-fullscreen-fix {
+.neoplayer-web-fullscreen-fix {
     position: fixed;
     top: 0;
     left: 0;

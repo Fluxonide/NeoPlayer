@@ -130,16 +130,16 @@ class Controller {
         this.player.on('durationchange', () => {
             if (this.player.video.duration !== 1 && this.player.video.duration !== Infinity) {
                 if (this.player.options.highlight) {
-                    const highlights = this.player.template.playedBarWrap.querySelectorAll<HTMLElement>('.dplayer-highlight');
+                    const highlights = this.player.template.playedBarWrap.querySelectorAll<HTMLElement>('.neoplayer-highlight');
                     highlights.forEach((item) => {
                         this.player.template.playedBarWrap.removeChild(item);
                     });
                     for (const hl of this.player.options.highlight) {
                         if (!hl.text || !hl.time) continue;
                         const p = document.createElement('div');
-                        p.classList.add('dplayer-highlight');
+                        p.classList.add('neoplayer-highlight');
                         p.style.left = `${(hl.time / this.player.video.duration) * 100}%`;
-                        p.innerHTML = `<span class="dplayer-highlight-text">${hl.text}</span>`;
+                        p.innerHTML = `<span class="neoplayer-highlight-text">${hl.text}</span>`;
                         this.player.template.playedBarWrap.insertBefore(p, this.player.template.playedBarTime);
                     }
                 }
@@ -251,7 +251,7 @@ class Controller {
         const volumeUp = (): void => {
             document.removeEventListener(utils.nameMap.dragEnd, volumeUp);
             document.removeEventListener(utils.nameMap.dragMove, volumeMove);
-            this.player.template.volumeButton.classList.remove('dplayer-volume-active');
+            this.player.template.volumeButton.classList.remove('neoplayer-volume-active');
         };
 
         this.player.template.volumeBarWrapWrap.addEventListener('click', (e: Event) => {
@@ -262,7 +262,7 @@ class Controller {
         this.player.template.volumeBarWrapWrap.addEventListener(utils.nameMap.dragStart, () => {
             document.addEventListener(utils.nameMap.dragMove, volumeMove);
             document.addEventListener(utils.nameMap.dragEnd, volumeUp);
-            this.player.template.volumeButton.classList.add('dplayer-volume-active');
+            this.player.template.volumeButton.classList.add('neoplayer-volume-active');
         });
 
         this.player.template.volumeButtonIcon.addEventListener('click', () => {
@@ -282,7 +282,7 @@ class Controller {
         if (this.player.options.video.quality) {
             this.player.template.qualityList.addEventListener('click', (e: MouseEvent) => {
                 const target = e.target as HTMLElement;
-                if (target.classList.contains('dplayer-quality-item')) {
+                if (target.classList.contains('neoplayer-quality-item')) {
                     this.player.switchQuality((target as HTMLElement & { dataset: DOMStringMap }).dataset.index ?? '0');
                 }
             });
@@ -455,18 +455,18 @@ class Controller {
     }
 
     show(): void {
-        this.player.container.classList.remove('dplayer-hide-controller');
+        this.player.container.classList.remove('neoplayer-hide-controller');
     }
 
     hide(): void {
-        this.player.container.classList.add('dplayer-hide-controller');
+        this.player.container.classList.add('neoplayer-hide-controller');
         this.player.setting.hide();
         this.player.setting.hideSpeedPanel();
         this.player.comment?.hide();
     }
 
     isShow(): boolean {
-        return !this.player.container.classList.contains('dplayer-hide-controller');
+        return !this.player.container.classList.contains('neoplayer-hide-controller');
     }
 
     toggle(): void {

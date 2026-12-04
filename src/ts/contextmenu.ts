@@ -38,7 +38,7 @@ class ContextMenu {
     }
 
     show(x: number, y: number): void {
-        this.player.template.menu.classList.add('dplayer-menu-show');
+        this.player.template.menu.classList.add('neoplayer-menu-show');
 
         const clientRect = this.player.container.getBoundingClientRect();
 
@@ -58,14 +58,14 @@ class ContextMenu {
             this.player.template.menu.style.bottom = 'initial';
         }
 
-        this.player.template.mask.classList.add('dplayer-mask-show');
+        this.player.template.mask.classList.add('neoplayer-mask-show');
         this.shown = true;
         this.player.events.trigger('contextmenu_show');
     }
 
     hide(): void {
-        this.player.template.mask.classList.remove('dplayer-mask-show');
-        this.player.template.menu.classList.remove('dplayer-menu-show');
+        this.player.template.mask.classList.remove('neoplayer-mask-show');
+        this.player.template.menu.classList.remove('neoplayer-menu-show');
         this.shown = false;
         this.player.events.trigger('contextmenu_hide');
     }

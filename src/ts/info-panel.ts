@@ -86,16 +86,16 @@ class InfoPanel {
     show(): void {
         this.update();
         this.player.timer.enable('info');
-        this.container.classList.remove('dplayer-info-panel-hide');
+        this.container.classList.remove('neoplayer-info-panel-hide');
     }
 
     hide(): void {
         this.player.timer.disable('info');
-        this.container.classList.add('dplayer-info-panel-hide');
+        this.container.classList.add('neoplayer-info-panel-hide');
     }
 
     triggle(): void {
-        if (this.container.classList.contains('dplayer-info-panel-hide')) {
+        if (this.container.classList.contains('neoplayer-info-panel-hide')) {
             this.show();
         } else {
             this.hide();
@@ -134,11 +134,11 @@ class InfoPanel {
     }
 
     private copyStats(): void {
-        const items = this.container.querySelectorAll('.dplayer-info-panel-item');
+        const items = this.container.querySelectorAll('.neoplayer-info-panel-item');
         const lines: string[] = [];
         items.forEach((item) => {
-            const title = item.querySelector('.dplayer-info-panel-item-title')?.textContent?.trim();
-            const data = item.querySelector('.dplayer-info-panel-item-data')?.textContent?.trim();
+            const title = item.querySelector('.neoplayer-info-panel-item-title')?.textContent?.trim();
+            const data = item.querySelector('.neoplayer-info-panel-item-data')?.textContent?.trim();
             if (title && data) {
                 lines.push(`${title}: ${data}`);
             }

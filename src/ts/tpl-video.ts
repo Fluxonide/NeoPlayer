@@ -31,7 +31,7 @@ export function tplVideo(data: VideoTplData): string {
         : '';
 
     return `<video
-    class="dplayer-video${current ? ' dplayer-video-current' : ''}"
+    class="neoplayer-video${current ? ' neoplayer-video-current' : ''}"
     webkit-playsinline
     ${airplay ? 'x-webkit-airplay="allow"' : ''}
     playsinline
@@ -41,6 +41,6 @@ export function tplVideo(data: VideoTplData): string {
     ${airplay ? 'nosrc' : url ? `src="${esc(url)}"` : ''}
 >
     ${airplay && url ? `<source src="${esc(url)}">` : ''}
-    ${enableSubtitle ? `<track class="dplayer-subtrack" kind="metadata" default src="${esc(subtitleUrl)}"></track>` : ''}
+    ${enableSubtitle ? `<track class="neoplayer-subtrack" kind="metadata" default src="${esc(subtitleUrl)}"></track>` : ''}
 </video>`;
 }

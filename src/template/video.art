@@ -1,6 +1,6 @@
 {{ set enableSubtitle = subtitle && subtitle.type === 'webvtt' }}
 <video
-    class="dplayer-video {{ if current }}dplayer-video-current{{ /if }}"
+    class="neoplayer-video {{ if current }}neoplayer-video-current{{ /if }}"
     webkit-playsinline
     {{ if airplay }} x-webkit-airplay="allow" {{ /if }}
     playsinline
@@ -17,6 +17,6 @@
     <source src="{{ url }}">
     {{ /if}}
     {{ if enableSubtitle }}
-    <track class="dplayer-subtrack" kind="metadata" default src="{{ typeof subtitle.url === 'string' ? subtitle.url : subtitle.url[subtitle.index].url }}"></track>
+    <track class="neoplayer-subtrack" kind="metadata" default src="{{ typeof subtitle.url === 'string' ? subtitle.url : subtitle.url[subtitle.index].url }}"></track>
     {{ /if }}
 </video>

@@ -87,7 +87,7 @@ class FullScreen {
             case 'browser':
                 return doc.fullscreenElement || doc.mozFullScreenElement || (document as Document & { webkitFullscreenElement?: Element }).webkitFullscreenElement || doc.msFullscreenElement || null;
             case 'web':
-                return this.player.container.classList.contains('dplayer-fulled');
+                return this.player.container.classList.contains('neoplayer-fulled');
         }
     }
 
@@ -117,8 +117,8 @@ class FullScreen {
                 }
                 break;
             case 'web':
-                this.player.container.classList.add('dplayer-fulled');
-                document.body.classList.add('dplayer-web-fullscreen-fix');
+                this.player.container.classList.add('neoplayer-fulled');
+                document.body.classList.add('neoplayer-web-fullscreen-fix');
                 this.player.events.trigger('webfullscreen');
                 break;
         }
@@ -148,8 +148,8 @@ class FullScreen {
                 }
                 break;
             case 'web':
-                this.player.container.classList.remove('dplayer-fulled');
-                document.body.classList.remove('dplayer-web-fullscreen-fix');
+                this.player.container.classList.remove('neoplayer-fulled');
+                document.body.classList.remove('neoplayer-web-fullscreen-fix');
                 this.player.events.trigger('webfullscreen_cancel');
                 break;
         }

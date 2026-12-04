@@ -92,12 +92,12 @@ class Setting {
 
     private _initSpeedMenu(): void {
         this.player.template.speed.addEventListener('click', () => {
-            this.player.template.settingBox.classList.add('dplayer-setting-box-speed');
+            this.player.template.settingBox.classList.add('neoplayer-setting-box-speed');
         });
 
         this.player.template.speedBack?.addEventListener('click', (e: MouseEvent) => {
             e.stopPropagation();
-            this.player.template.settingBox.classList.remove('dplayer-setting-box-speed');
+            this.player.template.settingBox.classList.remove('neoplayer-setting-box-speed');
         });
 
         for (let i = 0; i < this.player.template.speedItem.length; i++) {
@@ -168,7 +168,7 @@ class Setting {
             const thumbDragEnd = (): void => {
                 document.removeEventListener(utils.nameMap.dragMove, thumbDragMove);
                 document.removeEventListener(utils.nameMap.dragEnd, thumbDragEnd);
-                this.player.template.speedSliderThumb.classList.remove('dplayer-speed-slider-thumb-active');
+                this.player.template.speedSliderThumb.classList.remove('neoplayer-speed-slider-thumb-active');
                 this.player.speed(this.currentSpeed);
             };
 
@@ -176,7 +176,7 @@ class Setting {
                 e.preventDefault();
                 e.stopPropagation();
                 lastDragSpeed = this.currentSpeed;
-                this.player.template.speedSliderThumb.classList.add('dplayer-speed-slider-thumb-active');
+                this.player.template.speedSliderThumb.classList.add('neoplayer-speed-slider-thumb-active');
                 document.addEventListener(utils.nameMap.dragMove, thumbDragMove);
                 document.addEventListener(utils.nameMap.dragEnd, thumbDragEnd);
             };
@@ -232,7 +232,7 @@ class Setting {
         const danmakuUp = (): void => {
             document.removeEventListener(utils.nameMap.dragEnd, danmakuUp);
             document.removeEventListener(utils.nameMap.dragMove, danmakuMove);
-            this.player.template.danmakuOpacityBox.classList.remove('dplayer-setting-danmaku-active');
+            this.player.template.danmakuOpacityBox.classList.remove('neoplayer-setting-danmaku-active');
         };
 
         this.player.template.danmakuOpacityBarWrapWrap.addEventListener('click', (e: Event) => {
@@ -246,7 +246,7 @@ class Setting {
         this.player.template.danmakuOpacityBarWrapWrap.addEventListener(utils.nameMap.dragStart, () => {
             document.addEventListener(utils.nameMap.dragMove, danmakuMove);
             document.addEventListener(utils.nameMap.dragEnd, danmakuUp);
-            this.player.template.danmakuOpacityBox.classList.add('dplayer-setting-danmaku-active');
+            this.player.template.danmakuOpacityBox.classList.add('neoplayer-setting-danmaku-active');
         });
     }
 
@@ -255,26 +255,26 @@ class Setting {
     // -----------------------------------------------------------------------
 
     hide(): void {
-        this.player.template.settingBox.classList.remove('dplayer-setting-box-open');
-        this.player.template.mask.classList.remove('dplayer-mask-show');
+        this.player.template.settingBox.classList.remove('neoplayer-setting-box-open');
+        this.player.template.mask.classList.remove('neoplayer-mask-show');
         this.player.template.speedIndicator?.setAttribute('aria-expanded', 'false');
         setTimeout(() => {
-            this.player.template.settingBox.classList.remove('dplayer-setting-box-speed');
+            this.player.template.settingBox.classList.remove('neoplayer-setting-box-speed');
         }, 300);
         this.player.controller.disableAutoHide = false;
     }
 
     show(): void {
-        this.player.template.settingBox.classList.remove('dplayer-setting-box-speed');
-        this.player.template.settingBox.classList.add('dplayer-setting-box-open');
-        this.player.template.mask.classList.add('dplayer-mask-show');
+        this.player.template.settingBox.classList.remove('neoplayer-setting-box-speed');
+        this.player.template.settingBox.classList.add('neoplayer-setting-box-open');
+        this.player.template.mask.classList.add('neoplayer-mask-show');
         this.player.template.speedIndicator?.setAttribute('aria-expanded', 'false');
         this.player.controller.disableAutoHide = true;
     }
 
     toggleSpeedPanel(): void {
-        const isOpen = this.player.template.settingBox.classList.contains('dplayer-setting-box-open');
-        const isSpeed = this.player.template.settingBox.classList.contains('dplayer-setting-box-speed');
+        const isOpen = this.player.template.settingBox.classList.contains('neoplayer-setting-box-open');
+        const isSpeed = this.player.template.settingBox.classList.contains('neoplayer-setting-box-speed');
         if (isOpen && isSpeed) {
             this.hide();
         } else {
@@ -284,17 +284,17 @@ class Setting {
 
     showSpeedPanel(): void {
         if (this.player.contextmenu.shown) this.player.contextmenu.hide();
-        if (this.player.template.subtitlesBox?.classList.contains('dplayer-subtitles-box-open')) this.player.subtitles?.hide();
-        if (this.player.template.controller.classList.contains('dplayer-controller-comment')) this.player.comment?.hide();
-        this.player.template.settingBox.classList.add('dplayer-setting-box-speed');
-        this.player.template.settingBox.classList.add('dplayer-setting-box-open');
-        this.player.template.mask.classList.add('dplayer-mask-show');
+        if (this.player.template.subtitlesBox?.classList.contains('neoplayer-subtitles-box-open')) this.player.subtitles?.hide();
+        if (this.player.template.controller.classList.contains('neoplayer-controller-comment')) this.player.comment?.hide();
+        this.player.template.settingBox.classList.add('neoplayer-setting-box-speed');
+        this.player.template.settingBox.classList.add('neoplayer-setting-box-open');
+        this.player.template.mask.classList.add('neoplayer-mask-show');
         this.player.template.speedIndicator?.setAttribute('aria-expanded', 'true');
         this.player.controller.disableAutoHide = true;
     }
 
     hideSpeedPanel(): void {
-        if (this.player.template.settingBox.classList.contains('dplayer-setting-box-speed')) {
+        if (this.player.template.settingBox.classList.contains('neoplayer-setting-box-speed')) {
             this.hide();
         }
     }
@@ -368,13 +368,13 @@ class Setting {
 
         for (let i = 0; i < this.player.template.speedSliderTicks.length; i++) {
             const tickSpeed = this.speedValues[i];
-            this.player.template.speedSliderTicks[i].classList.toggle('dplayer-speed-slider-tick-filled', tickSpeed <= rounded);
-            this.player.template.speedSliderTicks[i].classList.toggle('dplayer-speed-slider-tick-active', tickSpeed === rounded);
+            this.player.template.speedSliderTicks[i].classList.toggle('neoplayer-speed-slider-tick-filled', tickSpeed <= rounded);
+            this.player.template.speedSliderTicks[i].classList.toggle('neoplayer-speed-slider-tick-active', tickSpeed === rounded);
         }
 
         for (let i = 0; i < this.player.template.speedItem.length; i++) {
             const itemSpeed = parseFloat((this.player.template.speedItem[i] as HTMLElement & { dataset: DOMStringMap }).dataset.speed ?? '1');
-            this.player.template.speedItem[i].classList.toggle('dplayer-setting-speed-item-active', itemSpeed === rounded);
+            this.player.template.speedItem[i].classList.toggle('neoplayer-setting-speed-item-active', itemSpeed === rounded);
         }
 
         if (this.player.template.speedCurrent) {
