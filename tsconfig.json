@@ -16,6 +16,7 @@
         "sourceMap": true,
         "declaration": true,
         "declarationDir": "./dist/types",
+        "rootDir": "./src/ts",
         "allowJs": false,
         "resolveJsonModule": true,
         // Rollup handles emit; tsc is used for typecheck only via `npm run typecheck`
