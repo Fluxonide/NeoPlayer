@@ -13,6 +13,20 @@ import { string } from 'rollup-plugin-string';
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 const isDev = process.env.ROLLUP_WATCH === 'true';
 
+// Resolve version from tag (CI ref or exact git tag on HEAD), falling back to package.json
+let playerVersion = pkg.version;
+const refName = process.env.GITHUB_REF_NAME;
+if (refName && /^v\d/.test(refName)) {
+    playerVersion = refName.slice(1);
+} else {
+    try {
+        const tag = execSync('git describe --tags --exact-match 2>/dev/null').toString().trim();
+        if (/^v\d/.test(tag)) {
+            playerVersion = tag.slice(1);
+        }
+    } catch (_) {}
+}
+
 // Get git hash (short), fall back gracefully if not in a git repo
 let gitHash = 'unknown';
 try {
@@ -46,7 +60,7 @@ async function makePlugins({ extractCss, inlineSources = false, devServer = fals
         replace({
             preventAssignment: true,
             values: {
-                NEOPLAYER_VERSION: JSON.stringify(pkg.version),
+                NEOPLAYER_VERSION: JSON.stringify(playerVersion),
                 GIT_HASH: JSON.stringify(gitHash),
             },
         }),
