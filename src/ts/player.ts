@@ -122,6 +122,10 @@ class NeoPlayer {
             }
         }
 
+        if (this.options.theme) {
+            this.container.style.setProperty('--neoplayer-theme', this.options.theme);
+        }
+
         this.template = new Template({
             container: this.container,
             options: this.options,

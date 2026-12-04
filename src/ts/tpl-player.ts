@@ -179,7 +179,7 @@ export function tplPlayer(data: PlayerTplData): string {
         })
         .join('');
 
-    const liveBadge = options.live ? `<span class="dplayer-live-badge"><span class="dplayer-live-dot" style="background:${theme};"></span>${escText(tran('live'))}</span>` : '';
+    const liveBadge = options.live ? `<span class="dplayer-live-badge"><span class="dplayer-live-dot" style="background:var(--neoplayer-theme, ${theme});"></span>${escText(tran('live'))}</span>` : '';
 
     return `<div class="dplayer-mask"></div>
 <div class="dplayer-video-wrap">
@@ -208,8 +208,8 @@ export function tplPlayer(data: PlayerTplData): string {
             </button>
             <div class="dplayer-volume-bar-wrap" data-balloon-pos="up">
                 <div class="dplayer-volume-bar">
-                    <div class="dplayer-volume-bar-inner" style="background:${theme};">
-                        <span class="dplayer-thumb" style="background:${theme}"></span>
+                    <div class="dplayer-volume-bar-inner" style="background:var(--neoplayer-theme, ${theme});">
+                        <span class="dplayer-thumb" style="background:var(--neoplayer-theme, ${theme})"></span>
                     </div>
                 </div>
             </div>
@@ -292,8 +292,8 @@ export function tplPlayer(data: PlayerTplData): string {
         <div class="dplayer-bar-preview"></div>
         <div class="dplayer-bar">
             <div class="dplayer-loaded" style="width:0;"></div>
-            <div class="dplayer-played" style="width:0;background:${theme}">
-                <span class="dplayer-thumb" style="background:${theme}"></span>
+            <div class="dplayer-played" style="width:0;background:var(--neoplayer-theme, ${theme})">
+                <span class="dplayer-thumb" style="background:var(--neoplayer-theme, ${theme})"></span>
             </div>
         </div>
     </div>
