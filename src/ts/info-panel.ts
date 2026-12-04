@@ -153,7 +153,10 @@ class InfoPanel {
         };
 
         if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(text).then(flashCopied).catch(() => {});
+            navigator.clipboard
+                .writeText(text)
+                .then(flashCopied)
+                .catch(() => {});
         }
     }
 

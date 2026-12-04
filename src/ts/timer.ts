@@ -103,12 +103,7 @@ class Timer {
                     const vid = this.player.video as HTMLVideoElement & { requestVideoFrameCallback?: unknown };
 
                     // 1. Audio clock is progressing, but video decoder is frozen (no frame presented for >1.5s)
-                    if (
-                        typeof vid.requestVideoFrameCallback === 'function' &&
-                        currentPlayPos > 0 &&
-                        now - this.lastPresentedFrameTime > 1500 &&
-                        now - lastRecoverTime > 3000
-                    ) {
+                    if (typeof vid.requestVideoFrameCallback === 'function' && currentPlayPos > 0 && now - this.lastPresentedFrameTime > 1500 && now - lastRecoverTime > 3000) {
                         lastRecoverTime = now;
                         this.lastPresentedFrameTime = now;
                         const nudgeTarget = Math.min(this.player.video.duration || Infinity, currentPlayPos + 0.1);

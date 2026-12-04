@@ -13,7 +13,7 @@
 
 ![NeoPlayer playing Sol Levante with the playback controls visible](docs/.vuepress/public/neoplayer-preview.png)
 
-*Video still from [Sol Levante](https://commons.wikimedia.org/wiki/File:Sol_Levante.webm) by Akira Saitoh, Production I.G, and Netflix, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+_Video still from [Sol Levante](https://commons.wikimedia.org/wiki/File:Sol_Levante.webm) by Akira Saitoh, Production I.G, and Netflix, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)._
 
 NeoPlayer is an HTML5 video player with danmaku comments, keyboard shortcuts, and PNG frame capture.
 
@@ -47,24 +47,24 @@ See the [NeoPlayer guide](docs/guide.md) for setup and configuration.
 
 ## Keyboard Shortcuts
 
-| Key Combination  | Action                    |
-| ---------------- | ------------------------- |
-| `Space`          | Toggle Play/Pause         |
-| `Left Arrow`     | Rewind 5 seconds          |
-| `Right Arrow`    | Forward 5 seconds         |
-| `Up Arrow`       | Increase Volume           |
-| `Down Arrow`     | Decrease Volume           |
-| `Backspace`      | Reset Speed to 1.0x       |
-| `P`              | Take Screenshot           |
-| `A`              | Rewind 5 seconds          |
-| `D`              | Forward 5 seconds         |
-| `F`              | Toggle Browser Fullscreen |
-| `W` or `E`        | Toggle Web Fullscreen     |
-| `M`              | Toggle Mute               |
-| `+`, `=`, or `` ` `` | Increase Speed (+0.05x) |
-| `-` or `~`       | Decrease Speed (-0.05x)   |
-| `0` - `9`        | Seek to 0% - 90%          |
-| `Enter` (Numpad) | Reset Speed               |
+| Key Combination      | Action                    |
+| -------------------- | ------------------------- |
+| `Space`              | Toggle Play/Pause         |
+| `Left Arrow`         | Rewind 5 seconds          |
+| `Right Arrow`        | Forward 5 seconds         |
+| `Up Arrow`           | Increase Volume           |
+| `Down Arrow`         | Decrease Volume           |
+| `Backspace`          | Reset Speed to 1.0x       |
+| `P`                  | Take Screenshot           |
+| `A`                  | Rewind 5 seconds          |
+| `D`                  | Forward 5 seconds         |
+| `F`                  | Toggle Browser Fullscreen |
+| `W` or `E`           | Toggle Web Fullscreen     |
+| `M`                  | Toggle Mute               |
+| `+`, `=`, or `` ` `` | Increase Speed (+0.05x)   |
+| `-` or `~`           | Decrease Speed (-0.05x)   |
+| `0` - `9`            | Seek to 0% - 90%          |
+| `Enter` (Numpad)     | Reset Speed               |
 
 ## License
 

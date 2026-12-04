@@ -35,10 +35,7 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const speedMenuItems = speeds
         .filter((v) => v >= 1)
-        .map(
-            (v) =>
-                `<button type="button" class="neoplayer-setting-speed-item${v === 1 ? ' neoplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`
-        )
+        .map((v) => `<button type="button" class="neoplayer-setting-speed-item${v === 1 ? ' neoplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`)
         .join('');
 
     const qualityHtml = options.video.quality
