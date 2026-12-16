@@ -90,6 +90,13 @@ class Controller {
         }
     }
 
+    seekBy(offset: number, end = this.player.video.duration): void {
+        const { video, bezel } = this.player;
+        const target = Math.max(0, Math.min(video.currentTime + offset, end || Infinity));
+        this.player.seek(target, true);
+        bezel.showSeek(offset, utils.secondToTime(target), video.duration ? target / video.duration : 0);
+    }
+
     private clearPendingTap = (): void => {
         clearTimeout(this.pendingTap?.timer);
         this.pendingTap = undefined;
@@ -113,7 +120,7 @@ class Controller {
 
         if (previousTap) {
             if (previousTap.offset === offset && event.timeStamp - previousTap.time <= DOUBLE_TAP_DELAY) {
-                this.player.seek(video.currentTime + offset);
+                this.seekBy(offset);
                 return;
             }
             this.toggle();
