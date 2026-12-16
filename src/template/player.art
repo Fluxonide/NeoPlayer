@@ -93,6 +93,11 @@
             <span class="neoplayer-ptime">0:00</span> /
             <span class="neoplayer-dtime">0:00</span>
         </span>
+        {{ if options.live }}
+        <span class="neoplayer-live-badge"><span class="neoplayer-live-dot" style="background: var(--neoplayer-theme, {{ options.theme }});"></span>{{ tran('live') }}</span>
+        {{ /if }}
+    </div>
+    <div class="neoplayer-icons neoplayer-icons-right">
         <div class="neoplayer-speed-wrap">
             <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" data-balloon="{{ tran('speed') }}" data-balloon-pos="up">1x</button>
             <div class="neoplayer-speed-panel" inert>
@@ -117,11 +122,6 @@
                 </div>
             </div>
         </div>
-        {{ if options.live }}
-        <span class="neoplayer-live-badge"><span class="neoplayer-live-dot" style="background: var(--neoplayer-theme, {{ options.theme }});"></span>{{ tran('live') }}</span>
-        {{ /if }}
-    </div>
-    <div class="neoplayer-icons neoplayer-icons-right">
         {{ if options.video.quality }}
         <div class="neoplayer-quality">
             <button class="neoplayer-icon neoplayer-quality-icon">{{ options.video.quality[options.video.defaultQuality].name }}</button>

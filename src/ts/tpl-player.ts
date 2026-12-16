@@ -215,12 +215,12 @@ export function tplPlayer(data: PlayerTplData): string {
             <span class="neoplayer-ptime">0:00</span> /
             <span class="neoplayer-dtime">0:00</span>
         </span>
-        <div class="neoplayer-speed-wrap">
-            <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
-        </div>
         ${liveBadge}
     </div>
     <div class="neoplayer-icons neoplayer-icons-right">
+        <div class="neoplayer-speed-wrap">
+            <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
+        </div>
         ${qualityHtml}
         ${screenshotHtml}
         ${airplayHtml}
