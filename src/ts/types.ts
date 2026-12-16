@@ -115,6 +115,23 @@ export interface HighlightItem {
 // ---------------------------------------------------------------------------
 // Plugin options (passed through to third-party streaming libs)
 // ---------------------------------------------------------------------------
+export type HlsLib = {
+    isSupported(): boolean;
+    Events?: Record<string, string>;
+    ErrorTypes?: Record<string, string>;
+    ErrorDetails?: Record<string, string>;
+    new (
+        opts: unknown
+    ): {
+        loadSource(src: string): void;
+        attachMedia(v: HTMLVideoElement): void;
+        destroy(): void;
+        startLoad(): void;
+        recoverMediaError(): void;
+        on(event: string, cb: (e: string, data: any) => void): void;
+    };
+};
+
 export interface PluginOptions {
     hls?: Record<string, unknown>;
     flv?: {
@@ -138,6 +155,7 @@ export interface NeoPlayerOptions {
     screenshot?: boolean;
     airplay?: boolean;
     chromecast?: boolean;
+    autoThumbnails?: boolean;
     hotkey?: boolean;
     globalHotkey?: boolean;
     preload?: 'none' | 'metadata' | 'auto';
