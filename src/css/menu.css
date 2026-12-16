@@ -1,36 +1,35 @@
 .neoplayer-menu {
     position: absolute;
-    width: 170px;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: min(170px, 100%);
+    max-width: 100%;
+    max-height: 100%;
     background: var(--neoplayer-surface);
     border: 1px solid #68665e;
     box-shadow: 3px 3px 0 #101010;
     padding: 5px 0;
-    overflow: hidden;
+    overflow-y: auto;
     z-index: 3;
     display: none;
     &.neoplayer-menu-show {
         display: block;
     }
     .neoplayer-menu-item {
-        height: 30px;
+        min-height: 30px;
         box-sizing: border-box;
         cursor: pointer;
         &:hover {
             background-color: rgba(255, 255, 255, 0.1);
         }
         a {
-            display: inline-block;
-            padding: 0 10px;
-            line-height: 30px;
+            display: block;
+            padding: 6px 10px;
+            line-height: 18px;
             color: #eee;
             font-size: 13px;
-            display: inline-block;
-            vertical-align: middle;
-            width: 100%;
-            box-sizing: border-box;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            overflow: hidden;
+            white-space: normal;
+            overflow-wrap: anywhere;
             &:hover {
                 text-decoration: none;
             }

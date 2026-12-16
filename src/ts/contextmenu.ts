@@ -38,25 +38,14 @@ class ContextMenu {
     }
 
     show(x: number, y: number): void {
-        this.player.template.menu.classList.add('neoplayer-menu-show');
+        const { menu } = this.player.template;
+        menu.classList.add('neoplayer-menu-show');
 
-        const clientRect = this.player.container.getBoundingClientRect();
-
-        if (x + this.player.template.menu.offsetWidth >= clientRect.width) {
-            this.player.template.menu.style.right = `${clientRect.width - x}px`;
-            this.player.template.menu.style.left = 'initial';
-        } else {
-            this.player.template.menu.style.left = `${x}px`;
-            this.player.template.menu.style.right = 'initial';
-        }
-
-        if (y + this.player.template.menu.offsetHeight >= clientRect.height) {
-            this.player.template.menu.style.bottom = `${clientRect.height - y}px`;
-            this.player.template.menu.style.top = 'initial';
-        } else {
-            this.player.template.menu.style.top = `${y}px`;
-            this.player.template.menu.style.bottom = 'initial';
-        }
+        const { clientWidth, clientHeight } = this.player.container;
+        const left = x + menu.offsetWidth > clientWidth ? x - menu.offsetWidth : x;
+        const top = y + menu.offsetHeight > clientHeight ? y - menu.offsetHeight : y;
+        menu.style.left = `${Math.max(0, Math.min(left, clientWidth - menu.offsetWidth))}px`;
+        menu.style.top = `${Math.max(0, Math.min(top, clientHeight - menu.offsetHeight))}px`;
 
         this.player.template.mask.classList.add('neoplayer-mask-show');
         this.shown = true;
