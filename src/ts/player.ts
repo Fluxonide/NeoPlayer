@@ -1,3 +1,4 @@
+import type { HlsLib } from './types';
 /* global NEOPLAYER_VERSION */
 
 import Bar from './bar';
@@ -414,6 +415,7 @@ class NeoPlayer {
 
     initMSE(video: HTMLVideoElement, type: string): void {
         this.type = type;
+        this.controller.setPreviewSource(video.src, type);
 
         if (this.options.video.customType?.[type]) {
             if (typeof this.options.video.customType[type] === 'function') {
@@ -443,22 +445,6 @@ class NeoPlayer {
             this.type = 'normal';
         }
 
-        type HlsLib = {
-            isSupported(): boolean;
-            Events?: Record<string, string>;
-            ErrorTypes?: Record<string, string>;
-            ErrorDetails?: Record<string, string>;
-            new (
-                opts: unknown
-            ): {
-                loadSource(src: string): void;
-                attachMedia(v: HTMLVideoElement): void;
-                destroy(): void;
-                startLoad(): void;
-                recoverMediaError(): void;
-                on(event: string, cb: (e: string, data: any) => void): void;
-            };
-        };
         type FlvLib = { isSupported(): boolean; createPlayer(ds: unknown, cfg: unknown): { attachMediaElement(v: HTMLVideoElement): void; load(): void; unload(): void; detachMediaElement(): void; destroy(): void } };
         type DashLib = { MediaPlayer(): { create(): { initialize(v: HTMLVideoElement, src: string, autoplay: boolean, startTime: number): void; updateSettings(o: unknown): void }; reset(): void } };
         type WTLib = {
@@ -736,6 +722,7 @@ class NeoPlayer {
             if (!paused) this.video.play();
             this.qualityIndex = this.prevIndex;
             this.quality = this.options.video.quality![this.qualityIndex];
+            this.controller.setPreviewSource(this.quality.url, this.quality.type ?? this.options.video.type ?? 'auto');
             this.prevVideo = null;
             this.switchingQuality = false;
         });
