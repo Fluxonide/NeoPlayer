@@ -403,14 +403,25 @@
                 opacity: 0.8;
             }
 
-            &:hover {
+            &:hover,
+            &:focus-visible,
+            &.neoplayer-play-icon,
+            &.neoplayer-setting-icon:has(~ .neoplayer-setting-box-open),
+            &.neoplayer-subtitles-icon:has(~ .neoplayer-subtitles-box-open) {
+                --neoplayer-icon-color: var(--neoplayer-accent);
+
                 .neoplayer-icon-content {
                     opacity: 1;
                 }
             }
 
+            &:focus-visible {
+                outline: 2px solid var(--neoplayer-accent);
+                outline-offset: -3px;
+            }
+
             &.neoplayer-quality-icon {
-                color: #fff;
+                color: var(--neoplayer-icon-color, #fff);
                 width: auto;
                 line-height: 22px;
                 font-size: 14px;
@@ -1101,4 +1112,10 @@
     .neoplayer-time .neoplayer-dtime {
         display: none;
     }
+}
+
+.neoplayer:fullscreen .neoplayer-full-icon,
+.neoplayer-fulled .neoplayer-full-in-icon,
+.neoplayer:has(.neoplayer-subtitle:not(.neoplayer-subtitle-hide)) .neoplayer-subtitle-icon {
+    --neoplayer-icon-color: var(--neoplayer-accent);
 }
