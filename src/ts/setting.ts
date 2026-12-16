@@ -153,7 +153,7 @@ class Setting {
                 lastDragSpeed = speed;
                 this.currentSpeed = speed;
 
-                const snapped = this._getPercentageFromSpeed(speed);
+                const snapped = this.getSpeedProgress(speed);
                 this.player.template.speedSliderThumb.style.left = `${snapped * 100}%`;
                 this.player.template.speedSliderFilled.style.width = `${snapped * 100}%`;
                 this._highlightActivePreset(speed);
@@ -335,7 +335,7 @@ class Setting {
         return Math.round(speed * 20) / 20;
     }
 
-    private _getPercentageFromSpeed(speed: number): number {
+    getSpeedProgress(speed: number): number {
         const count = this.speedValues.length;
         if (count <= 1) return 0.5;
         if (speed <= this.speedValues[0]) return 0;
@@ -352,7 +352,7 @@ class Setting {
     }
 
     private _updateSliderToSpeed(speed: number): void {
-        const percentage = this._getPercentageFromSpeed(speed);
+        const percentage = this.getSpeedProgress(speed);
         const percent = percentage * 100;
         if (this.player.template.speedSliderThumb) {
             this.player.template.speedSliderThumb.style.left = `${percent}%`;
