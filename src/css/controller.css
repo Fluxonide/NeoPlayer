@@ -96,6 +96,21 @@
             pointer-events: none;
             display: none;
             background-size: 16000px 100%;
+
+            &.neoplayer-auto-thumbnail {
+                display: block;
+                bottom: 27px;
+                transform: translateX(-50%);
+                background: #111;
+                border: 2px solid var(--neoplayer-accent);
+                box-shadow: 3px 3px 0 #101010;
+
+                canvas {
+                    display: block;
+                    width: 160px;
+                    height: 90px;
+                }
+            }
         }
 
         .neoplayer-bar-preview-canvas {

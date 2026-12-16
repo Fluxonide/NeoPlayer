@@ -1,4 +1,5 @@
 import utils from './utils';
+import AutoThumbnails from './auto-thumbnails';
 import Thumbnails from './thumbnails';
 import Icons from './icons';
 import { NeoPlayerInstance } from './types';
@@ -22,6 +23,7 @@ class Controller {
     private setAutoHideHandler?: () => void;
     private pendingTap?: { offset: number; time: number; timer: number };
     thumbnails?: Thumbnails;
+    private autoThumbnails?: AutoThumbnails;
     disableAutoHide = false;
 
     // Chromecast session
@@ -154,6 +156,15 @@ class Controller {
         });
     }
 
+    setPreviewSource(source: string, type: string): void {
+        this.autoThumbnails?.destroy();
+        this.autoThumbnails = undefined;
+        const { options, template } = this.player;
+        if (!options.autoThumbnails || options.live || this.thumbnails || !source) return;
+        const isHls = type === 'hls' || /\.m3u8(?:[?#]|$)/i.test(source);
+        this.autoThumbnails = new AutoThumbnails(template.barPreview, source, isHls, options.pluginOptions?.hls);
+    }
+
     initThumbnails(): void {
         if (this.player.options.video.thumbnails) {
             this.thumbnails = new Thumbnails({
@@ -210,10 +221,19 @@ class Controller {
             this.player.template.playedBarTime.style.left = `${tx - (time >= 3600 ? 25 : 20)}px`;
             this.player.template.playedBarTime.innerText = utils.secondToTime(time);
             this.player.template.playedBarTime.classList.remove('hidden');
+            if (this.autoThumbnails) {
+                const { playedBarTime, playedBarWrap } = this.player.template;
+                const width = playedBarWrap.clientWidth;
+                playedBarTime.style.left = `${Math.max(0, Math.min(width - playedBarTime.offsetWidth, tx - playedBarTime.offsetWidth / 2))}px`;
+                this.autoThumbnails.move(tx, width, time, this.player.video.duration);
+            }
         });
 
         this.player.template.playedBarWrap.addEventListener(utils.nameMap.dragEnd, () => {
-            if (utils.isMobile) this.thumbnails?.hide();
+            if (utils.isMobile) {
+                this.thumbnails?.hide();
+                this.autoThumbnails?.hide();
+            }
         });
 
         if (!utils.isMobile) {
@@ -225,6 +245,8 @@ class Controller {
             });
 
             this.player.template.playedBarWrap.addEventListener('mouseleave', () => {
+                this.autoThumbnails?.hide();
+                if (this.autoThumbnails) this.setAutoHide();
                 if (this.player.video.duration) {
                     this.thumbnails?.hide();
                     this.player.template.playedBarTime.classList.add('hidden');
@@ -447,7 +469,7 @@ class Controller {
         this.show();
         clearTimeout(this.autoHideTimer);
         this.autoHideTimer = window.setTimeout(() => {
-            if (!this.player.paused && !this.disableAutoHide) {
+            if (!this.player.paused && !this.disableAutoHide && !this.autoThumbnails?.visible) {
                 this.hide();
             }
         }, 3000);
@@ -477,6 +499,7 @@ class Controller {
     }
 
     destroy(): void {
+        this.autoThumbnails?.destroy();
         if (utils.isMobile) {
             this.player.template.videoWrap.removeEventListener('click', this.handleMobileTap);
             this.player.template.controllerMask.removeEventListener('click', this.handleMobileTap);
