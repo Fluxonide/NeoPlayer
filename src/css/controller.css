@@ -353,7 +353,6 @@
             align-items: center;
             height: 100%;
             vertical-align: middle;
-            margin-left: 10px;
         }
 
         .neoplayer-speed-indicator {
@@ -1074,4 +1073,32 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+}
+
+@container (max-width: 400px) {
+    .neoplayer-icons-left {
+        left: 6px;
+    }
+
+    .neoplayer-icons.neoplayer-icons-right {
+        right: 6px;
+    }
+
+    .neoplayer-icons-left:has(.neoplayer-volume:hover, .neoplayer-volume-active) .neoplayer-time {
+        visibility: hidden;
+    }
+}
+
+@container (max-width: 340px) {
+    .neoplayer-icons-left .neoplayer-time {
+        font-size: 0;
+    }
+
+    .neoplayer-time .neoplayer-ptime {
+        font-size: 13px;
+    }
+
+    .neoplayer-time .neoplayer-dtime {
+        display: none;
+    }
 }
