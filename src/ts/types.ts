@@ -345,7 +345,8 @@ export interface NeoPlayerInstance {
     seek(time: number, nonotice?: boolean): void;
     volume(percentage?: number, nostorage?: boolean, nonotice?: boolean): number;
     speed(rate: number): void;
-    switchVolumeIcon(): void;
+    toggleMute(): void;
+    switchVolumeIcon(showFeedback?: boolean): void;
     notice(text: string, time?: number, opacity?: number, id?: string): void;
     resize(): void;
     destroy(): void;

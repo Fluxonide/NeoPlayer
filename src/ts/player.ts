@@ -317,14 +317,18 @@ class NeoPlayer {
         this.danmaku?.pause();
     }
 
-    switchVolumeIcon(): void {
-        if (this.volume() >= 0.95) {
-            this.template.volumeIcon.innerHTML = Icons.volumeUp;
-        } else if (this.volume() > 0) {
-            this.template.volumeIcon.innerHTML = Icons.volumeDown;
-        } else {
-            this.template.volumeIcon.innerHTML = Icons.volumeOff;
-        }
+    toggleMute(): void {
+        this.video.muted = !this.video.muted;
+        this.switchVolumeIcon(true);
+    }
+
+    switchVolumeIcon(showFeedback = false): void {
+        const level = this.video.muted ? 0 : this.volume();
+        const icon = level >= 0.95 ? Icons.volumeUp : level > 0 ? Icons.volumeDown : Icons.volumeOff;
+        this.template.volumeIcon.innerHTML = icon;
+        this.bar.set('volume', level, 'width');
+        this.template.volumeBarWrapWrap.dataset['balloon'] = `${Math.round(level * 100)}%`;
+        if (showFeedback) this.bezel.showVolume(level, icon);
     }
 
     /**
@@ -335,16 +339,10 @@ class NeoPlayer {
         if (percentage !== undefined) {
             const p = Math.max(0, Math.min(1, parseFloat(String(percentage))));
             if (!isNaN(p)) {
-                this.bar.set('volume', p, 'width');
-                const formatted = `${(p * 100).toFixed(0)}%`;
-                this.template.volumeBarWrapWrap.dataset['balloon'] = formatted;
                 if (!nostorage) this.user.set('volume', p);
-                if (!nonotice) {
-                    this.notice(`${this.tran('volume')} ${(p * 100).toFixed(0)}%`, undefined, undefined, 'volume');
-                }
                 this.video.volume = p;
                 if (this.video.muted) this.video.muted = false;
-                this.switchVolumeIcon();
+                this.switchVolumeIcon(!nonotice);
             }
         }
         return this.video.volume;
