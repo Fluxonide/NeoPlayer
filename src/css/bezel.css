@@ -107,7 +107,11 @@
     bottom: 72px;
     left: 50%;
     transform: translateX(-50%);
-    display: flex;
+    display: grid;
+    box-sizing: border-box;
+    width: min(300px, calc(100% - 16px));
+    grid-template-columns: 8ch minmax(0, 1fr) 6ch;
+    white-space: nowrap;
     align-items: center;
     gap: 12px;
     padding: 10px 14px;
@@ -119,13 +123,18 @@
     opacity: 0;
     pointer-events: none;
 
+    > :first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
     > :last-child {
+        text-align: right;
         color: var(--neoplayer-accent);
     }
 }
 
 .neoplayer-seek-track {
-    width: clamp(48px, 14vw, 120px);
     height: 6px;
     background: #68665e;
 
