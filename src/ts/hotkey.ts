@@ -207,13 +207,7 @@ class HotKey {
             // M – toggle mute
             case 'm':
                 e.preventDefault();
-                if (this.player.video.muted) {
-                    this.player.video.muted = false;
-                    this.player.notice('Unmuted');
-                } else {
-                    this.player.video.muted = true;
-                    this.player.notice('Muted');
-                }
+                this.player.toggleMute();
                 break;
 
             // + / = – increase speed
