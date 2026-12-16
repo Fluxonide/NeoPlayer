@@ -107,7 +107,8 @@ class InfoPanel {
         const url = this.player.options.video.url;
         const dpr = window.devicePixelRatio > 1 ? `@${window.devicePixelRatio.toFixed(1).replace(/\.0$/, '')}x` : '';
 
-        this.template.infoVersion.textContent = `v${NEOPLAYER_VERSION} ${GIT_HASH}`;
+        this.template.infoVersion.textContent = `v${NEOPLAYER_VERSION}`;
+        this.template.infoVersion.title = `v${NEOPLAYER_VERSION} ${GIT_HASH}`;
         this.template.infoUrl.textContent = url;
         this.template.infoUrl.title = url;
         this.template.infoResolution.textContent = `${video.clientWidth}x${video.clientHeight}${dpr} / ${video.videoWidth}x${video.videoHeight}`;
@@ -138,7 +139,8 @@ class InfoPanel {
         const lines: string[] = [];
         items.forEach((item) => {
             const title = item.querySelector('.neoplayer-info-panel-item-title')?.textContent?.trim();
-            const data = item.querySelector('.neoplayer-info-panel-item-data')?.textContent?.trim();
+            const value = item.querySelector('.neoplayer-info-panel-item-data');
+            const data = value === this.template.infoVersion ? this.template.infoVersion.title : value?.textContent?.trim();
             if (title && data) {
                 lines.push(`${title}: ${data}`);
             }
