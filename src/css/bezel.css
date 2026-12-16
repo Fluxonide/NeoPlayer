@@ -104,9 +104,9 @@
 
 .neoplayer-seek-overlay {
     position: absolute;
-    top: 60%;
+    bottom: 72px;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
     display: flex;
     align-items: center;
     gap: 12px;
