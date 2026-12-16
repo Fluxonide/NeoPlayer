@@ -121,7 +121,7 @@ class HotKey {
             case 37:
                 e.preventDefault();
                 if (!this.player.options.live) {
-                    this.player.seek(this.player.video.currentTime - 5);
+                    this.player.controller.seekBy(-5);
                     this.player.controller.setAutoHide();
                 }
                 break;
@@ -130,7 +130,7 @@ class HotKey {
             case 39:
                 e.preventDefault();
                 if (!this.player.options.live) {
-                    this.player.seek(this.player.video.currentTime + 5);
+                    this.player.controller.seekBy(5);
                     this.player.controller.setAutoHide();
                 }
                 break;
@@ -169,7 +169,7 @@ class HotKey {
             case 'a':
                 e.preventDefault();
                 if (!this.player.options.live) {
-                    this.player.seek(Math.max(0, this.player.video.currentTime - 5));
+                    this.player.controller.seekBy(-5);
                     this.player.controller.setAutoHide();
                 }
                 break;
@@ -180,7 +180,7 @@ class HotKey {
                 if (!this.player.options.live) {
                     const dur = this.player.video.duration;
                     if (dur) {
-                        this.player.seek(this.player.video.currentTime + 5 < dur ? this.player.video.currentTime + 5 : dur - 1);
+                        this.player.controller.seekBy(5, this.player.video.currentTime + 5 < dur ? dur : dur - 1);
                     }
                     this.player.controller.setAutoHide();
                 }
