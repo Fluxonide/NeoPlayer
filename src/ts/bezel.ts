@@ -2,9 +2,9 @@ class Bezel {
     private container: HTMLElement;
 
     private seekOverlay = document.createElement('span');
-    private seekTime = document.createElement('span');
-    private seekFill = document.createElement('span');
-    private seekDelta = document.createElement('span');
+    private feedbackLabel = document.createElement('span');
+    private feedbackFill = document.createElement('span');
+    private feedbackValue = document.createElement('span');
     private volumeOverlay = document.createElement('span');
     private volumeLabel = document.createElement('span');
     private volumeFill = document.createElement('span');
@@ -19,8 +19,8 @@ class Bezel {
         this.seekOverlay.setAttribute('aria-hidden', 'true');
         const track = document.createElement('span');
         track.className = 'neoplayer-seek-track';
-        track.append(this.seekFill);
-        this.seekOverlay.append(this.seekTime, track, this.seekDelta);
+        track.append(this.feedbackFill);
+        this.seekOverlay.append(this.feedbackLabel, track, this.feedbackValue);
         this.volumeOverlay.className = 'neoplayer-volume-overlay';
         this.volumeOverlay.setAttribute('aria-hidden', 'true');
         const volumeTrack = document.createElement('span');
@@ -40,10 +40,19 @@ class Bezel {
         const repeat = now - this.lastSeek < 1000 && Math.sign(offset) === Math.sign(this.totalOffset);
         this.totalOffset = repeat ? this.totalOffset + offset : offset;
         this.lastSeek = now;
-        this.seekTime.textContent = time;
-        this.seekFill.style.width = `${progress * 100}%`;
-        this.seekDelta.textContent = `${this.totalOffset > 0 ? '+' : '−'}${Math.abs(this.totalOffset)}s`;
+        this.seekOverlay.classList.remove('neoplayer-speed-feedback');
+        this.feedbackLabel.textContent = time;
+        this.feedbackFill.style.width = `${progress * 100}%`;
+        this.feedbackValue.textContent = `${this.totalOffset > 0 ? '+' : '−'}${Math.abs(this.totalOffset)}s`;
         this.container.classList.remove('neoplayer-bezel-transition');
+        this.showFeedback(this.seekOverlay);
+    }
+
+    showSpeed(label: string, rate: number, progress: number): void {
+        this.seekOverlay.classList.add('neoplayer-speed-feedback');
+        this.feedbackLabel.textContent = label;
+        this.feedbackFill.style.width = `${progress * 100}%`;
+        this.feedbackValue.textContent = `${rate}×`;
         this.showFeedback(this.seekOverlay);
     }
 

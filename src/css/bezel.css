@@ -174,3 +174,19 @@
     width: 20px;
     height: 20px;
 }
+
+.neoplayer-speed-feedback .neoplayer-seek-track > span {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translate(50%, -50%);
+        width: 10px;
+        height: 10px;
+        background: var(--neoplayer-accent);
+        border: 2px solid var(--neoplayer-surface);
+    }
+}
