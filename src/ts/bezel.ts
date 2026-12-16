@@ -5,6 +5,11 @@ class Bezel {
     private seekTime = document.createElement('span');
     private seekFill = document.createElement('span');
     private seekDelta = document.createElement('span');
+    private volumeOverlay = document.createElement('span');
+    private volumeLabel = document.createElement('span');
+    private volumeFill = document.createElement('span');
+    private volumeIcon = document.createElement('span');
+    private feedback?: Animation;
     private lastSeek = 0;
     private totalOffset = 0;
 
@@ -16,7 +21,14 @@ class Bezel {
         track.className = 'neoplayer-seek-track';
         track.append(this.seekFill);
         this.seekOverlay.append(this.seekTime, track, this.seekDelta);
-        container.after(this.seekOverlay);
+        this.volumeOverlay.className = 'neoplayer-volume-overlay';
+        this.volumeOverlay.setAttribute('aria-hidden', 'true');
+        const volumeTrack = document.createElement('span');
+        volumeTrack.className = 'neoplayer-volume-track';
+        volumeTrack.append(this.volumeFill);
+        this.volumeIcon.className = 'neoplayer-volume-symbol';
+        this.volumeOverlay.append(this.volumeLabel, volumeTrack, this.volumeIcon);
+        container.after(this.seekOverlay, this.volumeOverlay);
 
         this.container.addEventListener('animationend', () => {
             this.container.classList.remove('neoplayer-bezel-transition');
@@ -32,13 +44,23 @@ class Bezel {
         this.seekFill.style.width = `${progress * 100}%`;
         this.seekDelta.textContent = `${this.totalOffset > 0 ? '+' : '−'}${Math.abs(this.totalOffset)}s`;
         this.container.classList.remove('neoplayer-bezel-transition');
-        this.seekOverlay.animate([{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 900);
+        this.showFeedback(this.seekOverlay);
+    }
+
+    showVolume(level: number, icon: string): void {
+        this.volumeLabel.textContent = `${Math.round(level * 100)}%`;
+        this.volumeFill.style.height = this.volumeLabel.textContent;
+        this.volumeIcon.innerHTML = icon;
+        this.showFeedback(this.volumeOverlay);
+    }
+
+    private showFeedback(overlay: HTMLElement): void {
+        this.feedback?.cancel();
+        this.feedback = overlay.animate([{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 900);
     }
 
     switch(icon: string): void {
-        for (const animation of this.seekOverlay.getAnimations()) {
-            animation.cancel();
-        }
+        this.feedback?.cancel();
         this.container.innerHTML = icon;
         this.container.classList.add('neoplayer-bezel-transition');
         for (const animation of this.container.getAnimations()) {

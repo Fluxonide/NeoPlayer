@@ -104,7 +104,7 @@
 
 .neoplayer-seek-overlay {
     position: absolute;
-    top: 50%;
+    top: 60%;
     left: 50%;
     transform: translate(-50%, -50%);
     display: flex;
@@ -134,4 +134,43 @@
         height: 100%;
         background: var(--neoplayer-accent);
     }
+}
+
+.neoplayer-volume-overlay {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 6px;
+    width: 4ch;
+    height: min(34%, 148px);
+    font: bold 13px / 1 monospace;
+    background: var(--neoplayer-surface);
+    color: var(--neoplayer-accent);
+    border: 2px solid #68665e;
+    box-shadow: 4px 4px 0 #101010;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.neoplayer-volume-track {
+    display: flex;
+    align-items: flex-end;
+    flex: 1;
+    width: 8px;
+    background: #68665e;
+
+    > span {
+        width: 100%;
+        background: var(--neoplayer-accent);
+    }
+}
+
+.neoplayer-volume-symbol {
+    width: 20px;
+    height: 20px;
 }
