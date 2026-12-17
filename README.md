@@ -47,24 +47,21 @@ See the [NeoPlayer guide](docs/guide.md) for setup and configuration.
 
 ## Keyboard Shortcuts
 
-| Key Combination      | Action                    |
-| -------------------- | ------------------------- |
-| `Space`              | Toggle Play/Pause         |
-| `Left Arrow`         | Rewind 5 seconds          |
-| `Right Arrow`        | Forward 5 seconds         |
-| `Up Arrow`           | Increase Volume           |
-| `Down Arrow`         | Decrease Volume           |
-| `Backspace`          | Reset Speed to 1.0x       |
-| `P`                  | Take Screenshot           |
-| `A`                  | Rewind 5 seconds          |
-| `D`                  | Forward 5 seconds         |
-| `F`                  | Toggle Browser Fullscreen |
-| `W` or `E`           | Toggle Web Fullscreen     |
-| `M`                  | Toggle Mute               |
-| `+`, `=`, or `` ` `` | Increase Speed (+0.05x)   |
-| `-` or `~`           | Decrease Speed (-0.05x)   |
-| `0` - `9`            | Seek to 0% - 90%          |
-| `Enter` (Numpad)     | Reset Speed               |
+| Key | Action |
+| --- | --- |
+| `Space` or `K` | Play or pause |
+| `A` / `D` or `←` / `→` | Seek back or forward 5 seconds |
+| `J` / `L` | Seek back or forward 10 seconds |
+| `0`–`9` | Jump to 0%–90% of the video |
+| `Q` / `E` or `↓` / `↑` | Lower or raise volume by 10 percentage points |
+| `M` | Mute or unmute |
+| `+` (or `=`) / `-` | Raise or lower speed by 0.1× |
+| `Shift+W` / `Shift+S` | Raise or lower speed by 0.05× |
+| `R` | Reset speed to 1× |
+| `F` | Toggle browser fullscreen |
+| `T` | Toggle web fullscreen |
+| `Esc` | Exit fullscreen |
+| `P` | Save the current frame as a PNG |
 
 ## License
 

@@ -144,25 +144,27 @@ Right-click the player and select **Video info** to open a live diagnostics over
 
 ## Playback speed
 
-Open **Settings → Speed** to adjust playback speed with presets (`0.25x`–`2x`) or the continuous slider, or use `+`, `-`, and `Backspace` keyboard shortcuts.
+Open **Settings → Speed** to adjust playback speed with presets (`0.25x`–`2x`) or the continuous slider, or use `+`, `-`, and `R` keyboard shortcuts.
 
 ## Keyboard shortcuts
 
-Keyboard shortcuts work when the player has focus.
+Shortcuts are global by default. Set `globalHotkey: false` to limit them to the focused player.
 
-| Key         | Action                              |
-| ----------- | ----------------------------------- |
-| `Space`     | Play or pause                       |
-| `←` / `→`   | Seek back or forward 5 seconds      |
-| `↑` / `↓`   | Change volume                       |
-| `A` / `D`   | Seek back or forward 5 seconds      |
-| `+` / `-`   | Change playback speed               |
-| `Backspace` | Reset playback speed                |
-| `P`         | Download the current frame as a PNG |
-| `F`         | Browser fullscreen                  |
-| `W` / `E`   | Web fullscreen                      |
-| `M`         | Mute or unmute                      |
-| `0`–`9`     | Jump to 0%–90% of the video         |
+| Key | Action |
+| --- | --- |
+| `Space` or `K` | Play or pause |
+| `A` / `D` or `←` / `→` | Seek back or forward 5 seconds |
+| `J` / `L` | Seek back or forward 10 seconds |
+| `0`–`9` | Jump to 0%–90% of the video |
+| `Q` / `E` or `↓` / `↑` | Lower or raise volume by 10 percentage points |
+| `M` | Mute or unmute |
+| `+` (or `=`) / `-` | Raise or lower speed by 0.1× |
+| `Shift+W` / `Shift+S` | Raise or lower speed by 0.05× |
+| `R` | Reset speed to 1× |
+| `F` | Toggle browser fullscreen |
+| `T` | Toggle web fullscreen |
+| `Esc` | Exit fullscreen |
+| `P` | Save the current frame as a PNG |
 
 ## Screenshots
 

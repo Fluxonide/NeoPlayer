@@ -1,4 +1,13 @@
-import { NeoPlayerInstance } from './types';
+import type { NeoPlayerInstance } from './types';
+
+const seekOffsets = new Map([
+    ['arrowleft', -5],
+    ['arrowright', 5],
+    ['a', -5],
+    ['d', 5],
+    ['j', -10],
+    ['l', 10],
+]);
 
 class HotKey {
     private player: NeoPlayerInstance;
@@ -22,7 +31,9 @@ class HotKey {
         const canvas = document.createElement('canvas');
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
-        canvas.getContext('2d')!.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
         const time = video.currentTime;
         const h = String(Math.floor(time / 3600)).padStart(2, '0');
@@ -69,185 +80,79 @@ class HotKey {
     }
 
     private doHotKey(e: KeyboardEvent): void {
-        if (!this.player.focus && !this.player.options.globalHotkey) return;
+        if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
 
-        const tag = (document.activeElement?.tagName ?? '').toUpperCase();
-        const editable = document.activeElement?.getAttribute('contenteditable');
-
-        // Do not intercept when user is typing
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || editable === '' || editable === 'true') {
-            return;
+        const target = e.composedPath()[0];
+        const inside = target instanceof Element && this.player.container.contains(target);
+        if (!inside && !this.player.focus && !this.player.options.globalHotkey) return;
+        if (target instanceof HTMLElement && target.isContentEditable) return;
+        if (target instanceof Element) {
+            if (target.closest('input, textarea, select, [role="textbox"], [role="slider"], [role="combobox"]')) return;
+            if (!inside && target.closest('.neoplayer, button, a[href], summary, [role="button"]')) return;
+            if (e.key === ' ' && target.closest('button, a[href], summary, [role="button"]')) return;
         }
 
-        const key = e.key;
-        const keyCode = e.keyCode;
-
-        // ` – increase speed
-        if (!e.ctrlKey && !e.altKey && !e.shiftKey && key === '`') {
+        const key = e.key.toLowerCase();
+        if (e.shiftKey && key !== '+' && key !== 'w' && key !== 's') return;
+        const player = this.player;
+        const offset = seekOffsets.get(key);
+        if (offset !== undefined || /^[0-9]$/.test(key)) {
+            if (player.options.live || !Number.isFinite(player.video.duration) || player.video.duration <= 0) return;
             e.preventDefault();
-            this.changeSpeed(0.05);
+            if (offset !== undefined) {
+                player.controller.seekBy(offset);
+                if (player.paused) player.controller.setAutoHide();
+            } else {
+                this.seekToPercent(Number(key) * 10);
+            }
             return;
         }
 
-        // ~ (Shift + `) – decrease speed
-        if (!e.ctrlKey && !e.altKey && e.shiftKey && key === '~') {
-            e.preventDefault();
-            this.changeSpeed(-0.05);
-            return;
-        }
-
-        // Backspace – reset speed
-        if (!e.ctrlKey && !e.altKey && !e.shiftKey && keyCode === 8) {
-            e.preventDefault();
-            this.resetSpeed();
-            return;
-        }
-
-        // P – screenshot
-        if (!e.ctrlKey && !e.altKey && !e.shiftKey && key.toLowerCase() === 'p') {
-            e.preventDefault();
-            this.takeScreenshot();
-            return;
-        }
-
-        switch (keyCode) {
-            // Space – toggle play/pause
-            case 32:
-                e.preventDefault();
-                this.player.toggle();
-                break;
-
-            // Left arrow – rewind 5 s
-            case 37:
-                e.preventDefault();
-                if (!this.player.options.live) {
-                    this.player.controller.seekBy(-5);
-                    if (this.player.paused) this.player.controller.setAutoHide();
-                }
-                break;
-
-            // Right arrow – forward 5 s
-            case 39:
-                e.preventDefault();
-                if (!this.player.options.live) {
-                    this.player.controller.seekBy(5);
-                    if (this.player.paused) this.player.controller.setAutoHide();
-                }
-                break;
-
-            // Up arrow – volume up
-            case 38:
-                e.preventDefault();
-                this.player.volume(this.player.volume() + 0.1);
-                break;
-
-            // Down arrow – volume down
-            case 40:
-                e.preventDefault();
-                this.player.volume(this.player.volume() - 0.1);
-                break;
-
-            // Numpad Enter – reset speed
-            case 13:
-                if (e.location === 3) {
-                    e.preventDefault();
-                    this.resetSpeed();
-                }
-                break;
-
-            default:
-                this.handleLetterKeys(e, key);
-                break;
-        }
-    }
-
-    private handleLetterKeys(e: KeyboardEvent, key: string): void {
-        const lk = key.toLowerCase();
-
-        switch (lk) {
-            // A – rewind 5 s
-            case 'a':
-                e.preventDefault();
-                if (!this.player.options.live) {
-                    this.player.controller.seekBy(-5);
-                    if (this.player.paused) this.player.controller.setAutoHide();
-                }
-                break;
-
-            // D – forward 5 s
-            case 'd':
-                e.preventDefault();
-                if (!this.player.options.live) {
-                    const dur = this.player.video.duration;
-                    if (dur) {
-                        this.player.controller.seekBy(5, this.player.video.currentTime + 5 < dur ? dur : dur - 1);
-                    }
-                    if (this.player.paused) this.player.controller.setAutoHide();
-                }
-                break;
-
-            // F – toggle browser fullscreen
-            case 'f':
-                e.preventDefault();
-                this.player.fullScreen.toggle('browser');
-                break;
-
-            // W – toggle web fullscreen (original behaviour)
-            case 'w':
-                e.preventDefault();
-                this.player.fullScreen.toggle('web');
-                break;
-
-            // E – toggle web fullscreen (alias)
+        switch (key) {
+            case 'arrowup':
+            case 'arrowdown':
+            case 'q':
             case 'e':
-                e.preventDefault();
-                this.player.fullScreen.toggle('web');
+                player.volume(player.volume() + (key === 'arrowup' || key === 'e' ? 0.1 : -0.1));
                 break;
-
-            // M – toggle mute
-            case 'm':
-                e.preventDefault();
-                this.player.toggleMute();
+            case 'w':
+            case 's':
+                if (!e.shiftKey) return;
+                this.changeSpeed(key === 'w' ? 0.05 : -0.05);
                 break;
-
-            // + / = – increase speed
             case '+':
             case '=':
-                e.preventDefault();
-                this.changeSpeed(0.05);
-                break;
-
-            // - – decrease speed
             case '-':
-                e.preventDefault();
-                this.changeSpeed(-0.05);
+                this.changeSpeed(key === '-' ? -0.1 : 0.1);
                 break;
-
-            // 0-9 – seek to percentage
-            case '0':
-            case '1':
-            case '2':
-            case '3':
-            case '4':
-            case '5':
-            case '6':
-            case '7':
-            case '8':
-            case '9':
-                e.preventDefault();
-                if (!this.player.options.live) {
-                    this.seekToPercent(parseInt(lk, 10) * 10);
-                }
+            case 'r':
+                if (!e.repeat) this.resetSpeed();
                 break;
+            case ' ':
+            case 'k':
+                if (!e.repeat) player.toggle();
+                break;
+            case 'f':
+            case 't':
+                if (!e.repeat) player.fullScreen.toggle(key === 'f' ? 'browser' : 'web');
+                break;
+            case 'm':
+                if (!e.repeat) player.toggleMute();
+                break;
+            case 'p':
+                if (!e.repeat && player.video.readyState >= 2) this.takeScreenshot();
+                break;
+            default:
+                return;
         }
+        e.preventDefault();
     }
 
     private cancelFullScreen(e: KeyboardEvent): void {
-        // ESC – exit web fullscreen
-        if (e.keyCode === 27) {
-            if (this.player.fullScreen.isFullScreen('web')) {
-                this.player.fullScreen.cancel('web');
-            }
+        if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.repeat) return;
+        if (this.player.fullScreen.isFullScreen('web')) {
+            e.preventDefault();
+            this.player.fullScreen.cancel('web');
         }
     }
 
