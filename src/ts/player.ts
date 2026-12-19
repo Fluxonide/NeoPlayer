@@ -415,6 +415,7 @@ class NeoPlayer {
 
     initMSE(video: HTMLVideoElement, type: string): void {
         this.type = type;
+        this.hotkey.rememberVideoName(video);
         this.controller.setPreviewSource(video.src, type);
 
         if (this.options.video.customType?.[type]) {
