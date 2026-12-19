@@ -11,9 +11,9 @@
 
 ## Introduction
 
-![NeoPlayer playing Sol Levante with the playback controls visible](docs/public/neoplayer-preview.png)
+![NeoPlayer showing all four members of Kessoku Band in Bocchi the Rock! with playback controls visible](docs/public/neoplayer-bocchi.png)
 
-_Video still from [Sol Levante](https://commons.wikimedia.org/wiki/File:Sol_Levante.webm) by Akira Saitoh, Production I.G, and Netflix, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)._
+_Still from the [Bocchi the Rock! opening](https://v.animethemes.moe/BocchiTheRock-OP1.webm), animated by CloverWorks. Video via AnimeThemes._
 
 NeoPlayer is an HTML5 video player with danmaku comments, keyboard shortcuts, and PNG frame capture.
 
