@@ -168,7 +168,7 @@ Shortcuts are global by default. Set `globalHotkey: false` to limit them to the 
 
 ## Screenshots
 
-Set `screenshot: true` to show the camera control. The camera button and `P` shortcut capture the current video frame at its original resolution.
+Set `screenshot: true` to show the camera control. The camera button and `P` shortcut capture the current video frame at its original resolution. Filenames use the video name and playback position in hours, minutes, seconds, and milliseconds, for example `movie_01-23-45-678.png`. Generic playlists and unnamed blob URLs use `NeoPlayer` as the prefix.
 
 ```ts
 const player = new NeoPlayer({
