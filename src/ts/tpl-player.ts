@@ -29,7 +29,7 @@ function escAttr(s: unknown): string {
 export function tplPlayer(data: PlayerTplData): string {
     const { options, index, tran, icons } = data;
     const theme = escAttr(options.theme ?? '#b7daff');
-    const speeds = options.playbackSpeed ?? [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
+    const speeds = options.playbackSpeed ?? [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 
     const speedTicks = speeds.map((v) => `<div class="neoplayer-speed-slider-tick${v === 1 ? ' neoplayer-speed-slider-tick-active' : ''}" data-speed="${v}"></div>`).join('');
 
