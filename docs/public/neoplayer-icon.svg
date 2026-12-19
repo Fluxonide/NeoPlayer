@@ -2,6 +2,6 @@
   <title id="title">NeoPlayer</title>
   <rect x="10" y="10" width="85" height="85" rx="16" fill="#111118"/>
   <rect x="3" y="3" width="84" height="84" rx="14" fill="#aaa0ff" stroke="#111118" stroke-width="5"/>
-  <path fill="#111118" d="M15 71V19h14l19 27v25h-3L28 44v27Z"/>
-  <path d="M49 23 78 45 49 67Z" fill="#dafa75" stroke="#111118" stroke-width="7" stroke-linejoin="round"/>
+  <path fill="#111118" d="M15 71V19H29L45.5 44V23C45.5 19.6 48.8 18 51.5 20L80 42Q83.8 45 80 48L51.5 70Q50.2 71 48.5 71H45L28 45V71Z"/>
+  <path fill="#dafa75" d="M52.5 30L72 45 52.5 60Z"/>
 </svg>
