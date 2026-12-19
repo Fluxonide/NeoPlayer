@@ -11,6 +11,7 @@ const seekOffsets = new Map([
 
 class HotKey {
     private player: NeoPlayerInstance;
+    private videoNames = new WeakMap<HTMLVideoElement, string>();
     private doHotKeyHandler: (e: KeyboardEvent) => void;
     private cancelFullScreenHandler: (e: KeyboardEvent) => void;
 
@@ -25,9 +26,38 @@ class HotKey {
         document.addEventListener('keydown', this.cancelFullScreenHandler);
     }
 
+    // Remember the filename before an HLS adapter replaces the URL with a blob.
+    rememberVideoName(video: HTMLVideoElement): void {
+        this.videoNames.delete(video);
+        if (!video.src || /^(blob|data):/i.test(video.src)) return;
+        try {
+            const path = new URL(video.src).pathname;
+            const file = decodeURIComponent(path.slice(path.lastIndexOf('/') + 1));
+            const name = file
+                .replace(/\.[a-z0-9]{2,5}$/i, '')
+                .replace(/[<>:"/\\|?*]/g, '_')
+                .trim();
+            if (!name || !file.includes('.') || /^(?:index|master|playlist|manifest|stream|chunklist)(?:[-_.].*)?$/i.test(name)) return;
+            this.videoNames.set(video, Array.from(name).slice(0, 55).join(''));
+        } catch {
+            // Malformed URLs use the default screenshot prefix.
+        }
+    }
+
     /** Take a screenshot of the current video frame and download it */
     takeScreenshot(): void {
         const video = this.player.video;
+        if (video.readyState < 2 || !video.videoWidth) return;
+
+        const totalMs = Math.round(video.currentTime * 1000);
+        const hours = Math.floor(totalMs / 3600000);
+        const minutes = Math.floor(totalMs / 60000) % 60;
+        const seconds = Math.floor(totalMs / 1000) % 60;
+        const time = [hours, minutes, seconds].map((value) => String(value).padStart(2, '0')).join('-');
+        const milliseconds = String(totalMs % 1000).padStart(3, '0');
+        const name = this.videoNames.get(video) ?? 'NeoPlayer';
+        const filename = `${name}_${time}-${milliseconds}.png`;
+
         const canvas = document.createElement('canvas');
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
@@ -35,24 +65,18 @@ class HotKey {
         if (!context) return;
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-        const time = video.currentTime;
-        const h = String(Math.floor(time / 3600)).padStart(2, '0');
-        const m = String(Math.floor((time % 3600) / 60)).padStart(2, '0');
-        const s = String(Math.floor(time % 60)).padStart(2, '0');
-        const timestamp = `${h}-${m}-${s}`;
-
         canvas.toBlob((blob) => {
             if (!blob) return;
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = `screenshot_${timestamp}.png`;
+            link.download = filename;
             document.body.appendChild(link);
             link.click();
-            document.body.removeChild(link);
+            link.remove();
+            this.player.events.trigger('screenshot', link.href);
             URL.revokeObjectURL(link.href);
+            this.player.notice(`Screenshot: ${filename}`);
         });
-
-        this.player.notice(`Screenshot: ${timestamp}`);
     }
 
     /**
@@ -140,7 +164,7 @@ class HotKey {
                 if (!e.repeat) player.toggleMute();
                 break;
             case 'p':
-                if (!e.repeat && player.video.readyState >= 2) this.takeScreenshot();
+                if (!e.repeat) this.takeScreenshot();
                 break;
             default:
                 return;
