@@ -1,6 +1,6 @@
 .neoplayer-subtitle {
     position: absolute;
-    bottom: 40px;
+    bottom: 78px;
     width: 90%;
     left: 5%;
     text-align: center;
@@ -10,4 +10,8 @@
     &.neoplayer-subtitle-hide {
         display: none;
     }
+}
+
+.neoplayer-hide-controller .neoplayer-subtitle {
+    bottom: 40px;
 }
