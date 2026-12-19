@@ -2,11 +2,9 @@
 outline: deep
 ---
 
-<ThemeToggle />
-
 # Guide
 
-Get a NeoPlayer instance on the page, then add the controls and media features you need.
+Start with a local MP4 or [try the live demo](#live-demo). This guide covers the current development build. Published packages may have an earlier control layout.
 
 ## Installation
 
@@ -14,9 +12,25 @@ Get a NeoPlayer instance on the page, then add the controls and media features y
 npm install neoplayer
 ```
 
+### CDN
+
+For a plain HTML page, load the stylesheet and browser bundle from the same release. Replace `/movie.mp4` with your video URL.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/neoplayer@1.3.0/dist/NeoPlayer.css">
+<div id="player" style="aspect-ratio: 16 / 9"></div>
+<script src="https://cdn.jsdelivr.net/npm/neoplayer@1.3.0/dist/NeoPlayer.min.js"></script>
+<script>
+    const player = new NeoPlayer({
+        container: document.getElementById('player'),
+        video: { url: '/movie.mp4' },
+    });
+</script>
+```
+
 ## Quick start
 
-Add a container to your page. Import NeoPlayer and its stylesheet in your application code.
+For an npm project, add a container to your page. Import NeoPlayer and its stylesheet in your application code.
 
 ```html
 <div id="player"></div>
@@ -39,11 +53,12 @@ if (container) {
 }
 ```
 
-Give the container a width. NeoPlayer fills that width and keeps the video's aspect ratio.
+Reserve space for the player while the browser loads the video.
 
 ```css
 #player {
     max-width: 960px;
+    aspect-ratio: 16 / 9;
 }
 ```
 
@@ -54,7 +69,7 @@ Set `video.url` to the media URL. NeoPlayer detects common streaming formats whe
 | Type     | Format                                | Extra library |
 | -------- | ------------------------------------- | ------------- |
 | `normal` | MP4, WebM and browser-supported video | None          |
-| `hls`    | HLS playlists                         | hls.js        |
+| `hls`    | HLS playlists                         | hls.js where native HLS is unavailable        |
 | `dash`   | MPEG-DASH                             | dash.js       |
 | `flv`    | FLV                                   | flv.js        |
 
@@ -87,6 +102,34 @@ const player = new NeoPlayer({
 });
 ```
 
+## Player controls
+
+Move the pointer over the video to reveal the controls. The skip buttons move 10 seconds at a time. Hover over the speaker to expand the volume slider. The fullscreen controls let you fill the page or enter browser fullscreen.
+
+Open **Settings** to check the resolution, view the source type when available, or toggle **Loop**. **Picture in picture** appears in supported browsers. Live streams hide the seek bar and loop option.
+
+### Playback speed
+
+Select **1×** in the control bar to open just the speed controls. **Settings** opens the full panel in the same position. Both show the current rate and the same eight presets from 0.25× to 2×, including 1.75×.
+
+Drag the slider or use its **−** and **+** buttons for 0.05× steps. Press **R** to return to normal speed. To change the available range, pass an ascending array such as `playbackSpeed: [0.5, 1, 1.5, 2]`.
+
+### Seek previews
+
+Set `autoThumbnails: true` to generate frames when the pointer moves over the timeline. Previews work with seekable direct video and HLS. A supplied `video.thumbnails` sprite takes priority. Live streams skip preview generation.
+
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
+    autoThumbnails: true,
+    screenshot: true,
+    globalHotkey: false,
+    video: { url: '/movie.mp4' },
+});
+```
+
+Press **D** twice in quick succession to see the accumulated seek time. Seek and speed notifications sit above the controls when visible. During playback, keyboard seeking leaves hidden controls hidden.
+
 ## Player options
 
 | Option          | Purpose                                                                         |
@@ -113,7 +156,7 @@ const player = new NeoPlayer({
 
 ## Theming
 
-Set `theme` in the player options to recolor **all** player accents—neobrutalist icons (play, pause, loading, volume, subtitle, camera, danmaku), progress & volume bars, thumbs, live dot, and speed controls:
+Choose an accent for the play button, progress and volume bars, active controls and speed presets. Inactive icons stay neutral.
 
 ```ts
 const player = new NeoPlayer({
@@ -123,7 +166,7 @@ const player = new NeoPlayer({
 });
 ```
 
-NeoPlayer binds that value to `--neoplayer-theme` on the container element, so you can also change the theme dynamically at runtime via CSS or JavaScript:
+To change the accent without reloading the video, update `--neoplayer-theme` on the container.
 
 ```js
 player.container.style.setProperty('--neoplayer-theme', '#00e5ff');
@@ -142,13 +185,9 @@ Right-click the player and select **Video info** to open a live diagnostics over
 
 > If you use a `customType` handler for `hls.js`, assign `player.plugins.hls = hls` inside your handler so NeoPlayer can read live codecs and bandwidth estimates.
 
-## Playback speed
-
-Open **Settings → Speed** to adjust playback speed with presets (`0.25x`–`2x`) or the continuous slider, or use `+`, `-`, and `R` keyboard shortcuts.
-
 ## Keyboard shortcuts
 
-Shortcuts are global by default. Set `globalHotkey: false` to limit them to the focused player.
+Shortcuts are global by default. The demos on this site use focused shortcuts so you can scroll the guide with the arrow keys. Set `globalHotkey: false` to limit them to the focused player.
 
 | Key | Action |
 | --- | --- |
@@ -219,4 +258,8 @@ player.destroy();
 
 ## Live demo
 
-<NeoPlayer :immediate="true"></NeoPlayer>
+The demo streams the full [Bocchi the Rock! opening](https://cdn.rapidfile.cc/sTb8s6SXKa/BocchiTheRock-OP1-NCBD1080.webm), animated by CloverWorks and sourced from AnimeThemes in 1080p.
+
+Hover over the timeline for previews or use the color buttons to try a different accent. Select the camera button or press **P** with the player focused to save a 1080p PNG.
+
+<NeoPlayer immediate interactive />

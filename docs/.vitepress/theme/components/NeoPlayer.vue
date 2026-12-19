@@ -4,6 +4,15 @@
             <button v-if="!immediate" class="load" type="button" @click="load">Load demo</button>
         </div>
     </div>
+    <div v-if="interactive" class="demo-tools">
+        <span>Accent</span>
+        <button v-for="(color, name) in colors" :key="name" type="button"
+            :style="{ backgroundColor: color }" :aria-label="name + ' accent'"
+            :aria-pressed="accent === color" @click="setAccent(color)">
+            {{ accent === color ? '✓' : '' }}
+        </button>
+        <a :href="withBase('/guide/#theming')">Theme guide ↗︎</a>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -14,6 +23,7 @@ import '../../../../dist/NeoPlayer.css';
 const props = withDefaults(
     defineProps<{
         immediate?: boolean;
+        interactive?: boolean;
         options?: Record<string, unknown> | null;
     }>(),
     {
@@ -23,6 +33,14 @@ const props = withDefaults(
 );
 
 const playerRef = ref<HTMLElement | null>(null);
+const colors = { Lime: '#dafa75', Gold: '#ffdb54', Rose: '#ff8dbc', Sky: '#91dfff' };
+const accent = ref(colors.Lime);
+
+function setAccent(color: string) {
+    accent.value = color;
+    playerRef.value?.style.setProperty('--neoplayer-theme', color);
+}
+
 let player: { destroy: () => void } | null = null;
 
 async function load() {
@@ -30,13 +48,16 @@ async function load() {
     if (!container || player) return;
 
     const { default: NeoPlayer } = await import('../../../../dist/NeoPlayer.esm.js');
+    if (container !== playerRef.value || player) return;
     const defaults = {
         lang: 'en',
-        theme: '#dafa75',
+        theme: accent.value,
+        globalHotkey: false,
+        autoThumbnails: true,
         screenshot: true,
         hotkey: true,
         video: {
-            url: withBase('/neoplayer-demo.mp4'),
+            url: 'https://cdn.rapidfile.cc/sTb8s6SXKa/BocchiTheRock-OP1-NCBD1080.webm',
             pic: withBase('/neoplayer-demo-poster.jpg'),
             type: 'normal',
         },

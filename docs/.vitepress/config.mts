@@ -1,23 +1,24 @@
 import { defineConfig } from 'vitepress';
 
+const base = process.env.DOCS_BASE || (process.env.CF_PAGES ? '/' : '/NeoPlayer/');
+
 export default defineConfig({
-    base: process.env.DOCS_BASE || (process.env.CF_PAGES ? '/' : '/NeoPlayer/'),
+    base,
     lang: 'en-US',
     title: 'NeoPlayer',
-    description: '🪩 Who said video players had to be boring?',
-    head: [
-        ['link', { rel: 'icon', href: '/neoplayer-icon.svg' }],
-        ['script', { src: 'https://cdn.jsdelivr.net/npm/flv.js/dist/flv.min.js' }],
-        ['script', { src: 'https://cdn.jsdelivr.net/npm/hls.js/dist/hls.min.js' }],
-        ['script', { src: 'https://cdn.jsdelivr.net/npm/dashjs/dist/dash.all.min.js' }],
-        ['script', { src: 'https://cdn.jsdelivr.net/webtorrent/latest/webtorrent.min.js' }],
-    ],
+    description: 'Set up NeoPlayer for HTML5 video, streaming, seek previews and keyboard controls.',
+    head: [['link', { rel: 'icon', href: `${base.replace(/\/$/, '')}/neoplayer-icon.svg` }]],
     themeConfig: {
         logo: '/neoplayer-icon.svg',
-        nav: [{ text: 'Guide', link: '/guide/' }],
+        search: { provider: 'local' },
+        nav: [
+            { text: 'Demo', link: '/#live-demo' },
+            { text: 'Guide', link: '/guide/' },
+            { text: 'API', link: '/guide/#javascript-api' },
+        ],
         socialLinks: [{ icon: 'github', link: 'https://github.com/Fluxonide/NeoPlayer' }],
         editLink: {
-            pattern: 'https://github.com/Fluxonide/NeoPlayer/edit/main/docs/:path',
+            pattern: 'https://github.com/Fluxonide/NeoPlayer/edit/ts/docs/:path',
         },
         footer: {
             message: 'Released under the MIT License.',
