@@ -75,7 +75,7 @@ class HotKey {
             link.remove();
             this.player.events.trigger('screenshot', link.href);
             URL.revokeObjectURL(link.href);
-            this.player.notice(`Screenshot: ${filename}`);
+            this.player.notice(`✓ ${this.player.tran('screenshot')}`, 1200);
         });
     }
 
