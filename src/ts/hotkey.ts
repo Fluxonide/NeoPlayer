@@ -98,8 +98,7 @@ class HotKey {
     seekToPercent(percent: number): void {
         if (this.player.video.duration) {
             const time = (percent / 100) * this.player.video.duration;
-            this.player.seek(time, true);
-            this.player.notice(`Seek: ${percent}%`);
+            this.player.seek(time);
         }
     }
 

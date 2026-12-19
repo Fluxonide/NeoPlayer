@@ -40,10 +40,15 @@ class Bezel {
         const repeat = now - this.lastSeek < 1000 && Math.sign(offset) === Math.sign(this.totalOffset);
         this.totalOffset = repeat ? this.totalOffset + offset : offset;
         this.lastSeek = now;
+        this.showPosition(time, progress, `${this.totalOffset > 0 ? '+' : '−'}${Math.abs(this.totalOffset)}s`);
+    }
+
+    showPosition(time: string, progress: number, delta?: string): void {
+        if (!delta) this.totalOffset = 0;
         this.seekOverlay.classList.remove('neoplayer-speed-feedback');
         this.feedbackLabel.textContent = time;
         this.feedbackFill.style.width = `${progress * 100}%`;
-        this.feedbackValue.textContent = `${this.totalOffset > 0 ? '+' : '−'}${Math.abs(this.totalOffset)}s`;
+        this.feedbackValue.textContent = delta ?? `${Math.round(progress * 100)}%`;
         this.container.classList.remove('neoplayer-bezel-transition');
         this.showFeedback(this.seekOverlay);
     }

@@ -230,10 +230,8 @@ class NeoPlayer {
         if (this.video.duration) {
             time = Math.min(time, this.video.duration);
         }
-        if (!nonotice) {
-            const timeText = utils.secondToTime(time);
-            const durationText = this.video.duration ? utils.secondToTime(this.video.duration) : '00:00';
-            this.notice(`${timeText} / ${durationText}`);
+        if (!nonotice && Number.isFinite(this.video.duration) && this.video.duration > 0) {
+            this.bezel.showPosition(utils.secondToTime(time), time / this.video.duration);
         }
 
         const wasPaused = this.paused;
@@ -617,7 +615,7 @@ class NeoPlayer {
             if (!this.setting.loop) {
                 this.pause();
             } else {
-                this.seek(0);
+                this.seek(0, true);
                 this.play();
             }
             if (this.danmaku) this.danmaku.danIndex = 0;
@@ -701,14 +699,14 @@ class NeoPlayer {
         this.prevVideo = this.video;
         this.video = videoEle;
         this.initVideo(this.video, this.quality.type ?? this.options.video.type ?? 'auto');
-        this.seek(this.prevVideo.currentTime);
+        this.seek(this.prevVideo.currentTime, true);
         this.notice(`${this.tran('switching-quality').replace('%q', this.quality.name)}`, -1, undefined, 'switch-quality');
         this.events.trigger('quality_start', this.quality);
 
         this.on('canplay', () => {
             if (this.prevVideo) {
                 if (this.video.currentTime !== this.prevVideo.currentTime) {
-                    this.seek(this.prevVideo.currentTime);
+                    this.seek(this.prevVideo.currentTime, true);
                     return;
                 }
                 this.template.videoWrap.removeChild(this.prevVideo);
