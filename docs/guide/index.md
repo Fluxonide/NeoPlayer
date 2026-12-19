@@ -98,7 +98,7 @@ const player = new NeoPlayer({
 | `loop`          | Repeat the current video                                                        |
 | `live`          | Enable live stream UI badge and behavior                                        |
 | `volume`        | Initial volume from `0` to `1`                                                  |
-| `playbackSpeed` | Custom list of speed presets (defaults to `[0.25, 0.5, 0.75, 1, 1.25, 1.5, 2]`) |
+| `playbackSpeed` | Custom list of speed presets (defaults to `[0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]`) |
 | `autoThumbnails` | Set to `true` to generate seek previews on demand for direct video and HLS. Defaults to `false`. A supplied `video.thumbnails` sprite takes priority. |
 | `hotkey`        | Enable player keyboard shortcuts                                                |
 | `globalHotkey`  | Listen for keyboard shortcuts even when the player is not focused               |
