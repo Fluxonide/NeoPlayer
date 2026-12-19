@@ -49,9 +49,9 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const screenshotHtml = options.screenshot
         ? `
-        <div class="neoplayer-icon neoplayer-camera-icon" data-balloon="${escAttr(tran('screenshot'))}" data-balloon-pos="up">
+        <button type="button" aria-label="${escAttr(tran('screenshot'))}" class="neoplayer-icon neoplayer-camera-icon" data-balloon="${escAttr(tran('screenshot'))}" data-balloon-pos="up">
             <span class="neoplayer-icon-content">${icons.camera}</span>
-        </div>`
+        </button>`
         : '';
 
     const airplayHtml = options.airplay
@@ -73,7 +73,7 @@ export function tplPlayer(data: PlayerTplData): string {
         if (typeof options.subtitle.url === 'string') {
             subtitleHtml = `
             <div class="neoplayer-subtitle-btn">
-                <button class="neoplayer-icon neoplayer-subtitle-icon" data-balloon="${escAttr(tran('hide-subs'))}" data-balloon-pos="up">
+                <button class="neoplayer-icon neoplayer-subtitle-icon" aria-label="${escAttr(tran('hide-subs'))}" data-balloon="${escAttr(tran('hide-subs'))}" data-balloon-pos="up">
                     <span class="neoplayer-icon-content">${icons.subtitle}</span>
                 </button>
             </div>`;
@@ -86,7 +86,7 @@ export function tplPlayer(data: PlayerTplData): string {
                 .join('');
             subtitleHtml = `
             <div class="neoplayer-subtitles">
-                <button class="neoplayer-icon neoplayer-subtitles-icon" data-balloon="${escAttr(tran('subtitle'))}" data-balloon-pos="up">
+                <button class="neoplayer-icon neoplayer-subtitles-icon" aria-label="${escAttr(tran('subtitle'))}" data-balloon="${escAttr(tran('subtitle'))}" data-balloon-pos="up">
                     <span class="neoplayer-icon-content">${icons.subtitle}</span>
                 </button>
                 <div class="neoplayer-subtitles-box">
@@ -101,7 +101,7 @@ export function tplPlayer(data: PlayerTplData): string {
     const commentBoxHtml = options.danmaku
         ? `
     <div class="neoplayer-icons neoplayer-comment-box">
-        <button class="neoplayer-icon neoplayer-comment-setting-icon" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
+        <button class="neoplayer-icon neoplayer-comment-setting-icon" aria-label="${escAttr(tran('setting'))}" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
             <span class="neoplayer-icon-content">${icons.pallette}</span>
         </button>
         <div class="neoplayer-comment-setting-box">
@@ -207,12 +207,12 @@ export function tplPlayer(data: PlayerTplData): string {
     ${commentBoxHtml}
     <div class="neoplayer-icons neoplayer-icons-left">
         ${skipButton(-10)}
-        <button class="neoplayer-icon neoplayer-play-icon">
+        <button type="button" class="neoplayer-icon neoplayer-play-icon" aria-label="Play">
             <span class="neoplayer-icon-content">${icons.play}</span>
         </button>
         ${skipButton(10)}
         <div class="neoplayer-volume">
-            <button class="neoplayer-icon neoplayer-volume-icon">
+            <button type="button" class="neoplayer-icon neoplayer-volume-icon" aria-label="Mute">
                 <span class="neoplayer-icon-content">${icons.volumeDown}</span>
             </button>
             <div class="neoplayer-volume-bar-wrap" data-balloon-pos="up">
@@ -231,7 +231,7 @@ export function tplPlayer(data: PlayerTplData): string {
     </div>
     <div class="neoplayer-icons neoplayer-icons-right">
         <div class="neoplayer-speed-wrap">
-            <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
+            <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" aria-label="${escAttr(tran('speed'))}" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
         </div>
         ${qualityHtml}
         <div class="neoplayer-tools">${screenshotHtml}${airplayHtml}${chromecastHtml}</div>
@@ -242,7 +242,7 @@ export function tplPlayer(data: PlayerTplData): string {
         </div>
         ${subtitleHtml}
         <div class="neoplayer-setting">
-            <button class="neoplayer-icon neoplayer-setting-icon" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
+            <button class="neoplayer-icon neoplayer-setting-icon" aria-label="${escAttr(tran('setting'))}" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
                 <span class="neoplayer-icon-content">${icons.setting}</span>
             </button>
             <div class="neoplayer-setting-box">
@@ -274,10 +274,10 @@ export function tplPlayer(data: PlayerTplData): string {
             </div>
         </div>
         <div class="neoplayer-full">
-            <button class="neoplayer-icon neoplayer-full-in-icon" data-balloon="${escAttr(tran('web-fullscreen'))}" data-balloon-pos="up">
+            <button class="neoplayer-icon neoplayer-full-in-icon" aria-label="${escAttr(tran('web-fullscreen'))}" data-balloon="${escAttr(tran('web-fullscreen'))}" data-balloon-pos="up">
                 <span class="neoplayer-icon-content">${icons.fullWeb}</span>
             </button>
-            <button class="neoplayer-icon neoplayer-full-icon" data-balloon="${escAttr(tran('fullscreen'))}" data-balloon-pos="up">
+            <button class="neoplayer-icon neoplayer-full-icon" aria-label="${escAttr(tran('fullscreen'))}" data-balloon="${escAttr(tran('fullscreen'))}" data-balloon-pos="up">
                 <span class="neoplayer-icon-content">${icons.full}</span>
             </button>
         </div>
@@ -350,5 +350,5 @@ export function tplPlayer(data: PlayerTplData): string {
 </div>
 <div class="neoplayer-menu">${menuHtml}</div>
 <div class="neoplayer-notice-list"></div>
-<button class="neoplayer-mobile-play">${icons.play}</button>`;
+<button type="button" aria-label="Play" class="neoplayer-mobile-play">${icons.play}</button>`;
 }
