@@ -49,14 +49,10 @@ class Template {
     settingBox!: HTMLElement;
     mask!: HTMLElement;
     loop!: HTMLElement;
-    loopToggle!: HTMLInputElement;
     showDanmaku: HTMLElement | null = null;
     showDanmakuToggle: HTMLInputElement | null = null;
     unlimitDanmaku: HTMLElement | null = null;
     unlimitDanmakuToggle: HTMLInputElement | null = null;
-    speed!: HTMLElement;
-    speedOriginValue!: HTMLElement;
-    speedBack!: HTMLElement;
     speedCurrent!: HTMLElement;
     speedItem!: NodeListOf<HTMLElement>;
 
@@ -183,14 +179,10 @@ class Template {
         this.settingBox = q('.neoplayer-setting-box');
         this.mask = q('.neoplayer-mask');
         this.loop = q('.neoplayer-setting-loop');
-        this.loopToggle = q<HTMLInputElement>('.neoplayer-setting-loop .neoplayer-toggle-setting-input');
         this.showDanmaku = q('.neoplayer-setting-showdan');
         this.showDanmakuToggle = q<HTMLInputElement>('.neoplayer-showdan-setting-input');
         this.unlimitDanmaku = q('.neoplayer-setting-danunlimit');
         this.unlimitDanmakuToggle = q<HTMLInputElement>('.neoplayer-danunlimit-setting-input');
-        this.speed = q('.neoplayer-setting-speed');
-        this.speedOriginValue = q('.neoplayer-setting-speed-value');
-        this.speedBack = q('.neoplayer-setting-speed-back');
         this.speedCurrent = q('.neoplayer-setting-speed-current');
         this.speedItem = this.container.querySelectorAll<HTMLElement>('.neoplayer-setting-speed-item');
         this.danmakuOpacityBar = q('.neoplayer-danmaku-bar-inner');
