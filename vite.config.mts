@@ -52,7 +52,7 @@ export default defineConfig({
     build: {
         outDir: 'dist',
         emptyOutDir: true,
-        sourcemap: true,
+        sourcemap: false,
         cssMinify: 'lightningcss',
         assetsInlineLimit: 40 * 1024,
         lib: {

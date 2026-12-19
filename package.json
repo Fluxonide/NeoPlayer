@@ -34,9 +34,7 @@
     "files": [
         "dist/NeoPlayer.css",
         "dist/NeoPlayer.min.js",
-        "dist/NeoPlayer.min.js.map",
         "dist/NeoPlayer.esm.js",
-        "dist/NeoPlayer.esm.js.map",
         "dist/types"
     ],
     "repository": {
