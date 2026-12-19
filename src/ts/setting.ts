@@ -132,7 +132,7 @@ class Setting {
         if (this.player.template.speedIndicator) {
             this.player.template.speedIndicator.addEventListener('click', (e: MouseEvent) => {
                 e.stopPropagation();
-                this.toggle();
+                this.toggle(true);
             });
         }
 
@@ -289,21 +289,24 @@ class Setting {
         this.player.template.settingBox.classList.add('neoplayer-setting-box-open');
     }
 
-    private toggle(): void {
-        if (this.player.template.settingBox.classList.contains('neoplayer-setting-box-open')) this.hide();
-        else this.show();
+    private toggle(speedOnly = false): void {
+        const classes = this.player.template.settingBox.classList;
+        if (classes.contains('neoplayer-setting-box-open') && classes.contains('neoplayer-speed-only') === speedOnly) this.hide();
+        else this.show(speedOnly);
     }
 
-    show(): void {
+    show(speedOnly = false): void {
         if (this.player.contextmenu.shown) this.player.contextmenu.hide();
         if (this.player.template.subtitlesBox?.classList.contains('neoplayer-subtitles-box-open')) this.player.subtitles?.hide();
         if (this.player.template.controller.classList.contains('neoplayer-controller-comment')) this.player.comment?.hide();
-        this.updateMediaInfo();
-        this.player.template.settingBox.scrollTop = 0;
+        const { settingBox, speedIndicator, settingButton } = this.player.template;
+        settingBox.classList.toggle('neoplayer-speed-only', speedOnly);
+        if (!speedOnly) this.updateMediaInfo();
+        settingBox.scrollTop = 0;
         this.openPanel();
         this.player.template.mask.classList.add('neoplayer-mask-show');
-        this.player.template.speedIndicator?.setAttribute('aria-expanded', 'true');
-        this.player.template.settingButton.setAttribute('aria-expanded', 'true');
+        speedIndicator?.setAttribute('aria-expanded', String(speedOnly));
+        settingButton.setAttribute('aria-expanded', String(!speedOnly));
         this.player.controller.disableAutoHide = true;
     }
 

@@ -447,7 +447,7 @@
 
             &:hover,
             &:focus-visible,
-            &.neoplayer-setting-icon:has(~ .neoplayer-setting-box-open),
+            &.neoplayer-setting-icon[aria-expanded="true"],
             &.neoplayer-subtitles-icon:has(~ .neoplayer-subtitles-box-open) {
                 --neoplayer-icon-color: var(--neoplayer-accent);
 
@@ -637,6 +637,14 @@
             }
         }
 
+        &:has(.neoplayer-setting-box-open) {
+            .neoplayer-setting-icon,
+            .neoplayer-speed-indicator {
+                position: relative;
+                z-index: 2;
+            }
+        }
+
         .neoplayer-setting {
             display: inline-block;
             height: 100%;
@@ -667,6 +675,19 @@
                 font-variant-numeric: tabular-nums;
                 color: #eee;
                 z-index: 2;
+
+                &.neoplayer-speed-only {
+                    padding-bottom: 0;
+
+                    > :not(.neoplayer-setting-speed-panel) {
+                        display: none;
+                    }
+
+                    .neoplayer-setting-speed-panel {
+                        margin-bottom: 0;
+                        border-bottom: 0;
+                    }
+                }
 
                 &.neoplayer-setting-box-open {
                     opacity: 1;
@@ -859,8 +880,8 @@
                 }
 
                 .neoplayer-setting-speed-list {
-                    display: flex;
-                    flex-wrap: wrap;
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
                     gap: 6px;
                     padding: 0 10px 10px;
                 }
@@ -880,7 +901,6 @@
 
             .neoplayer-setting-speed-item {
                 border-radius: 0;
-                flex: 1 1 50px;
                 min-width: 0;
                 padding: 6px 2px;
                 border: 0;
