@@ -104,7 +104,8 @@
 
 .neoplayer-seek-overlay {
     position: absolute;
-    bottom: 72px;
+    bottom: 92px;
+    transition: bottom 0.2s ease;
     left: 50%;
     transform: translateX(-50%);
     display: grid;
@@ -132,6 +133,10 @@
         text-align: right;
         color: var(--neoplayer-accent);
     }
+}
+
+.neoplayer-hide-controller .neoplayer-seek-overlay {
+    bottom: 72px;
 }
 
 .neoplayer-seek-track {
@@ -164,6 +169,11 @@
     box-shadow: 4px 4px 0 #101010;
     pointer-events: none;
     opacity: 0;
+}
+
+/* Keep the volume meter above the dock on short players. */
+.neoplayer:not(.neoplayer-hide-controller) .neoplayer-volume-overlay {
+    top: clamp(50px, calc(83% - 102px), 50%);
 }
 
 .neoplayer-volume-track {
