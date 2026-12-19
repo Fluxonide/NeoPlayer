@@ -313,24 +313,7 @@ class Controller {
     initScreenshotButton(): void {
         if (this.player.options.screenshot) {
             this.player.template.camareButton.addEventListener('click', () => {
-                const canvas = document.createElement('canvas');
-                canvas.width = this.player.video.videoWidth;
-                canvas.height = this.player.video.videoHeight;
-                canvas.getContext('2d')!.drawImage(this.player.video, 0, 0, canvas.width, canvas.height);
-
-                canvas.toBlob((blob) => {
-                    if (!blob) return;
-                    const dataURL = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = dataURL;
-                    link.download = 'NeoPlayer.png';
-                    link.style.display = 'none';
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    URL.revokeObjectURL(dataURL);
-                    this.player.events.trigger('screenshot', dataURL);
-                });
+                this.player.hotkey.takeScreenshot();
             });
         }
     }
