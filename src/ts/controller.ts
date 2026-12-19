@@ -465,7 +465,6 @@ class Controller {
     hide(): void {
         this.player.container.classList.add('neoplayer-hide-controller');
         this.player.setting.hide();
-        this.player.setting.hideSpeedPanel();
         this.player.comment?.hide();
     }
 

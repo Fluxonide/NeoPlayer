@@ -35,18 +35,48 @@ class Setting {
             this.hide();
         });
         this.player.template.settingButton.addEventListener('click', () => {
-            this.show();
+            this.toggle();
         });
     }
 
     private _initLoop(): void {
         this.loop = this.player.options.loop ?? false;
-        this.player.template.loopToggle.checked = this.loop;
-        this.player.template.loop.addEventListener('click', () => {
-            this.player.template.loopToggle.checked = !this.player.template.loopToggle.checked;
-            this.loop = this.player.template.loopToggle.checked;
-            this.hide();
+        const { loop, settingBox } = this.player.template;
+        const updateLoop = () => {
+            loop.setAttribute('aria-pressed', String(this.loop));
+            loop.querySelector('span')!.textContent = this.loop ? 'On' : 'Off';
+        };
+        updateLoop();
+        loop.addEventListener('click', () => {
+            this.loop = !this.loop;
+            updateLoop();
         });
+
+        const pip = settingBox.querySelector<HTMLButtonElement>('.neoplayer-pip')!;
+        pip.addEventListener('click', async () => {
+            try {
+                if (document.pictureInPictureElement === this.player.video) await document.exitPictureInPicture();
+                else await this.player.video.requestPictureInPicture();
+                this.hide();
+            } catch {
+                this.player.notice('Picture in picture unavailable');
+            }
+        });
+        this.player.on('loadedmetadata', () => this.updateMediaInfo());
+    }
+
+    private updateMediaInfo(): void {
+        const { video, template, options } = this.player;
+        const box = template.settingBox;
+        box.querySelector('.neoplayer-resolution')!.textContent = video.videoWidth ? `${video.videoWidth} × ${video.videoHeight}` : '—';
+        const format = box.querySelector('.neoplayer-format')!;
+        const ext = options.video.url?.split(/[?#]/)[0].match(/\.(mp4|webm|m3u8|mpd|ogg|mov|flv|mkv)$/i)?.[1];
+        const type = options.video.type;
+        format.textContent = (type && !['auto', 'normal'].includes(type) ? type : ext)?.toUpperCase() || '';
+        format.parentElement!.hidden = !format.textContent;
+        const pip = box.querySelector<HTMLButtonElement>('.neoplayer-pip')!;
+        pip.hidden = !document.pictureInPictureEnabled || video.disablePictureInPicture || !video.videoWidth;
+        pip.querySelector('span')!.textContent = document.pictureInPictureElement === video ? 'Close' : 'Open';
     }
 
     private _initShowDanmaku(): void {
@@ -91,15 +121,6 @@ class Setting {
     }
 
     private _initSpeedMenu(): void {
-        this.player.template.speed.addEventListener('click', () => {
-            this.player.template.settingBox.classList.add('neoplayer-setting-box-speed');
-        });
-
-        this.player.template.speedBack?.addEventListener('click', (e: MouseEvent) => {
-            e.stopPropagation();
-            this.player.template.settingBox.classList.remove('neoplayer-setting-box-speed');
-        });
-
         for (let i = 0; i < this.player.template.speedItem.length; i++) {
             this.player.template.speedItem[i].addEventListener('click', (e: MouseEvent) => {
                 e.stopPropagation();
@@ -111,7 +132,7 @@ class Setting {
         if (this.player.template.speedIndicator) {
             this.player.template.speedIndicator.addEventListener('click', (e: MouseEvent) => {
                 e.stopPropagation();
-                this.toggleSpeedPanel();
+                this.toggle();
             });
         }
 
@@ -258,45 +279,32 @@ class Setting {
         this.player.template.settingBox.classList.remove('neoplayer-setting-box-open');
         this.player.template.mask.classList.remove('neoplayer-mask-show');
         this.player.template.speedIndicator?.setAttribute('aria-expanded', 'false');
-        setTimeout(() => {
-            this.player.template.settingBox.classList.remove('neoplayer-setting-box-speed');
-        }, 300);
+        this.player.template.settingButton.setAttribute('aria-expanded', 'false');
         this.player.controller.disableAutoHide = false;
     }
 
-    show(): void {
-        this.player.template.settingBox.classList.remove('neoplayer-setting-box-speed');
+    private openPanel(): void {
+        const height = Math.max(80, this.player.container.clientHeight - 100);
+        this.player.template.settingBox.style.setProperty('--neoplayer-menu-height', `${height}px`);
         this.player.template.settingBox.classList.add('neoplayer-setting-box-open');
-        this.player.template.mask.classList.add('neoplayer-mask-show');
-        this.player.template.speedIndicator?.setAttribute('aria-expanded', 'false');
-        this.player.controller.disableAutoHide = true;
     }
 
-    toggleSpeedPanel(): void {
-        const isOpen = this.player.template.settingBox.classList.contains('neoplayer-setting-box-open');
-        const isSpeed = this.player.template.settingBox.classList.contains('neoplayer-setting-box-speed');
-        if (isOpen && isSpeed) {
-            this.hide();
-        } else {
-            this.showSpeedPanel();
-        }
+    private toggle(): void {
+        if (this.player.template.settingBox.classList.contains('neoplayer-setting-box-open')) this.hide();
+        else this.show();
     }
 
-    showSpeedPanel(): void {
+    show(): void {
         if (this.player.contextmenu.shown) this.player.contextmenu.hide();
         if (this.player.template.subtitlesBox?.classList.contains('neoplayer-subtitles-box-open')) this.player.subtitles?.hide();
         if (this.player.template.controller.classList.contains('neoplayer-controller-comment')) this.player.comment?.hide();
-        this.player.template.settingBox.classList.add('neoplayer-setting-box-speed');
-        this.player.template.settingBox.classList.add('neoplayer-setting-box-open');
+        this.updateMediaInfo();
+        this.player.template.settingBox.scrollTop = 0;
+        this.openPanel();
         this.player.template.mask.classList.add('neoplayer-mask-show');
         this.player.template.speedIndicator?.setAttribute('aria-expanded', 'true');
+        this.player.template.settingButton.setAttribute('aria-expanded', 'true');
         this.player.controller.disableAutoHide = true;
-    }
-
-    hideSpeedPanel(): void {
-        if (this.player.template.settingBox.classList.contains('neoplayer-setting-box-speed')) {
-            this.hide();
-        }
     }
 
     /** Called externally when speed changes (e.g. from hotkey) to sync slider */
@@ -374,14 +382,12 @@ class Setting {
 
         for (let i = 0; i < this.player.template.speedItem.length; i++) {
             const itemSpeed = parseFloat((this.player.template.speedItem[i] as HTMLElement & { dataset: DOMStringMap }).dataset.speed ?? '1');
+            this.player.template.speedItem[i].setAttribute('aria-pressed', String(itemSpeed === rounded));
             this.player.template.speedItem[i].classList.toggle('neoplayer-setting-speed-item-active', itemSpeed === rounded);
         }
 
         if (this.player.template.speedCurrent) {
             this.player.template.speedCurrent.innerText = `${rounded}x`;
-        }
-        if (this.player.template.speedOriginValue) {
-            this.player.template.speedOriginValue.innerText = rounded === 1 ? this.player.tran('normal') : `${rounded}x`;
         }
     }
 }

@@ -33,10 +33,7 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const speedTicks = speeds.map((v) => `<div class="neoplayer-speed-slider-tick${v === 1 ? ' neoplayer-speed-slider-tick-active' : ''}" data-speed="${v}"></div>`).join('');
 
-    const speedMenuItems = speeds
-        .filter((v) => v >= 1)
-        .map((v) => `<button type="button" class="neoplayer-setting-speed-item${v === 1 ? ' neoplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`)
-        .join('');
+    const speedMenuItems = speeds.map((v) => `<button type="button" class="neoplayer-setting-speed-item${v === 1 ? ' neoplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`).join('');
 
     const qualityHtml = options.video.quality
         ? `
@@ -236,26 +233,9 @@ export function tplPlayer(data: PlayerTplData): string {
                 <span class="neoplayer-icon-content">${icons.setting}</span>
             </button>
             <div class="neoplayer-setting-box">
-                <div class="neoplayer-setting-origin-panel">
-                    <div class="neoplayer-setting-item neoplayer-setting-speed">
-                        <span class="neoplayer-label">${escText(tran('speed'))}</span>
-                        <span class="neoplayer-setting-speed-value">${escText(tran('normal'))}</span>
-                    </div>
-                    <div class="neoplayer-setting-item neoplayer-setting-loop">
-                        <span class="neoplayer-label">${escText(tran('loop'))}</span>
-                        <div class="neoplayer-toggle">
-                            <input class="neoplayer-toggle-setting-input" type="checkbox" name="neoplayer-toggle">
-                            <label for="neoplayer-toggle"></label>
-                        </div>
-                    </div>
-                    ${danmakuSettingsHtml}
-                </div>
-                <div class="neoplayer-setting-speed-panel">
+                <div class="neoplayer-setting-speed-panel neoplayer-setting-speed">
                     <div class="neoplayer-setting-speed-header">
-                        <button type="button" class="neoplayer-setting-speed-back" aria-label="${escAttr(tran('speed'))}">
-                            <span class="neoplayer-setting-speed-back-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></span>
-                            <span class="neoplayer-setting-speed-title">${escText(tran('speed'))}</span>
-                        </button>
+                        <span>${escText(tran('speed'))}</span>
                         <span class="neoplayer-setting-speed-current">1x</span>
                     </div>
                     <div class="neoplayer-setting-speed-custom">
@@ -273,6 +253,11 @@ export function tplPlayer(data: PlayerTplData): string {
                     </div>
                     <div class="neoplayer-setting-speed-list">${speedMenuItems}</div>
                 </div>
+                <div class="neoplayer-setting-row"><span>Resolution</span><strong class="neoplayer-resolution"></strong></div>
+                <div class="neoplayer-setting-row" hidden><span>Type</span><strong class="neoplayer-format"></strong></div>
+                <button type="button" class="neoplayer-setting-row neoplayer-pip" hidden>Picture in picture<span>Open</span></button>
+                <button type="button" class="neoplayer-setting-row neoplayer-setting-loop">${escText(tran('loop'))}<span></span></button>
+                ${danmakuSettingsHtml}
             </div>
         </div>
         <div class="neoplayer-full">
