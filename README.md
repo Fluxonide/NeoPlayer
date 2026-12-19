@@ -43,7 +43,7 @@ NeoPlayer is an HTML5 video player with danmaku comments, keyboard shortcuts, an
 npm install neoplayer
 ```
 
-See the [NeoPlayer guide](docs/guide.md) for setup and configuration.
+See the [NeoPlayer guide](docs/guide/index.md) for setup and configuration.
 
 ## Keyboard Shortcuts
 
