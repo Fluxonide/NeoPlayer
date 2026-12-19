@@ -65,6 +65,12 @@ class Controller {
     }
 
     initPlayButton(): void {
+        this.player.container.querySelectorAll<HTMLButtonElement>('.neoplayer-skip').forEach((button) => {
+            button.addEventListener('click', () => {
+                if (Number.isFinite(this.player.video.duration)) this.seekBy(Number(button.dataset.seconds));
+            });
+        });
+
         this.player.template.playButton.addEventListener('click', () => {
             this.player.toggle();
         });
@@ -265,16 +271,14 @@ class Controller {
     }
 
     initVolumeButton(): void {
-        const vWidth = 35;
-
         const getClientX = (e: Event): number => {
             const me = e as MouseEvent & { changedTouches?: TouchList };
             return me.clientX ?? me.changedTouches?.[0]?.clientX ?? 0;
         };
 
         const volumeMove = (e: Event): void => {
-            const percentage = (getClientX(e) - utils.getBoundingClientRectViewLeft(this.player.template.volumeBarWrap) - 5.5) / vWidth;
-            this.player.volume(percentage);
+            const rect = this.player.template.volumeBarWrap.getBoundingClientRect();
+            if (rect.width) this.player.volume((getClientX(e) - rect.left) / rect.width);
         };
 
         const volumeUp = (): void => {
@@ -283,10 +287,7 @@ class Controller {
             this.player.template.volumeButton.classList.remove('neoplayer-volume-active');
         };
 
-        this.player.template.volumeBarWrapWrap.addEventListener('click', (e: Event) => {
-            const percentage = (getClientX(e) - utils.getBoundingClientRectViewLeft(this.player.template.volumeBarWrap) - 5.5) / vWidth;
-            this.player.volume(percentage);
-        });
+        this.player.template.volumeBarWrapWrap.addEventListener('click', volumeMove);
 
         this.player.template.volumeBarWrapWrap.addEventListener(utils.nameMap.dragStart, () => {
             document.addEventListener(utils.nameMap.dragMove, volumeMove);
@@ -337,7 +338,7 @@ class Controller {
                     }.bind(this.player)
                 );
             } else {
-                this.player.template.airplayButton.style.display = 'none';
+                this.player.template.airplayButton.remove();
             }
         }
     }

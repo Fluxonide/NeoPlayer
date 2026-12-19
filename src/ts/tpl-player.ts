@@ -173,6 +173,19 @@ export function tplPlayer(data: PlayerTplData): string {
         })
         .join('');
 
+    const skipButton = (seconds: number) =>
+        options.live
+            ? ''
+            : `
+        <button type="button" class="neoplayer-icon neoplayer-skip" data-seconds="${seconds}"
+            aria-label="${seconds < 0 ? 'Back' : 'Forward'} 10 seconds" data-balloon="${seconds < 0 ? '−' : '+'}10s" data-balloon-pos="up">
+            <svg class="neoplayer-icon-neobrutalist" viewBox="0 0 28 28" aria-hidden="true" fill="none">
+                <path d="M7 6h11l6 6v6l-6 6H9l-5-5v-6M10 2 6 6l4 4"
+                    transform="${seconds > 0 ? 'translate(28 0) scale(-1 1)' : ''}" stroke="currentColor" stroke-width="2.4"/>
+                <text x="14" y="19" fill="currentColor" text-anchor="middle" font-family="monospace" font-size="10" font-weight="bold">10</text>
+            </svg>
+        </button>`;
+
     const liveBadge = options.live ? `<span class="neoplayer-live-badge"><span class="neoplayer-live-dot" style="background:var(--neoplayer-theme, ${theme});"></span>${escText(tran('live'))}</span>` : '';
 
     return `<div class="neoplayer-mask"></div>
@@ -193,9 +206,11 @@ export function tplPlayer(data: PlayerTplData): string {
 <div class="neoplayer-controller">
     ${commentBoxHtml}
     <div class="neoplayer-icons neoplayer-icons-left">
+        ${skipButton(-10)}
         <button class="neoplayer-icon neoplayer-play-icon">
             <span class="neoplayer-icon-content">${icons.play}</span>
         </button>
+        ${skipButton(10)}
         <div class="neoplayer-volume">
             <button class="neoplayer-icon neoplayer-volume-icon">
                 <span class="neoplayer-icon-content">${icons.volumeDown}</span>
@@ -219,9 +234,7 @@ export function tplPlayer(data: PlayerTplData): string {
             <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
         </div>
         ${qualityHtml}
-        ${screenshotHtml}
-        ${airplayHtml}
-        ${chromecastHtml}
+        <div class="neoplayer-tools">${screenshotHtml}${airplayHtml}${chromecastHtml}</div>
         <div class="neoplayer-comment">
             <button class="neoplayer-icon neoplayer-comment-icon" data-balloon="${escAttr(tran('send-danmaku'))}" data-balloon-pos="up">
                 <span class="neoplayer-icon-content">${icons.comment}</span>
