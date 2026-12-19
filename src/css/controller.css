@@ -1168,6 +1168,14 @@
         border-color: var(--neoplayer-accent);
     }
 
+    .neoplayer-speed-indicator[data-balloon]::after {
+        bottom: calc(100% + 24px);
+    }
+
+    .neoplayer-speed-indicator[aria-expanded="true"]::after {
+        display: none;
+    }
+
     .neoplayer-full-icon[data-balloon]::after {
         left: auto;
         right: 0;
