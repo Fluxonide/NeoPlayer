@@ -38,7 +38,7 @@ class HotKey {
                 .replace(/[<>:"/\\|?*]/g, '_')
                 .trim();
             if (!name || !file.includes('.') || /^(?:index|master|playlist|manifest|stream|chunklist)(?:[-_.].*)?$/i.test(name)) return;
-            this.videoNames.set(video, Array.from(name).slice(0, 55).join(''));
+            this.videoNames.set(video, name);
         } catch {
             // Malformed URLs use the default screenshot prefix.
         }
@@ -55,7 +55,22 @@ class HotKey {
         const seconds = Math.floor(totalMs / 1000) % 60;
         const time = [hours, minutes, seconds].map((value) => String(value).padStart(2, '0')).join('-');
         const milliseconds = String(totalMs % 1000).padStart(3, '0');
-        const name = this.videoNames.get(video) ?? 'NeoPlayer';
+        // The host may resolve a download's title after playback starts.
+        const title = this.player.options.video.name
+            ?.trim()
+            .replace(/\.(mp4|m4v|mov|mkv|webm|avi|flv|wmv|ogg|ogv|ts|m3u8|mpd)$/i, '')
+            .replace(/[<>:"/\\|?*]/g, '_')
+            .trim();
+        const prefix = title || this.videoNames.get(video) || 'NeoPlayer';
+        // Leave room for the timestamp and extension within a 255-byte filename.
+        const encoder = new TextEncoder();
+        let name = '';
+        let bytes = 0;
+        for (const char of prefix) {
+            bytes += encoder.encode(char).length;
+            if (bytes > 235) break;
+            name += char;
+        }
         const filename = `${name}_${time}-${milliseconds}.png`;
 
         const canvas = document.createElement('canvas');

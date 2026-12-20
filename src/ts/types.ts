@@ -65,6 +65,8 @@ export interface SubtitleOptions {
 
 export interface VideoOptions {
     url: string;
+    /** Optional screenshot filename prefix, with or without a media extension. */
+    name?: string;
     pic?: string;
     type?: string;
     quality?: VideoQualityOption[];
