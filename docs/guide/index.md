@@ -207,15 +207,17 @@ Shortcuts are global by default. The demos on this site use focused shortcuts so
 
 ## Screenshots
 
-Set `screenshot: true` to show the camera control. The camera button and `P` shortcut capture the current video frame at its original resolution. Filenames use the video name and playback position in hours, minutes, seconds, and milliseconds, for example `movie_01-23-45-678.png`. Generic playlists and unnamed blob URLs use `NeoPlayer` as the prefix.
+Set `screenshot: true` to show the camera control. The camera button and `P` shortcut capture the current video frame at its original resolution. For download links without a readable filename, set `video.name` to the title you want. For example, capturing a frame at 1 minute and 23.456 seconds produces `My Movie_00-01-23-456.png`.
 
 ```ts
 const player = new NeoPlayer({
     container: document.getElementById('player')!,
     screenshot: true,
-    video: { url: '/movie.mp4', type: 'normal' },
+    video: { url: '/files/file-download/12345', name: 'My Movie.mp4' },
 });
 ```
+
+NeoPlayer removes common media extensions and limits the prefix to 235 UTF-8 bytes. Without a name, it uses the filename in the URL or falls back to `NeoPlayer`. When calling `switchVideo()`, pass a new `name` or omit it to resume automatic detection.
 
 The video source must allow canvas access. A local file or a cross-origin source with the appropriate CORS headers works.
 
