@@ -162,7 +162,15 @@ class Setting {
         this.qualityPage.hidden = !open;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const to = box.offsetHeight;
-        this.pageAnimation = box.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 170, easing: 'cubic-bezier(.2,.8,.25,1)' });
+        if (from === to) return;
+        // Clip the incoming page only while the box resizes. Finish or cancel restores normal scrolling.
+        this.pageAnimation = box.animate(
+            [
+                { height: `${from}px`, overflowY: 'hidden' },
+                { height: `${to}px`, overflowY: 'hidden' },
+            ],
+            { duration: 170, easing: 'cubic-bezier(.2,.8,.25,1)' }
+        );
     }
 
     private backToSettings(): void {
