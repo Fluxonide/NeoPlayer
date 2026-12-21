@@ -64,6 +64,8 @@ export interface SubtitleOptions {
 }
 
 export interface VideoOptions {
+    /** Frames per second for paused frame stepping. */
+    fps?: number;
     url: string;
     /** Optional screenshot filename prefix, with or without a media extension. */
     name?: string;

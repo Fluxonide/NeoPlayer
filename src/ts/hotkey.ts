@@ -13,6 +13,8 @@ class HotKey {
     private player: NeoPlayerInstance;
     private holdTimer?: number;
     private previousRate?: number;
+    private frameDuration = 1 / 30;
+    private frameRequest?: { video: HTMLVideoElement; id: number };
     private videoNames = new WeakMap<HTMLVideoElement, string>();
     private doHotKeyHandler: (e: KeyboardEvent) => void;
     private cancelFullScreenHandler: (e: KeyboardEvent) => void;
@@ -31,6 +33,7 @@ class HotKey {
             player.on('emptied', () => {
                 this.cancelSpace();
             });
+            player.on('loadedmetadata', () => this.measureFrames());
         }
         document.addEventListener('keydown', this.cancelFullScreenHandler);
     }
@@ -50,6 +53,36 @@ class HotKey {
         this.cancelSpace();
         if (tap) this.player.toggle();
     };
+
+    private measureFrames(): void {
+        const { video, options } = this.player;
+        this.frameDuration = 1 / 30;
+        this.cancelMeasurement();
+        if (options.live || !video.requestVideoFrameCallback) return;
+        const fps = options.video.fps;
+        if (fps && Number.isFinite(fps) && fps > 0) return;
+        let previous: VideoFrameCallbackMetadata | undefined;
+        let attempts = 12;
+        const sample: VideoFrameRequestCallback = (_, frame) => {
+            if (this.player.video !== video || !attempts--) return;
+            if (previous && frame.presentedFrames === previous.presentedFrames + 1) {
+                const delta = frame.mediaTime - previous.mediaTime;
+                if (delta >= 1 / 240 && delta <= 0.1) {
+                    this.frameDuration = delta;
+                    this.frameRequest = undefined;
+                    return;
+                }
+            }
+            previous = frame;
+            this.frameRequest = { video, id: video.requestVideoFrameCallback(sample) };
+        };
+        this.frameRequest = { video, id: video.requestVideoFrameCallback(sample) };
+    }
+
+    private cancelMeasurement(): void {
+        if (this.frameRequest) this.frameRequest.video.cancelVideoFrameCallback(this.frameRequest.id);
+        this.frameRequest = undefined;
+    }
 
     // Remember the filename before an HLS adapter replaces the URL with a blob.
     rememberVideoName(video: HTMLVideoElement): void {
@@ -203,6 +236,14 @@ class HotKey {
                     }, 350);
                 }
                 break;
+            case ',':
+            case '.': {
+                if (!player.paused || player.options.live || !Number.isFinite(player.video.duration)) return;
+                const fps = player.options.video.fps;
+                const step = fps && Number.isFinite(fps) && fps > 0 ? 1 / fps : this.frameDuration;
+                player.seek(player.video.currentTime + (key === '.' ? step : -step), true);
+                break;
+            }
             case 'k':
                 if (!e.repeat) player.toggle();
                 break;
@@ -232,6 +273,7 @@ class HotKey {
 
     destroy(): void {
         this.cancelSpace();
+        this.cancelMeasurement();
         document.removeEventListener('keyup', this.releaseSpace);
         window.removeEventListener('blur', this.cancelSpace);
         if (this.player.options.hotkey) {
