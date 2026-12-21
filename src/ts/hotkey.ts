@@ -11,6 +11,8 @@ const seekOffsets = new Map([
 
 class HotKey {
     private player: NeoPlayerInstance;
+    private holdTimer?: number;
+    private previousRate?: number;
     private videoNames = new WeakMap<HTMLVideoElement, string>();
     private doHotKeyHandler: (e: KeyboardEvent) => void;
     private cancelFullScreenHandler: (e: KeyboardEvent) => void;
@@ -22,9 +24,32 @@ class HotKey {
 
         if (this.player.options.hotkey) {
             document.addEventListener('keydown', this.doHotKeyHandler);
+            document.addEventListener('keyup', this.releaseSpace);
+            window.addEventListener('blur', this.cancelSpace);
+            player.on('pause', this.cancelSpace);
+            player.on('quality_start', this.cancelSpace);
+            player.on('emptied', () => {
+                this.cancelSpace();
+            });
         }
         document.addEventListener('keydown', this.cancelFullScreenHandler);
     }
+
+    private cancelSpace = (): void => {
+        window.clearTimeout(this.holdTimer);
+        this.holdTimer = undefined;
+        const rate = this.previousRate;
+        this.player.container.classList.remove('neoplayer-boosting');
+        this.previousRate = undefined;
+        if (rate !== undefined && this.player._savedPlaybackRate === 2) this.player.speed(rate, false);
+    };
+
+    private releaseSpace = (event: KeyboardEvent): void => {
+        if (event.key !== ' ' || this.holdTimer === undefined) return;
+        const tap = this.previousRate === undefined;
+        this.cancelSpace();
+        if (tap) this.player.toggle();
+    };
 
     // Remember the filename before an HLS adapter replaces the URL with a blob.
     rememberVideoName(video: HTMLVideoElement): void {
@@ -167,6 +192,17 @@ class HotKey {
                 if (!e.repeat) this.resetSpeed();
                 break;
             case ' ':
+                if (e.repeat || this.holdTimer !== undefined) break;
+                if (player.paused || player.options.live) {
+                    player.toggle();
+                } else {
+                    this.holdTimer = window.setTimeout(() => {
+                        this.previousRate = player.video.playbackRate;
+                        player.container.classList.add('neoplayer-boosting');
+                        player.speed(2, false);
+                    }, 350);
+                }
+                break;
             case 'k':
                 if (!e.repeat) player.toggle();
                 break;
@@ -195,6 +231,9 @@ class HotKey {
     }
 
     destroy(): void {
+        this.cancelSpace();
+        document.removeEventListener('keyup', this.releaseSpace);
+        window.removeEventListener('blur', this.cancelSpace);
         if (this.player.options.hotkey) {
             document.removeEventListener('keydown', this.doHotKeyHandler);
         }

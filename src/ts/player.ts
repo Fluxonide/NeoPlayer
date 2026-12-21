@@ -773,14 +773,14 @@ class NeoPlayer {
         this.events.trigger('resize');
     }
 
-    speed(rate: number): void {
+    speed(rate: number, showFeedback = true): void {
         this._savedPlaybackRate = rate;
         this.video.playbackRate = rate;
         if (this.template.speedIndicator) {
             this.template.speedIndicator.innerText = `${rate}x`;
         }
         this.setting?.updateSpeedPanelActive(rate);
-        this.bezel.showSpeed(this.tran('speed'), rate, this.setting.getSpeedProgress(rate));
+        if (showFeedback) this.bezel.showSpeed(this.tran('speed'), rate, this.setting.getSpeedProgress(rate));
     }
 
     destroy(): void {
