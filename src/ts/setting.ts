@@ -33,7 +33,10 @@ class Setting {
             if (event.key !== 'Escape') return;
             event.preventDefault();
             if (!this.qualityPage.hidden) this.backToSettings();
-            else this.hide();
+            else {
+                this.hide();
+                this.player.controller.setAutoHide();
+            }
         });
         player.template.videoWrap.addEventListener('resize', () => this.updateQuality(), true);
         player.on('quality_end', () => this.updateQuality());

@@ -285,6 +285,7 @@ class Controller {
             this.player.bar.set('played', percentage, 'width');
             this.player.seek(this.player.bar.get('played') * this.player.video.duration);
             this.player.moveBar = false;
+            if (!utils.isMobile) this.setAutoHide();
         };
 
         this.player.template.playedBarWrap.addEventListener(utils.nameMap.dragStart, () => {
@@ -329,7 +330,7 @@ class Controller {
 
             this.player.template.playedBarWrap.addEventListener('mouseleave', () => {
                 this.autoThumbnails?.hide();
-                if (this.autoThumbnails) this.setAutoHide();
+                if (this.isShow()) this.setAutoHide();
                 if (this.player.video.duration) {
                     this.thumbnails?.hide();
                     this.player.template.playedBarTime.classList.add('hidden');
@@ -531,9 +532,10 @@ class Controller {
         this.show();
         clearTimeout(this.autoHideTimer);
         this.autoHideTimer = window.setTimeout(() => {
-            if (!this.player.paused && !this.disableAutoHide && !this.autoThumbnails?.visible) {
-                this.hide();
-            }
+            const { video, moveBar, template } = this.player;
+            if (video.paused && !video.currentTime && !video.played.length) return;
+            if (this.disableAutoHide || moveBar || this.autoThumbnails?.visible || template.playedBarWrap.matches(':hover')) return;
+            this.hide();
         }, 3000);
     }
 
