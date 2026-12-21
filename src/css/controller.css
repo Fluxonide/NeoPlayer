@@ -522,6 +522,21 @@
             &.neoplayer-setting-icon {
                 padding-top: 8.5px;
 
+                &[data-quality]:not([data-quality=""])::before {
+                    content: attr(data-quality);
+                    position: absolute;
+                    top: 3px;
+                    right: 0;
+                    z-index: 1;
+                    padding: 1px 2px;
+                    background: var(--neoplayer-accent);
+                    border: 1px solid #101010;
+                    color: #101010;
+                    font:
+                        900 9px / 10px system-ui,
+                        sans-serif;
+                    pointer-events: none;
+                }
                 .neoplayer-slider-top,
                 .neoplayer-slider-bottom {
                     transition: transform 190ms cubic-bezier(0.2, 0.9, 0.25, 1.25);
@@ -716,6 +731,10 @@
                     }
                 }
 
+                &:has(> .neoplayer-quality-page:not([hidden])) > :not(.neoplayer-quality-page) {
+                    display: none;
+                }
+
                 &.neoplayer-setting-box-open {
                     transform: none;
                     transition-timing-function: ease-out, cubic-bezier(0.2, 0.9, 0.25, 1.18), linear;
@@ -760,6 +779,50 @@
                 &:hover span {
                     background: var(--neoplayer-accent);
                     color: #191919;
+                }
+            }
+
+            .neoplayer-quality-choice {
+                &:disabled {
+                    cursor: default;
+                    background: transparent;
+                }
+                strong {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    margin-left: 12px;
+                }
+                &:enabled strong {
+                    color: var(--neoplayer-accent);
+                    &::after {
+                        content: "  ›";
+                        font-size: 18px;
+                    }
+                }
+            }
+            .neoplayer-quality-page {
+                animation: neoplayer-quality-enter 150ms ease-out;
+                .neoplayer-quality-back {
+                    position: sticky;
+                    top: 0;
+                    z-index: 1;
+                    background: var(--neoplayer-surface);
+                    border-bottom: 1px solid #ffffff26;
+                    color: var(--neoplayer-accent);
+                }
+                button {
+                    text-align: left;
+                    overflow-wrap: anywhere;
+                    min-height: 38px;
+                    &[aria-pressed="true"] {
+                        color: var(--neoplayer-accent);
+                        background: #ffffff0f;
+                        box-shadow: inset 3px 0 var(--neoplayer-accent);
+                        &::after {
+                            content: "✓";
+                        }
+                    }
                 }
             }
 
@@ -1373,8 +1436,19 @@
     pointer-events: none;
 }
 
+@keyframes neoplayer-quality-enter {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .neoplayer .neoplayer-controller .neoplayer-setting :is(.neoplayer-setting-box, .neoplayer-slider-top, .neoplayer-slider-bottom) {
+    .neoplayer .neoplayer-controller .neoplayer-setting :is(.neoplayer-setting-box, .neoplayer-slider-top, .neoplayer-slider-bottom, .neoplayer-quality-page) {
         transition: none !important;
         animation: none !important;
     }

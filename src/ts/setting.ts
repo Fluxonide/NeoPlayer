@@ -1,8 +1,20 @@
 import utils from './utils';
 import { NeoPlayerInstance } from './types';
 
+interface HlsQuality {
+    levels?: { height?: number; bitrate?: number }[];
+    autoLevelEnabled: boolean;
+    currentLevel: number;
+    nextLevel: number;
+    manualLevel?: number;
+}
+
 class Setting {
     private player: NeoPlayerInstance;
+    private readonly qualityChoice: HTMLButtonElement;
+    private readonly qualityPage: HTMLElement;
+    private qualityScroll = 0;
+    private pageAnimation?: Animation;
     loop: boolean;
     showDanmaku: number;
     unlimitDanmaku: number;
@@ -11,6 +23,20 @@ class Setting {
 
     constructor(player: NeoPlayerInstance) {
         this.player = player;
+        const box = player.template.settingBox;
+        this.qualityChoice = box.querySelector('.neoplayer-quality-choice')!;
+        this.qualityPage = box.querySelector('.neoplayer-quality-page')!;
+        this.qualityChoice.addEventListener('click', () => this.openQuality());
+        this.qualityPage.querySelector('button')!.addEventListener('click', () => this.backToSettings());
+        box.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            event.preventDefault();
+            if (!this.qualityPage.hidden) this.backToSettings();
+            else this.hide();
+        });
+        player.template.videoWrap.addEventListener('resize', () => this.updateQuality(), true);
+        player.on('quality_end', () => this.updateQuality());
+        player.on('emptied', () => this.updateQuality());
         this.loop = false;
         this.showDanmaku = 0;
         this.unlimitDanmaku = 0;
@@ -65,10 +91,91 @@ class Setting {
         this.player.on('loadedmetadata', () => this.updateMediaInfo());
     }
 
+    private qualityOptions() {
+        const { options, qualityIndex, plugins } = this.player;
+        const sources = options.video.quality;
+        if (sources && sources.length > 1) {
+            return sources.map(({ name }, index) => ({
+                label: name,
+                active: index === qualityIndex,
+                select: () => this.player.switchQuality(index),
+            }));
+        }
+        const hls = plugins.hls as HlsQuality | undefined;
+        if (!hls?.levels || hls.levels.length < 2) return [];
+        const selected = hls.autoLevelEnabled ? -1 : (hls.manualLevel ?? hls.currentLevel);
+        const levels = hls.levels
+            .map((level, index) => ({
+                index,
+                height: level.height || 0,
+                label: level.height ? `${level.height}p` : level.bitrate ? `${Math.round(level.bitrate / 1000)} kbps` : `Level ${index + 1}`,
+            }))
+            .sort((a, b) => b.height - a.height);
+        return [{ index: -1, label: 'Auto' }, ...levels].map(({ index, label }) => ({
+            label,
+            active: index === selected,
+            select: () => {
+                hls.nextLevel = index;
+            },
+        }));
+    }
+
+    updateQuality(): void {
+        const { video, switchingQuality } = this.player;
+        const choices = this.qualityOptions();
+        const selected = choices.find((choice) => choice.active)?.label;
+        const height = video.videoHeight;
+        const resolution = height ? `${height}p` : '—';
+        const badge = height >= 4320 ? '8K' : height >= 2160 ? '4K' : height >= 720 ? 'HD' : '';
+        this.player.template.settingButton.dataset.quality = badge;
+        this.qualityChoice.disabled = !choices.length || switchingQuality;
+        this.qualityChoice.title = height ? `${video.videoWidth} × ${height}` : '';
+        this.qualityChoice.querySelector('strong')!.textContent = selected === 'Auto' && height ? `Auto (${resolution})` : selected || resolution;
+    }
+
+    private openQuality(): void {
+        const box = this.player.template.settingBox;
+        const list = this.qualityPage.querySelector('.neoplayer-quality-options')!;
+        list.replaceChildren();
+        for (const choice of this.qualityOptions()) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'neoplayer-setting-row';
+            button.setAttribute('aria-pressed', String(choice.active));
+            button.textContent = choice.label;
+            button.addEventListener('click', () => {
+                if (!choice.active) choice.select();
+                this.backToSettings();
+            });
+            list.append(button);
+        }
+        this.qualityScroll = box.scrollTop;
+        this.setQualityPage(true);
+        box.scrollTop = 0;
+        this.qualityPage.querySelector('button')!.focus({ preventScroll: true });
+    }
+
+    private setQualityPage(open: boolean): void {
+        const box = this.player.template.settingBox;
+        const from = box.offsetHeight;
+        this.pageAnimation?.cancel();
+        this.qualityPage.hidden = !open;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const to = box.offsetHeight;
+        this.pageAnimation = box.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 170, easing: 'cubic-bezier(.2,.8,.25,1)' });
+    }
+
+    private backToSettings(): void {
+        this.setQualityPage(false);
+        this.updateQuality();
+        this.player.template.settingBox.scrollTop = this.qualityScroll;
+        this.qualityChoice.focus({ preventScroll: true });
+    }
+
     private updateMediaInfo(): void {
         const { video, template, options } = this.player;
         const box = template.settingBox;
-        box.querySelector('.neoplayer-resolution')!.textContent = video.videoWidth ? `${video.videoWidth} × ${video.videoHeight}` : '—';
+        this.updateQuality();
         const format = box.querySelector('.neoplayer-format')!;
         const ext = options.video.url?.split(/[?#]/)[0].match(/\.(mp4|webm|m3u8|mpd|ogg|mov|flv|mkv)$/i)?.[1];
         const type = options.video.type;
@@ -276,6 +383,7 @@ class Setting {
     // -----------------------------------------------------------------------
 
     hide(): void {
+        this.pageAnimation?.cancel();
         this.player.template.settingBox.classList.remove('neoplayer-setting-box-open');
         this.player.template.mask.classList.remove('neoplayer-mask-show');
         this.player.template.speedIndicator?.setAttribute('aria-expanded', 'false');
@@ -300,6 +408,8 @@ class Setting {
         if (this.player.template.subtitlesBox?.classList.contains('neoplayer-subtitles-box-open')) this.player.subtitles?.hide();
         if (this.player.template.controller.classList.contains('neoplayer-controller-comment')) this.player.comment?.hide();
         const { settingBox, speedIndicator, settingButton } = this.player.template;
+        this.pageAnimation?.cancel();
+        this.qualityPage.hidden = true;
         settingBox.classList.toggle('neoplayer-speed-only', speedOnly);
         if (!speedOnly) this.updateMediaInfo();
         settingBox.scrollTop = 0;

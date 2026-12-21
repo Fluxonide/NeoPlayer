@@ -268,7 +268,11 @@ export function tplPlayer(data: PlayerTplData): string {
                     <div class="neoplayer-setting-speed-list">${speedMenuItems}</div>
                 </div>
                 <details class="neoplayer-chapters" hidden><summary>Chapters</summary><div></div></details>
-                <div class="neoplayer-setting-row"><span>Resolution</span><strong class="neoplayer-resolution"></strong></div>
+                <button type="button" class="neoplayer-setting-row neoplayer-quality-choice" disabled>Quality<strong></strong></button>
+                <div class="neoplayer-quality-page" hidden>
+                    <button type="button" class="neoplayer-setting-row neoplayer-quality-back" aria-label="Back to settings">‹ Back to settings</button>
+                    <div class="neoplayer-quality-options"></div>
+                </div>
                 <div class="neoplayer-setting-row" hidden><span>Type</span><strong class="neoplayer-format"></strong></div>
                 <button type="button" class="neoplayer-setting-row neoplayer-pip" hidden>Picture in picture<span>Open</span></button>
                 <button type="button" class="neoplayer-setting-row neoplayer-setting-loop">${escText(tran('loop'))}<span></span></button>

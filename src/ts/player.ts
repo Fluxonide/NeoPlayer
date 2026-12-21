@@ -683,7 +683,7 @@ class NeoPlayer {
         this.qualityIndex = idx;
         this.switchingQuality = true;
         this.quality = this.options.video.quality![idx];
-        this.template.qualityButton.innerHTML = this.quality.name;
+        this.template.qualityButton.textContent = this.quality.name;
 
         const paused = this.video.paused;
         this.video.pause();
@@ -708,8 +708,8 @@ class NeoPlayer {
         this.notice(`${this.tran('switching-quality').replace('%q', this.quality.name)}`, -1, undefined, 'switch-quality');
         this.events.trigger('quality_start', this.quality);
 
-        this.on('canplay', () => {
-            if (this.prevVideo) {
+        videoEle.addEventListener('canplay', () => {
+            if (this.video === videoEle && this.prevVideo) {
                 if (this.video.currentTime !== this.prevVideo.currentTime) {
                     this.seek(this.prevVideo.currentTime, true);
                     return;
@@ -724,16 +724,18 @@ class NeoPlayer {
             }
         });
 
-        this.on('error', () => {
-            if (!this.video.error || !this.prevVideo) return;
+        videoEle.addEventListener('error', () => {
+            if (this.video !== videoEle || !this.video.error || !this.prevVideo) return;
             this.template.videoWrap.removeChild(this.video);
             this.video = this.prevVideo;
             if (!paused) this.video.play();
             this.qualityIndex = this.prevIndex;
             this.quality = this.options.video.quality![this.qualityIndex];
+            this.template.qualityButton.textContent = this.quality.name;
             this.controller.setPreviewSource(this.quality.url, this.quality.type ?? this.options.video.type ?? 'auto');
             this.prevVideo = null;
             this.switchingQuality = false;
+            this.setting.updateQuality();
         });
     }
 
