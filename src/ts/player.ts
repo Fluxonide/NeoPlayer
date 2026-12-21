@@ -451,10 +451,6 @@ class NeoPlayer {
             }
         }
 
-        if (this.type === 'hls' && (video.canPlayType('application/x-mpegURL') || video.canPlayType('application/vnd.apple.mpegURL'))) {
-            this.type = 'normal';
-        }
-
         type FlvLib = { isSupported(): boolean; createPlayer(ds: unknown, cfg: unknown): { attachMediaElement(v: HTMLVideoElement): void; load(): void; unload(): void; detachMediaElement(): void; destroy(): void } };
         type DashLib = { MediaPlayer(): { create(): { initialize(v: HTMLVideoElement, src: string, autoplay: boolean, startTime: number): void; updateSettings(o: unknown): void }; reset(): void } };
         type WTLib = {
@@ -463,6 +459,11 @@ class NeoPlayer {
         };
 
         const win = window as typeof window & { Hls?: HlsLib; flvjs?: FlvLib; dashjs?: DashLib; WebTorrent?: WTLib };
+
+        // Prefer hls.js for selectable levels when the host provides it.
+        if (this.type === 'hls' && !win.Hls?.isSupported() && (video.canPlayType('application/x-mpegURL') || video.canPlayType('application/vnd.apple.mpegURL'))) {
+            this.type = 'normal';
+        }
 
         switch (this.type) {
             case 'hls':
