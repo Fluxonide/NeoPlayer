@@ -14,6 +14,7 @@ class HotKey {
     private help?: HTMLDialogElement;
     private holdTimer?: number;
     private previousRate?: number;
+    private pauseAfterBoost = false;
     private frameDuration = 1 / 30;
     private frameRequest?: { video: HTMLVideoElement; id: number };
     private videoNames = new WeakMap<HTMLVideoElement, string>();
@@ -45,9 +46,12 @@ class HotKey {
         window.clearTimeout(this.holdTimer);
         this.holdTimer = undefined;
         const rate = this.previousRate;
+        const shouldPause = this.pauseAfterBoost;
+        this.pauseAfterBoost = false;
         this.player.container.classList.remove('neoplayer-boosting');
         this.previousRate = undefined;
         if (rate !== undefined && this.player._savedPlaybackRate === 2) this.player.speed(rate, false);
+        if (shouldPause && !this.player.video.paused) this.player.pause();
     };
 
     private releaseSpace = (event: KeyboardEvent): void => {
@@ -233,7 +237,11 @@ class HotKey {
         if (target instanceof Element) {
             if (target.closest('input, textarea, select, [role="textbox"], [role="slider"], [role="combobox"]')) return;
             if (!inside && target.closest('.neoplayer, button, a[href], summary, [role="button"]')) return;
-            if (e.key === ' ' && target.closest('button, a[href], summary, [role="button"]')) return;
+            if (e.key === ' ') {
+                const control = target.closest('button, a[href], summary, [role="button"]');
+                const { playButton, mobilePlayButton } = this.player.template;
+                if (control && control !== playButton && control !== mobilePlayButton) return;
+            }
         }
 
         if (e.key === '?') {
@@ -280,13 +288,16 @@ class HotKey {
                 break;
             case ' ':
                 if (e.repeat || this.holdTimer !== undefined) break;
-                if (player.paused || player.options.live) {
+                if (player.options.live) {
                     player.toggle();
                 } else {
                     this.holdTimer = window.setTimeout(() => {
+                        this.pauseAfterBoost = player.paused;
                         this.previousRate = player.video.playbackRate;
                         player.container.classList.add('neoplayer-boosting');
+                        player.controller.hide();
                         player.speed(2, false);
+                        if (this.pauseAfterBoost) player.play();
                     }, 350);
                 }
                 break;
