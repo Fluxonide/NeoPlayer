@@ -697,7 +697,6 @@ class NeoPlayer {
         this.qualityIndex = idx;
         this.switchingQuality = true;
         this.quality = choice;
-        this.template.qualityButton.textContent = this.quality.name;
 
         const paused = this.video.paused;
         this.video.pause();
@@ -746,7 +745,6 @@ class NeoPlayer {
             if (!paused) this.video.play();
             this.qualityIndex = this.prevIndex;
             this.quality = this.options.video.quality![this.qualityIndex];
-            this.template.qualityButton.textContent = this.quality.name;
             this.controller.setPreviewSource(this.quality.url, this.quality.type ?? this.options.video.type ?? 'auto');
             this.prevVideo = null;
             this.switchingQuality = false;

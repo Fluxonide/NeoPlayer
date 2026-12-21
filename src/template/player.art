@@ -122,18 +122,6 @@
                 </div>
             </div>
         </div>
-        {{ if options.video.quality }}
-        <div class="neoplayer-quality">
-            <button class="neoplayer-icon neoplayer-quality-icon">{{ options.video.quality[options.video.defaultQuality].name }}</button>
-            <div class="neoplayer-quality-mask">
-                <div class="neoplayer-quality-list">
-                {{ each options.video.quality }}
-                    <div class="neoplayer-quality-item" data-index="{{ $index }}">{{ $value.name }}</div>
-                {{ /each }}
-                </div>
-            </div>
-        </div>
-        {{ /if }}
         {{ if options.screenshot }}
         <div class="neoplayer-icon neoplayer-camera-icon" data-balloon="{{ tran('screenshot') }}" data-balloon-pos="up">
             <span class="neoplayer-icon-content">{{@ icons.camera }}</span>

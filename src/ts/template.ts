@@ -84,8 +84,6 @@ class Template {
     menuItem!: NodeListOf<HTMLElement>;
 
     // Quality
-    qualityList!: HTMLElement;
-    qualityButton!: HTMLElement;
 
     // Media buttons
     camareButton!: HTMLElement;
@@ -210,7 +208,6 @@ class Template {
         this.webFullButton = q('.neoplayer-full-in-icon');
         this.menu = q('.neoplayer-menu');
         this.menuItem = this.container.querySelectorAll<HTMLElement>('.neoplayer-menu-item');
-        this.qualityList = q('.neoplayer-quality-list');
         this.camareButton = q('.neoplayer-camera-icon');
         this.airplayButton = q('.neoplayer-airplay-icon');
         this.chromecastButton = q('.neoplayer-chromecast-icon');
@@ -221,7 +218,6 @@ class Template {
         this.subtitlesItem = this.container.querySelectorAll<HTMLElement>('.neoplayer-subtitles-item');
         this.subtitle = q('.neoplayer-subtitle');
         this.subtrack = q<HTMLTrackElement>('.neoplayer-subtrack');
-        this.qualityButton = q('.neoplayer-quality-icon');
         this.barPreview = q('.neoplayer-bar-preview');
         this.barWrap = q('.neoplayer-bar-wrap');
         this.noticeList = q('.neoplayer-notice-list');

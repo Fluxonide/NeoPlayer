@@ -35,18 +35,6 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const speedMenuItems = speeds.map((v) => `<button type="button" class="neoplayer-setting-speed-item${v === 1 ? ' neoplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`).join('');
 
-    const qualityHtml = options.video.quality
-        ? `
-        <div class="neoplayer-quality">
-            <button class="neoplayer-icon neoplayer-quality-icon">${escText(options.video.quality[options.video.defaultQuality ?? 0].name)}</button>
-            <div class="neoplayer-quality-mask">
-                <div class="neoplayer-quality-list">
-                    ${options.video.quality.map((q, i) => `<div class="neoplayer-quality-item" data-index="${i}">${escText(q.name)}</div>`).join('')}
-                </div>
-            </div>
-        </div>`
-        : '';
-
     const screenshotHtml = options.screenshot
         ? `
         <button type="button" aria-label="${escAttr(tran('screenshot'))}" class="neoplayer-icon neoplayer-camera-icon" data-balloon="${escAttr(tran('screenshot'))}" data-balloon-pos="up">
@@ -234,7 +222,6 @@ export function tplPlayer(data: PlayerTplData): string {
         <div class="neoplayer-speed-wrap">
             <button type="button" aria-expanded="false" class="neoplayer-speed-indicator" aria-label="${escAttr(tran('speed'))}" data-balloon="${escAttr(tran('speed'))}" data-balloon-pos="up">1x</button>
         </div>
-        ${qualityHtml}
         <div class="neoplayer-tools">${screenshotHtml}${airplayHtml}${chromecastHtml}</div>
         <div class="neoplayer-comment">
             <button class="neoplayer-icon neoplayer-comment-icon" data-balloon="${escAttr(tran('send-danmaku'))}" data-balloon-pos="up">

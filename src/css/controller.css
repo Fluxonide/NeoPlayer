@@ -504,17 +504,6 @@
                 height: 26px;
             }
 
-            &.neoplayer-quality-icon {
-                color: var(--neoplayer-icon-color, #fff);
-                width: auto;
-                max-width: 72px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-                line-height: 22px;
-                font-size: 14px;
-            }
-
             &.neoplayer-comment-icon {
                 padding: 10px 9px 9px;
             }
@@ -1092,57 +1081,6 @@
             height: 100%;
         }
 
-        .neoplayer-quality {
-            position: relative;
-            display: inline-block;
-            height: 100%;
-            z-index: 2;
-
-            &:hover {
-                .neoplayer-quality-list {
-                    display: block;
-                }
-
-                .neoplayer-quality-mask {
-                    display: block;
-                }
-            }
-
-            .neoplayer-quality-mask {
-                display: none;
-                position: absolute;
-                bottom: 38px;
-                left: -18px;
-                width: 80px;
-                padding-bottom: 12px;
-            }
-
-            .neoplayer-quality-list {
-                display: none;
-                font-size: 12px;
-                width: 80px;
-                background: var(--neoplayer-surface);
-                border: 1px solid #68665e;
-                box-shadow: 3px 3px 0 #101010;
-                padding: 5px 0;
-                transition: all 0.3s ease-in-out;
-                overflow: hidden;
-                color: #fff;
-                text-align: center;
-            }
-
-            .neoplayer-quality-item {
-                height: 25px;
-                box-sizing: border-box;
-                cursor: pointer;
-                line-height: 25px;
-
-                &:hover {
-                    background-color: rgba(255, 255, 255, 0.1);
-                }
-            }
-        }
-
         .neoplayer-comment {
             display: inline-block;
             height: 100%;
@@ -1329,16 +1267,11 @@
         .neoplayer-icon.neoplayer-volume-icon {
             width: 32px;
         }
-
-        .neoplayer-icon.neoplayer-quality-icon {
-            max-width: 52px;
-            font-size: 12px;
-        }
     }
 }
 
 /* Keep transport controls on the main row when there are no extra tracks or menus. */
-.neoplayer-no-danmaku .neoplayer-controller:not(:has(.neoplayer-quality, .neoplayer-subtitles, .neoplayer-subtitle-btn, .neoplayer-airplay-icon, .neoplayer-chromecast-icon)) {
+.neoplayer-no-danmaku .neoplayer-controller:not(:has(.neoplayer-subtitles, .neoplayer-subtitle-btn, .neoplayer-airplay-icon, .neoplayer-chromecast-icon)) {
     @container (min-width: 540px) {
         .neoplayer-icons .neoplayer-icon.neoplayer-skip {
             display: inline-block;

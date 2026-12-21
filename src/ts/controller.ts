@@ -47,7 +47,6 @@ class Controller {
         this.initThumbnails();
         this.initPlayedBar();
         this.initFullButton();
-        this.initQualityButton();
         this.initScreenshotButton();
 
         // Only init single subtitle button when URL is a string (not array)
@@ -376,17 +375,6 @@ class Controller {
         this.player.template.volumeButtonIcon.addEventListener('click', () => {
             this.player.toggleMute();
         });
-    }
-
-    initQualityButton(): void {
-        if (this.player.options.video.quality) {
-            this.player.template.qualityList.addEventListener('click', (e: MouseEvent) => {
-                const target = e.target as HTMLElement;
-                if (target.classList.contains('neoplayer-quality-item')) {
-                    this.player.switchQuality((target as HTMLElement & { dataset: DOMStringMap }).dataset.index ?? '0');
-                }
-            });
-        }
     }
 
     initScreenshotButton(): void {
