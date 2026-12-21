@@ -95,10 +95,18 @@ const utils = {
 
     storage: {
         set(key: string, value: string | number): void {
-            localStorage.setItem(key, String(value));
+            try {
+                localStorage.setItem(key, String(value));
+            } catch {
+                /* Storage may be blocked or full. */
+            }
         },
         get(key: string): string | null {
-            return localStorage.getItem(key);
+            try {
+                return localStorage.getItem(key);
+            } catch {
+                return null;
+            }
         },
     },
 
