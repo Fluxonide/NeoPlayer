@@ -78,12 +78,6 @@
         .neoplayer-setting-loop {
             display: none;
         }
-
-        &.neoplayer-no-danmaku {
-            .neoplayer-setting {
-                display: none;
-            }
-        }
     }
 
     &.neoplayer-arrow {
