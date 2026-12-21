@@ -527,6 +527,7 @@ class Controller {
     }
 
     setAutoHide(): void {
+        if (this.player.container.classList.contains('neoplayer-boosting')) return;
         this.show();
         clearTimeout(this.autoHideTimer);
         this.autoHideTimer = window.setTimeout(() => {
