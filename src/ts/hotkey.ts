@@ -48,10 +48,10 @@ class HotKey {
         const rate = this.previousRate;
         const shouldPause = this.pauseAfterBoost;
         this.pauseAfterBoost = false;
-        this.player.container.classList.remove('neoplayer-boosting');
         this.previousRate = undefined;
         if (rate !== undefined && this.player._savedPlaybackRate === 2) this.player.speed(rate, false);
         if (shouldPause && !this.player.video.paused) this.player.pause();
+        this.player.container.classList.remove('neoplayer-boosting');
     };
 
     private releaseSpace = (event: KeyboardEvent): void => {
@@ -295,6 +295,7 @@ class HotKey {
                         this.pauseAfterBoost = player.paused;
                         this.previousRate = player.video.playbackRate;
                         player.container.classList.add('neoplayer-boosting');
+                        player.template.bezel.getAnimations().forEach((animation) => animation.cancel());
                         player.controller.hide();
                         player.speed(2, false);
                         if (this.pauseAfterBoost) player.play();

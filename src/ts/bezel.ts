@@ -69,6 +69,7 @@ class Bezel {
     }
 
     switch(icon: string): void {
+        if (this.container.closest('.neoplayer-boosting')) return;
         // Keep the current opacity when play and pause alternate mid-fade.
         const opacity = Number(getComputedStyle(this.container).opacity);
         this.feedback?.cancel();
