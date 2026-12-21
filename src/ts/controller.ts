@@ -224,15 +224,13 @@ class Controller {
             const time = this.player.video.duration * (tx / this.player.template.playedBarWrap.offsetWidth);
             if (utils.isMobile) this.thumbnails?.show();
             this.thumbnails?.move(tx);
-            this.player.template.playedBarTime.style.left = `${tx - (time >= 3600 ? 25 : 20)}px`;
-            this.player.template.playedBarTime.innerText = utils.secondToTime(time);
-            this.player.template.playedBarTime.classList.remove('hidden');
-            if (this.autoThumbnails) {
-                const { playedBarTime, playedBarWrap } = this.player.template;
-                const width = playedBarWrap.clientWidth;
-                playedBarTime.style.left = `${Math.max(0, Math.min(width - playedBarTime.offsetWidth, tx - playedBarTime.offsetWidth / 2))}px`;
-                this.autoThumbnails.move(tx, width, time, this.player.video.duration);
-            }
+            const { playedBarTime, playedBarWrap } = this.player.template;
+            const timestamp = utils.secondToTime(time);
+            playedBarTime.textContent = timestamp;
+            playedBarTime.classList.remove('hidden');
+            const width = playedBarWrap.clientWidth;
+            playedBarTime.style.left = `${Math.max(0, Math.min(width - playedBarTime.offsetWidth, tx - playedBarTime.offsetWidth / 2))}px`;
+            this.autoThumbnails?.move(tx, width, time, this.player.video.duration);
         });
 
         this.player.template.playedBarWrap.addEventListener(utils.nameMap.dragEnd, () => {

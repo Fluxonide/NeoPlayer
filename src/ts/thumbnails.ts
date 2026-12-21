@@ -16,7 +16,6 @@ class Thumbnails {
     resize(width: number, height: number, barWrapWidth: number): void {
         this.container.style.width = `${width}px`;
         this.container.style.height = `${height}px`;
-        this.container.style.top = `${-height + 2}px`;
         this.barWidth = barWrapWidth;
     }
 
