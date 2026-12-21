@@ -128,7 +128,7 @@ class Setting {
         const selected = choices.find((choice) => choice.active)?.label;
         const height = video.videoHeight;
         const resolution = height ? `${height}p` : '—';
-        const badge = height >= 4320 ? '8K' : height >= 2160 ? '4K' : height >= 720 ? 'HD' : '';
+        const badge = height >= 4320 ? '8K' : height >= 2160 ? '4K' : height >= 1440 ? 'QHD' : height >= 1080 ? 'FHD' : height >= 720 ? 'HD' : '';
         this.player.template.settingButton.dataset.quality = badge;
         this.qualityChoice.disabled = !choices.length || switchingQuality;
         this.qualityChoice.title = height ? `${video.videoWidth} × ${height}` : '';
