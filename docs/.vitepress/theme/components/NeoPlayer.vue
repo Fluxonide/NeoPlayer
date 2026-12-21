@@ -60,6 +60,13 @@ async function load() {
             url: 'https://cdn.rapidfile.cc/sTb8s6SXKa/BocchiTheRock-OP1-NCBD1080.webm',
             pic: withBase('/neoplayer-demo-poster.jpg'),
             type: 'normal',
+            resumeId: 'docs-bocchi-opening',
+            chapters: [
+                { time: 0, title: 'Opening' },
+                { time: 10, title: 'Meet the band' },
+                { time: 39, title: 'On stage' },
+                { time: 78, title: 'Finale' },
+            ],
         },
     };
     player = new NeoPlayer({ ...defaults, ...props.options, container });

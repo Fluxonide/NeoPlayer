@@ -106,6 +106,8 @@ const player = new NeoPlayer({
 
 Move the pointer over the video to reveal the controls. The skip buttons move 10 seconds at a time. Hover over the speaker to expand the volume slider. The fullscreen controls let you fill the page or enter browser fullscreen.
 
+Select the timestamp to switch between elapsed time and time remaining. A minus sign marks the countdown.
+
 Open **Settings** to check the resolution, view the source type when available, or toggle **Loop**. **Picture in picture** appears in supported browsers. Live streams hide the seek bar and loop option.
 
 ### Playback speed
@@ -113,6 +115,33 @@ Open **Settings** to check the resolution, view the source type when available, 
 Select **1×** in the control bar to open just the speed controls. **Settings** opens the full panel in the same position. Both show the current rate and the same eight presets from 0.25× to 2×, including 1.75×.
 
 Drag the slider or use its **−** and **+** buttons for 0.05× steps. Press **R** to return to normal speed. To change the available range, pass an ascending array such as `playbackSpeed: [0.5, 1, 1.5, 2]`.
+
+While a video is playing, hold **Space** for 350 ms to play at 2×. Release it to restore your speed. A short tap still pauses playback.
+
+### Chapters and resume
+
+Use `video.chapters` to mark chapter start times in seconds. Hover over the timeline to read the title, choose a chapter in **Settings → Chapters**, or press **[** and **]** to navigate.
+
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
+    video: {
+        url: '/movie.mp4',
+        resumeId: 'movie-42',
+        chapters: [
+            { time: 0, title: 'Introduction' },
+            { time: 90, title: 'Main feature' },
+            { time: 540, title: 'Credits' },
+        ],
+    },
+});
+```
+
+Use a unique, non-sensitive `resumeId` to remember a video's position in this browser. NeoPlayer saves every five seconds and on pause, page exit or source changes. Returning to the first five seconds or reaching the final five seconds clears the saved position. Omit the ID if your app manages progress. Live streams skip resume and chapters.
+
+### Frame stepping
+
+Pause and press **,** or **.** to move back or forward one frame. For a known frame rate, set `video.fps` (for example, `25`). Otherwise NeoPlayer estimates the interval from presented frames and falls back to 30 fps until it has a sample. Seeking is time-based, so variable frame rates and browser precision can affect the result.
 
 ### Seek previews
 
@@ -181,17 +210,23 @@ Right-click the player and select **Video info** to open a live diagnostics over
 - **Codecs**: video and audio codecs (`hls.js`, `dash.js`, `flv.js`, or container MIME)
 - **Bitrate & Connection**: stream/decoded bitrate and estimated CDN bandwidth
 - **Time / Duration**, **Buffer health**, **Dropped frames**, **Playback**, **Tracks** (active audio/subtitle), and **Danmaku amount**
-- **`[Copy]` button**: copies the full stats snapshot to the clipboard
+- **Copy button**: copies the full stats snapshot to the clipboard
 
 > If you use a `customType` handler for `hls.js`, assign `player.plugins.hls = hls` inside your handler so NeoPlayer can read live codecs and bandwidth estimates.
 
 ## Keyboard shortcuts
+
+Press **?** or right-click the player and select **Keyboard shortcuts** to see the controls while watching. Both Keyboard shortcuts and Video info open in the top-left of the player. Press **Esc** or select **×** to close the active panel.
 
 Shortcuts are global by default. The demos on this site use focused shortcuts so you can scroll the guide with the arrow keys. Set `globalHotkey: false` to limit them to the focused player.
 
 | Key | Action |
 | --- | --- |
 | `Space` or `K` | Play or pause |
+| Hold `Space` during playback | Temporarily play at 2× |
+| `,` / `.` | Step backward or forward while paused |
+| `[` / `]` | Previous or next chapter |
+| `?` | Toggle the keyboard shortcut guide |
 | `A` / `D` or `←` / `→` | Seek back or forward 5 seconds |
 | `J` / `L` | Seek back or forward 10 seconds |
 | `0`–`9` | Jump to 0%–90% of the video |
