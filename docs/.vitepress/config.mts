@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress';
 
-const base = process.env.DOCS_BASE || (process.env.CF_PAGES ? '/' : '/NeoPlayer/');
+const base = process.env.DOCS_BASE || '/';
 
 export default defineConfig({
     base,
