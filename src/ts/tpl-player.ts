@@ -243,7 +243,7 @@ export function tplPlayer(data: PlayerTplData): string {
         </div>
         ${subtitleHtml}
         <div class="neoplayer-setting">
-            <button class="neoplayer-icon neoplayer-setting-icon" aria-label="${escAttr(tran('setting'))}" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
+            <button type="button" aria-expanded="false" class="neoplayer-icon neoplayer-setting-icon" aria-label="${escAttr(tran('setting'))}" data-balloon="${escAttr(tran('setting'))}" data-balloon-pos="up">
                 <span class="neoplayer-icon-content">${icons.setting}</span>
             </button>
             <div class="neoplayer-setting-box">
