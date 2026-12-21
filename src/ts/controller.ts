@@ -20,6 +20,8 @@ interface AirPlayAvailabilityEvent extends Event {
 class Controller {
     private player: NeoPlayerInstance;
     private autoHideTimer = 0;
+    private currentChapter = -1;
+    private chapters: { time: number; title: string }[] = [];
     private setAutoHideHandler?: () => void;
     private pendingTap?: { offset: number; time: number; timer: number };
     thumbnails?: Thumbnails;
@@ -56,6 +58,8 @@ class Controller {
         }
 
         this.initHighlights();
+        this.player.on('durationchange', () => this.renderChapters());
+        this.player.on('emptied', () => this.renderChapters());
         this.initAirplayButton();
         this.initChromecastButton();
 
@@ -141,6 +145,60 @@ class Controller {
         this.pendingTap = { offset, time: event.timeStamp, timer };
     };
 
+    private renderChapters(): void {
+        const { options, template, video } = this.player;
+        const menu = template.settingBox.querySelector<HTMLDetailsElement>('.neoplayer-chapters')!;
+        const list = menu.querySelector('div')!;
+        list.replaceChildren();
+        template.playedBarWrap.querySelectorAll('.neoplayer-chapter-mark').forEach((mark) => mark.remove());
+        this.chapters = (options.live || !Number.isFinite(video.duration) ? [] : (options.video.chapters ?? [])).filter(({ time, title }) => time >= 0 && time < video.duration && title).sort((a, b) => a.time - b.time);
+        this.currentChapter = -1;
+        menu.hidden = !this.chapters.length;
+        for (const chapter of this.chapters) {
+            if (chapter.time > 0) {
+                const mark = document.createElement('span');
+                mark.className = 'neoplayer-chapter-mark';
+                mark.style.left = `${(chapter.time / video.duration) * 100}%`;
+                template.playedBarWrap.append(mark);
+            }
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'neoplayer-setting-row';
+            button.textContent = chapter.title;
+            const time = document.createElement('strong');
+            time.textContent = utils.secondToTime(chapter.time);
+            button.append(time);
+            button.addEventListener('click', () => {
+                this.player.seek(chapter.time);
+                this.player.setting.hide();
+            });
+            list.append(button);
+        }
+        this.updateCurrentChapter(video.currentTime);
+    }
+
+    private updateCurrentChapter(time: number): void {
+        if (!this.chapters.length) return;
+        const index = this.chapterAt(time);
+        if (this.currentChapter === index) return;
+        const buttons = this.player.template.settingBox.querySelectorAll('.neoplayer-chapters button');
+        buttons[this.currentChapter]?.removeAttribute('aria-current');
+        buttons[index]?.setAttribute('aria-current', 'true');
+        this.currentChapter = index;
+    }
+
+    private chapterAt(time: number): number {
+        const next = this.chapters.findIndex((chapter) => chapter.time > time + 0.001);
+        return (next === -1 ? this.chapters.length : next) - 1;
+    }
+
+    jumpChapter(direction: number): boolean {
+        if (!this.chapters.length) return false;
+        const index = this.chapterAt(this.player.video.currentTime) + direction;
+        if (index < this.chapters.length) this.player.seek(this.chapters[index]?.time ?? 0);
+        return true;
+    }
+
     initHighlights(): void {
         this.player.on('durationchange', () => {
             if (this.player.video.duration !== 1 && this.player.video.duration !== Infinity) {
@@ -187,6 +245,7 @@ class Controller {
     }
 
     updateTime(seconds = this.player.video.currentTime): void {
+        this.updateCurrentChapter(seconds);
         const { ptime } = this.player.template;
         const duration = this.player.video.duration;
         const remaining = ptime.parentElement!.getAttribute('aria-pressed') === 'true' && Number.isFinite(duration);
@@ -244,8 +303,9 @@ class Controller {
             if (utils.isMobile) this.thumbnails?.show();
             this.thumbnails?.move(tx);
             const { playedBarTime, playedBarWrap } = this.player.template;
+            const chapter = this.chapters[this.chapterAt(time)];
             const timestamp = utils.secondToTime(time);
-            playedBarTime.textContent = timestamp;
+            playedBarTime.textContent = chapter ? `${timestamp} · ${chapter.title}` : timestamp;
             playedBarTime.classList.remove('hidden');
             const width = playedBarWrap.clientWidth;
             playedBarTime.style.left = `${Math.max(0, Math.min(width - playedBarTime.offsetWidth, tx - playedBarTime.offsetWidth / 2))}px`;

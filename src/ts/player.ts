@@ -369,7 +369,7 @@ class NeoPlayer {
     /** Switch to a different video source */
     switchVideo(video: VideoOptions, danmakuAPI?: DanmakuOptions): void {
         this.pause();
-        this.options.video = { ...this.options.video, url: video.url, name: video.name, fps: video.fps };
+        this.options.video = { ...this.options.video, url: video.url, name: video.name, chapters: video.chapters, fps: video.fps };
         this.video.poster = video.pic ?? '';
         this.video.src = video.url;
         this.initMSE(this.video, video.type ?? 'auto');

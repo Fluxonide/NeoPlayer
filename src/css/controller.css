@@ -1315,3 +1315,37 @@
         sans-serif;
     pointer-events: none;
 }
+
+.neoplayer-chapter-mark {
+    position: absolute;
+    top: 7px;
+    height: 6px;
+    width: 3px;
+    transform: translateX(-50%);
+    background: #111;
+    box-shadow: 1px 0 #fff9;
+    pointer-events: none;
+}
+.neoplayer-chapters {
+    border-bottom: 1px solid #ffffff26;
+    summary {
+        cursor: pointer;
+        padding: 9px 10px;
+        color: var(--neoplayer-accent);
+    }
+    button {
+        text-align: left;
+        overflow-wrap: anywhere;
+        gap: 10px;
+    }
+    strong {
+        font-variant-numeric: tabular-nums;
+        flex: none;
+    }
+}
+
+.neoplayer .neoplayer-chapters button[aria-current="true"] {
+    box-shadow: inset 3px 0 var(--neoplayer-accent);
+    background: #ffffff10;
+    color: var(--neoplayer-accent);
+}

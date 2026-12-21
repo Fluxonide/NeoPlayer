@@ -244,6 +244,10 @@ class HotKey {
                 player.seek(player.video.currentTime + (key === '.' ? step : -step), true);
                 break;
             }
+            case '[':
+            case ']':
+                if (!player.controller.jumpChapter(key === ']' ? 1 : -1)) return;
+                break;
             case 'k':
                 if (!e.repeat) player.toggle();
                 break;

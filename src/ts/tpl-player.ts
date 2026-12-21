@@ -266,6 +266,7 @@ export function tplPlayer(data: PlayerTplData): string {
                     </div>
                     <div class="neoplayer-setting-speed-list">${speedMenuItems}</div>
                 </div>
+                <details class="neoplayer-chapters" hidden><summary>Chapters</summary><div></div></details>
                 <div class="neoplayer-setting-row"><span>Resolution</span><strong class="neoplayer-resolution"></strong></div>
                 <div class="neoplayer-setting-row" hidden><span>Type</span><strong class="neoplayer-format"></strong></div>
                 <button type="button" class="neoplayer-setting-row neoplayer-pip" hidden>Picture in picture<span>Open</span></button>
