@@ -223,10 +223,10 @@ export function tplPlayer(data: PlayerTplData): string {
                 </div>
             </div>
         </div>
-        <span class="neoplayer-time">
+        <button type="button" class="neoplayer-time" title="Show remaining time" aria-pressed="false">
             <span class="neoplayer-ptime">0:00</span> /
             <span class="neoplayer-dtime">0:00</span>
-        </span>
+        </button>
         ${liveBadge}
     </div>
     <div class="neoplayer-icons neoplayer-icons-right">

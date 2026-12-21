@@ -255,7 +255,7 @@ class NeoPlayer {
 
         this.danmaku?.seek();
         this.bar.set('played', time / this.video.duration, 'width');
-        this.template.ptime.innerHTML = utils.secondToTime(time);
+        this.controller.updateTime(time);
     }
 
     /** Start playback */
@@ -591,7 +591,8 @@ class NeoPlayer {
 
         // Duration
         this.on('durationchange', () => {
-            if (video.duration !== 1 && video.duration !== Infinity) {
+            if (video === this.video && Number.isFinite(video.duration)) {
+                this.controller.updateTime();
                 this.template.dtime.innerHTML = utils.secondToTime(video.duration);
             }
         });
@@ -645,10 +646,7 @@ class NeoPlayer {
         this.on('timeupdate', () => {
             if (!this.moveBar) {
                 this.bar.set('played', this.video.currentTime / this.video.duration, 'width');
-            }
-            const currentTime = utils.secondToTime(this.video.currentTime);
-            if (this.template.ptime.innerHTML !== currentTime) {
-                this.template.ptime.innerHTML = currentTime;
+                this.controller.updateTime();
             }
         });
 

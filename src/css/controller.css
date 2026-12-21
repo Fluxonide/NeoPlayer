@@ -1284,3 +1284,17 @@
         }
     }
 }
+
+.neoplayer-controller .neoplayer-icons button.neoplayer-time {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    &[aria-pressed="false"] .neoplayer-ptime::before {
+        content: "−";
+        visibility: hidden;
+    }
+    &:is(:hover, :focus-visible, [aria-pressed="true"]) .neoplayer-ptime {
+        color: var(--neoplayer-accent);
+    }
+}

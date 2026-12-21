@@ -186,7 +186,26 @@ class Controller {
         }
     }
 
+    updateTime(seconds = this.player.video.currentTime): void {
+        const { ptime } = this.player.template;
+        const duration = this.player.video.duration;
+        const remaining = ptime.parentElement!.getAttribute('aria-pressed') === 'true' && Number.isFinite(duration);
+        const value = remaining ? Math.ceil(Math.max(0, duration - seconds)) : seconds;
+        const hours = Number.isFinite(duration) && duration >= 3600 && value < 3600 ? '0:' : '';
+        const label = (remaining ? '−' : '') + hours + utils.secondToTime(value);
+        if (ptime.textContent !== label) ptime.textContent = label;
+    }
+
     initPlayedBar(): void {
+        const time = this.player.template.ptime.parentElement!;
+        time.addEventListener('click', (event) => {
+            if (event.detail > 0) time.blur();
+            const remaining = time.getAttribute('aria-pressed') !== 'true';
+            time.setAttribute('aria-pressed', String(remaining));
+            time.title = remaining ? 'Show elapsed time' : 'Show remaining time';
+            this.updateTime();
+        });
+
         const getClientX = (e: Event): number => {
             const me = e as MouseEvent & { changedTouches?: TouchList };
             return me.clientX ?? me.changedTouches?.[0]?.clientX ?? 0;
@@ -196,7 +215,7 @@ class Controller {
             let percentage = (getClientX(e) - utils.getBoundingClientRectViewLeft(this.player.template.playedBarWrap)) / this.player.template.playedBarWrap.clientWidth;
             percentage = Math.max(0, Math.min(1, percentage));
             this.player.bar.set('played', percentage, 'width');
-            this.player.template.ptime.innerHTML = utils.secondToTime(percentage * this.player.video.duration);
+            this.updateTime(percentage * this.player.video.duration);
         };
 
         const thumbUp = (e: Event): void => {
