@@ -3,6 +3,7 @@ import type { HlsLib } from './types';
 
 import Bar from './bar';
 import Bezel from './bezel';
+import Resume from './resume';
 import Comment from './comment';
 import ContextMenu from './contextmenu';
 import Controller from './controller';
@@ -56,6 +57,7 @@ class NeoPlayer {
     template: Template;
     bar: Bar;
     bezel: Bezel;
+    private resume: Resume;
     fullScreen: FullScreen;
     controller: Controller;
     danmaku?: Danmaku;
@@ -204,6 +206,8 @@ class NeoPlayer {
 
         this.paused = true;
         this.timer = new Timer(this);
+        this.resume = new Resume(this);
+        this.resume.reset(this.options.video.resumeId);
         this.hotkey = new HotKey(this);
         this.contextmenu = new ContextMenu(this);
 
@@ -369,7 +373,8 @@ class NeoPlayer {
     /** Switch to a different video source */
     switchVideo(video: VideoOptions, danmakuAPI?: DanmakuOptions): void {
         this.pause();
-        this.options.video = { ...this.options.video, url: video.url, name: video.name, chapters: video.chapters, fps: video.fps };
+        this.resume.reset(video.resumeId);
+        this.options.video = { ...this.options.video, url: video.url, name: video.name, chapters: video.chapters, fps: video.fps, resumeId: video.resumeId };
         this.video.poster = video.pic ?? '';
         this.video.src = video.url;
         this.initMSE(this.video, video.type ?? 'auto');
@@ -790,6 +795,7 @@ class NeoPlayer {
         if (this.containerClickFun) this.container.removeEventListener('click', this.containerClickFun, true);
         if (this.visibilityChangeFun) document.removeEventListener('visibilitychange', this.visibilityChangeFun);
         this.fullScreen.destroy();
+        this.resume.destroy();
         this.hotkey.destroy();
         this.contextmenu.destroy();
         this.controller.destroy();

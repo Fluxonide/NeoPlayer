@@ -64,6 +64,8 @@ export interface SubtitleOptions {
 }
 
 export interface VideoOptions {
+    /** Stable, non-sensitive identifier for saving the playback position locally. */
+    resumeId?: string;
     /** Frames per second for paused frame stepping. */
     fps?: number;
     /** Chapter start times in seconds. */
