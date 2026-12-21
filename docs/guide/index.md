@@ -87,7 +87,7 @@ const player = new NeoPlayer({
 
 ### Quality selection
 
-Open **Settings → Quality** to switch between available sources. A checkmark identifies the selected quality. For a single source, the row shows the video height and hovering reveals the full resolution. The Settings icon displays HD, 4K or 8K based on the decoded video height.
+Open **Settings → Quality** to switch between available sources. A checkmark identifies the selected quality. For a single source, the row shows the video height and hovering reveals the full resolution. The Settings icon displays HD (720p), FHD (1080p), QHD (1440p), 4K (2160p) or 8K (4320p) based on the decoded video height. Below 720p, the badge stays hidden.
 
 When hls.js is loaded and supported, NeoPlayer uses it for HLS playback. Streams with multiple levels offer **Auto** and manual choices. Auto shows the current resolution and adapts to the connection. Native HLS playback stays available when hls.js is unavailable.
 
