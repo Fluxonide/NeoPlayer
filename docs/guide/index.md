@@ -124,7 +124,7 @@ Select **1×** in the control bar to open just the speed controls. **Settings** 
 
 Drag the slider or use its **−** and **+** buttons for 0.05× steps. Press **R** to return to normal speed. To change the available range, pass an ascending array such as `playbackSpeed: [0.5, 1, 1.5, 2]`.
 
-While a video is playing, hold **Space** for 350 ms to play at 2×. Release it to restore your speed. A short tap still pauses playback.
+Hold **Space** for 350 ms to play at 2×, even when paused. The bottom controls hide while you hold the key. Release it to restore your previous speed and return to playing or paused. A short tap toggles playback. Live streams only support the toggle.
 
 ### Chapters and resume
 
@@ -232,7 +232,7 @@ Shortcuts are global by default. The demos on this site use focused shortcuts so
 | Key | Action |
 | --- | --- |
 | `Space` or `K` | Play or pause |
-| Hold `Space` during playback | Temporarily play at 2× |
+| Hold `Space` | Temporarily play at 2×, even from pause |
 | `,` / `.` | Step backward or forward while paused |
 | `[` / `]` | Previous or next chapter |
 | `?` | Toggle the keyboard shortcut guide |
