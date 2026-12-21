@@ -11,9 +11,9 @@
 
 ## Introduction
 
-![NeoPlayer showing all four members of Kessoku Band in Bocchi the Rock! with playback controls visible](docs/public/neoplayer-bocchi.png)
+![NeoPlayer showing Kessoku Band from Bocchi the Rock! with pink playback controls, chapter markers and an FHD badge](docs/public/neoplayer-bocchi.png)
 
-_Still from the [Bocchi the Rock! opening](https://v.animethemes.moe/BocchiTheRock-OP1.webm), animated by CloverWorks. Video via AnimeThemes._
+_Still from the [Bocchi the Rock! opening](https://v.animethemes.moe/BocchiTheRock-OP1-NCBD1080.webm), animated by CloverWorks. Video via AnimeThemes._
 
 NeoPlayer is an HTML5 video player with danmaku comments, keyboard shortcuts, and PNG frame capture.
 
