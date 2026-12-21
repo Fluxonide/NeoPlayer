@@ -11,6 +11,7 @@ const seekOffsets = new Map([
 
 class HotKey {
     private player: NeoPlayerInstance;
+    private help?: HTMLDialogElement;
     private holdTimer?: number;
     private previousRate?: number;
     private frameDuration = 1 / 30;
@@ -32,6 +33,8 @@ class HotKey {
             player.on('quality_start', this.cancelSpace);
             player.on('emptied', () => {
                 this.cancelSpace();
+                this.help?.remove();
+                this.help = undefined;
             });
             player.on('loadedmetadata', () => this.measureFrames());
         }
@@ -82,6 +85,51 @@ class HotKey {
     private cancelMeasurement(): void {
         if (this.frameRequest) this.frameRequest.video.cancelVideoFrameCallback(this.frameRequest.id);
         this.frameRequest = undefined;
+    }
+
+    hideHelp(): void {
+        this.help?.close();
+    }
+
+    toggleHelp(): void {
+        if (this.help?.open) {
+            this.help.close();
+            return;
+        }
+        if (!this.help) {
+            const rows = [
+                ['Play or pause', 'Space / K'],
+                ...(!this.player.options.live
+                    ? [
+                          ['Hold for 2×', 'Space'],
+                          ['Frame step (paused)', ', / .'],
+                          ...(this.player.options.video.chapters?.length ? [['Previous / next chapter', '[ / ]']] : []),
+                          ['Seek 5 seconds', '← → / A D'],
+                          ['Seek 10 seconds', 'J / L'],
+                          ['Jump to 0–90%', '0–9'],
+                      ]
+                    : []),
+                ['Adjust volume', '↑ ↓ / E Q'],
+                ['Mute', 'M'],
+                ['Speed ±0.1×', '+ / −'],
+                ['Speed ±0.05×', 'Shift + W / S'],
+                ['Normal speed', 'R'],
+                ['Fullscreen', 'F'],
+                ['Web fullscreen', 'T'],
+                ['Save frame', 'P'],
+                ['Close shortcuts', 'Esc / ?'],
+            ];
+            const dialog = document.createElement('dialog');
+            dialog.className = 'neoplayer-panel neoplayer-shortcuts';
+            dialog.setAttribute('aria-label', 'Keyboard shortcuts');
+            dialog.innerHTML = `<div class="neoplayer-panel-header"><span>Keyboard shortcuts</span><button type="button" class="neoplayer-panel-close" aria-label="Close shortcuts">×</button></div>
+                <dl>${rows.map(([action, keys]) => `<div><dt>${action}</dt><dd><kbd>${keys}</kbd></dd></div>`).join('')}</dl>`;
+            dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+            this.player.container.append(dialog);
+            this.help = dialog;
+        }
+        this.player.infoPanel.hide();
+        this.help.show();
     }
 
     // Remember the filename before an HLS adapter replaces the URL with a blob.
@@ -188,6 +236,12 @@ class HotKey {
             if (e.key === ' ' && target.closest('button, a[href], summary, [role="button"]')) return;
         }
 
+        if (e.key === '?') {
+            e.preventDefault();
+            if (!e.repeat) this.toggleHelp();
+            return;
+        }
+
         const key = e.key.toLowerCase();
         if (e.shiftKey && key !== '+' && key !== 'w' && key !== 's') return;
         const player = this.player;
@@ -269,6 +323,12 @@ class HotKey {
 
     private cancelFullScreen(e: KeyboardEvent): void {
         if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.repeat) return;
+        if (this.help?.open || this.player.infoPanel.visible) {
+            e.preventDefault();
+            this.hideHelp();
+            this.player.infoPanel.hide();
+            return;
+        }
         if (this.player.fullScreen.isFullScreen('web')) {
             e.preventDefault();
             this.player.fullScreen.cancel('web');
@@ -280,6 +340,7 @@ class HotKey {
         this.cancelMeasurement();
         document.removeEventListener('keyup', this.releaseSpace);
         window.removeEventListener('blur', this.cancelSpace);
+        this.help?.remove();
         if (this.player.options.hotkey) {
             document.removeEventListener('keydown', this.doHotKeyHandler);
         }

@@ -88,6 +88,7 @@ class InfoPanel {
     }
 
     show(): void {
+        this.player.hotkey.hideHelp();
         this.update();
         this.player.timer.enable('info');
         this.container.classList.remove('neoplayer-info-panel-hide');

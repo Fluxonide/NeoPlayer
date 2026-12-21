@@ -1,6 +1,6 @@
 /* global NEOPLAYER_VERSION */
 import defaultApiBackend from './api';
-import { NeoPlayerOptions } from './types';
+import { NeoPlayerInstance, NeoPlayerOptions } from './types';
 
 export default function handleOption(options: Partial<NeoPlayerOptions> & { video: NeoPlayerOptions['video'] }): NeoPlayerOptions {
     const defaultOption: NeoPlayerOptions = {
@@ -71,6 +71,15 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
                 player.infoPanel.triggle();
             },
         },
+        ...(merged.hotkey
+            ? [
+                  {
+                      text: 'Keyboard shortcuts',
+                      shortcut: '?',
+                      click: (player: NeoPlayerInstance) => player.hotkey.toggleHelp(),
+                  },
+              ]
+            : []),
         {
             key: 'about-author',
             link: 'https://github.com/Fluxonide',

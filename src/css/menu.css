@@ -23,13 +23,22 @@
             background-color: rgba(255, 255, 255, 0.1);
         }
         a {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
             padding: 6px 10px;
             line-height: 18px;
             color: #eee;
             font-size: 13px;
             white-space: normal;
             overflow-wrap: anywhere;
+            kbd {
+                color: var(--neoplayer-accent);
+                font: 700 13px / 16px monospace;
+                padding: 0 5px;
+                border: 1px solid #68665e;
+            }
             &:hover {
                 text-decoration: none;
             }

@@ -85,6 +85,7 @@ export interface VideoOptions {
 // Context menu
 // ---------------------------------------------------------------------------
 export interface ContextMenuItem {
+    shortcut?: string;
     text?: string;
     key?: string;
     link?: string;

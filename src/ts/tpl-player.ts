@@ -169,7 +169,8 @@ export function tplPlayer(data: PlayerTplData): string {
             const href = item.link ? escAttr(item.link) : 'javascript:void(0);';
             const target = item.link ? ' target="_blank"' : '';
             const label = item.key ? escText(tran(item.key)) : escText(item.text ?? '');
-            return `<div class="neoplayer-menu-item"><a${target} href="${href}">${label}</a></div>`;
+            const shortcut = item.shortcut ? `<kbd>${escText(item.shortcut)}</kbd>` : '';
+            return `<div class="neoplayer-menu-item"><a${target} href="${href}">${label}${shortcut}</a></div>`;
         })
         .join('');
 

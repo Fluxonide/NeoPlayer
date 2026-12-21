@@ -1299,23 +1299,6 @@
     }
 }
 
-.neoplayer-boosting .neoplayer-bezel::after {
-    content: "▶▶  2×";
-    position: absolute;
-    top: 6%;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 6px 12px;
-    background: var(--neoplayer-surface);
-    color: var(--neoplayer-accent);
-    box-shadow: 3px 3px #101010;
-    border: 1px solid currentColor;
-    font:
-        800 14px / 18px system-ui,
-        sans-serif;
-    pointer-events: none;
-}
-
 .neoplayer-chapter-mark {
     position: absolute;
     top: 7px;
@@ -1348,4 +1331,21 @@
     box-shadow: inset 3px 0 var(--neoplayer-accent);
     background: #ffffff10;
     color: var(--neoplayer-accent);
+}
+
+.neoplayer-boosting .neoplayer-bezel::after {
+    content: "▶▶  2×";
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    background: var(--neoplayer-surface);
+    color: var(--neoplayer-accent);
+    box-shadow: 3px 3px #101010;
+    border: 1px solid currentColor;
+    font:
+        800 14px / 18px system-ui,
+        sans-serif;
+    pointer-events: none;
 }
