@@ -91,6 +91,10 @@ Open **Settings → Quality** to switch between available sources. A checkmark i
 
 When hls.js is loaded and supported, NeoPlayer uses it for HLS playback. Streams with multiple levels offer **Auto** and manual choices. Auto shows the current resolution and adapts to the connection. Native HLS playback stays available when hls.js is unavailable.
 
+NeoPlayer remembers your last quality choice across videos and visits on the same site. If you choose **1080p** and the next video only offers **720p** and **480p**, it plays at **720p**. Your **1080p** preference stays saved. If every resolution is higher, the player uses the lowest available. Select **Auto** to return to adaptive HLS playback.
+
+Set `rememberQuality: false` to ignore saved choices and leave them unchanged. For custom labels like **High**, provide a numeric `height` on each source to enable resolution matching.
+
 For separate video files, provide a list of sources and the initial quality index.
 
 ```ts
@@ -178,6 +182,7 @@ Press **D** twice in quick succession to see the accumulated seek time. Seek and
 | `autoThumbnails` | Set to `true` to generate seek previews on demand for direct video and HLS. Defaults to `false`. A supplied `video.thumbnails` sprite takes priority. |
 | `hotkey`        | Enable player keyboard shortcuts                                                |
 | `globalHotkey`  | Listen for keyboard shortcuts even when the player is not focused               |
+| `rememberQuality` | Save and restore quality on this site using local storage. Defaults to `true`. |
 | `screenshot`    | Show the camera button                                                          |
 | `airplay`       | Show AirPlay control when supported                                             |
 | `chromecast`    | Show Chromecast control when supported                                          |
