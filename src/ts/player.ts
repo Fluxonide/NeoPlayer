@@ -15,6 +15,7 @@ import { i18n } from './i18n';
 import Icons from './icons';
 import InfoPanel from './info-panel';
 import handleOption from './options';
+import { preferredQuality, saveQuality } from './quality';
 import Setting from './setting';
 import Subtitle from './subtitle';
 import Subtitles from './subtitles';
@@ -396,11 +397,19 @@ class NeoPlayer {
         }
     }
 
-    private attachHlsCodecListeners(hlsInst: unknown): void {
-        const hls = hlsInst as { on?: (event: string, cb: (e: string, data: unknown) => void) => void };
+    private attachHlsListeners(hlsInst: unknown): void {
+        const hls = hlsInst as { levels?: { height?: number; bitrate?: number }[]; loadLevel: number; on?: (event: string, cb: (e: string, data: unknown) => void) => void };
         if (typeof hls?.on !== 'function') return;
 
         const win = window as typeof window & { Hls?: { Events?: Record<string, string> } };
+        if (this.options.rememberQuality && (this.options.video.quality?.length ?? 0) < 2) {
+            hls.on(win.Hls?.Events?.MANIFEST_PARSED ?? 'hlsManifestParsed', () => {
+                if (this.plugins.hls !== hls || !hls.levels || hls.levels.length < 2) return;
+                const index = preferredQuality(hls.levels);
+                if (index >= 0) hls.loadLevel = index;
+                this.setting.updateQuality();
+            });
+        }
         type CodecTrack = { codec?: string; levelCodec?: string; container?: string };
         type CodecPayload = {
             video?: CodecTrack;
@@ -431,7 +440,7 @@ class NeoPlayer {
             if (typeof this.options.video.customType[type] === 'function') {
                 this.options.video.customType[type](this.video, this);
                 if (this.plugins.hls) {
-                    this.attachHlsCodecListeners(this.plugins.hls);
+                    this.attachHlsListeners(this.plugins.hls);
                 }
             } else {
                 console.error(`Illegal customType: ${type}`);
@@ -487,7 +496,7 @@ class NeoPlayer {
                         };
                         const hls = new win.Hls(Object.assign(defaultHlsConfig, this.options.pluginOptions?.hls ?? {}));
                         this.plugins.hls = hls;
-                        this.attachHlsCodecListeners(hls);
+                        this.attachHlsListeners(hls);
 
                         if (typeof hls.on === 'function') {
                             hls.on(win.Hls.Events?.ERROR ?? 'hlsError', (_event: string, data: { fatal?: boolean; type?: string; details?: string }) => {
@@ -677,12 +686,17 @@ class NeoPlayer {
 
     switchQuality(index: number | string): void {
         const idx = typeof index === 'string' ? parseInt(index, 10) : index;
-        if (this.qualityIndex === idx || this.switchingQuality) return;
+        const choice = this.options.video.quality?.[idx];
+        if (!choice || this.switchingQuality) return;
+        if (this.qualityIndex === idx) {
+            if (this.options.rememberQuality) saveQuality(choice);
+            return;
+        }
 
         this.prevIndex = this.qualityIndex;
         this.qualityIndex = idx;
         this.switchingQuality = true;
-        this.quality = this.options.video.quality![idx];
+        this.quality = choice;
         this.template.qualityButton.textContent = this.quality.name;
 
         const paused = this.video.paused;
@@ -720,6 +734,7 @@ class NeoPlayer {
                 this.prevVideo = null;
                 this.notice(`${this.tran('switched-quality').replace('%q', this.quality!.name)}`, undefined, undefined, 'switch-quality');
                 this.switchingQuality = false;
+                if (this.options.rememberQuality) saveQuality(choice);
                 this.events.trigger('quality_end');
             }
         });

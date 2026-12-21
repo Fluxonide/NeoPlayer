@@ -1,4 +1,5 @@
 /* global NEOPLAYER_VERSION */
+import { preferredQuality } from './quality';
 import defaultApiBackend from './api';
 import { NeoPlayerInstance, NeoPlayerOptions } from './types';
 
@@ -11,6 +12,7 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
         loop: false,
         lang: (navigator.language || ((navigator as Navigator & { browserLanguage?: string }).browserLanguage ?? 'en')).toLowerCase(),
         screenshot: false,
+        rememberQuality: true,
         airplay: true,
         chromecast: false,
         hotkey: true,
@@ -33,7 +35,7 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
         }
     });
 
-    const merged = options as NeoPlayerOptions;
+    const merged = { ...options } as NeoPlayerOptions;
 
     // Video defaults
     if (merged.video) {
@@ -53,7 +55,10 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
         if (!merged.subtitle.color) merged.subtitle.color = '#fff';
     }
 
-    // Quality: set default URL
+    if (merged.rememberQuality && merged.video.quality && merged.video.quality.length > 1) {
+        const index = preferredQuality(merged.video.quality);
+        if (index >= 0) merged.video = { ...merged.video, defaultQuality: index };
+    }
     if (merged.video.quality && merged.video.defaultQuality !== undefined) {
         merged.video.url = merged.video.quality[merged.video.defaultQuality].url;
     }

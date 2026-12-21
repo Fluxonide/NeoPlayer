@@ -42,6 +42,7 @@ export interface DanmakuOptions {
 // Video / Subtitle / Quality types
 // ---------------------------------------------------------------------------
 export interface VideoQualityOption {
+    height?: number;
     name: string;
     url: string;
     type?: string;
@@ -162,6 +163,7 @@ export interface NeoPlayerOptions {
     loop?: boolean;
     lang?: string;
     screenshot?: boolean;
+    rememberQuality?: boolean;
     airplay?: boolean;
     chromecast?: boolean;
     autoThumbnails?: boolean;

@@ -1,3 +1,4 @@
+import { saveQuality } from './quality';
 import utils from './utils';
 import { NeoPlayerInstance } from './types';
 
@@ -115,7 +116,8 @@ class Setting {
             label,
             active: index === selected,
             select: () => {
-                hls.nextLevel = index;
+                if (index !== selected) hls.nextLevel = index;
+                if (options.rememberQuality) saveQuality(index === -1 ? null : hls.levels![index]);
             },
         }));
     }
@@ -144,7 +146,7 @@ class Setting {
             button.setAttribute('aria-pressed', String(choice.active));
             button.textContent = choice.label;
             button.addEventListener('click', () => {
-                if (!choice.active) choice.select();
+                choice.select();
                 this.backToSettings();
             });
             list.append(button);
