@@ -114,6 +114,8 @@ const player = new NeoPlayer({
 
 Move the pointer over the video to reveal the controls. The skip buttons move 10 seconds at a time. Hover over the speaker to expand the volume slider. The fullscreen controls let you fill the page or enter browser fullscreen.
 
+On desktop, the controls hide after three seconds of inactivity, even when paused. Move the mouse over the video to bring them back. They stay visible while you use a menu or scrub the timeline.
+
 Select the timestamp to switch between elapsed time and time remaining. A minus sign marks the countdown.
 
 Open **Settings** to check the resolution, view the source type when available, or toggle **Loop**. **Picture in picture** appears in supported browsers. Live streams hide the seek bar and loop option.
