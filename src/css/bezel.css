@@ -21,9 +21,6 @@
         box-shadow: 3px 3px 0 #101010;
         opacity: 0;
         pointer-events: none;
-        &.neoplayer-bezel-transition {
-            animation: bezel-hide 0.5s linear;
-        }
     }
     .neoplayer-danloading {
         position: absolute;
@@ -73,17 +70,6 @@
                 animation-delay: 0.7s;
             }
         }
-    }
-}
-
-@keyframes bezel-hide {
-    from {
-        opacity: 1;
-        transform: scale(1);
-    }
-    to {
-        opacity: 0;
-        transform: scale(2);
     }
 }
 

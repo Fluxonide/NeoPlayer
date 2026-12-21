@@ -29,10 +29,6 @@ class Bezel {
         this.volumeIcon.className = 'neoplayer-volume-symbol';
         this.volumeOverlay.append(this.volumeLabel, volumeTrack, this.volumeIcon);
         container.after(this.seekOverlay, this.volumeOverlay);
-
-        this.container.addEventListener('animationend', () => {
-            this.container.classList.remove('neoplayer-bezel-transition');
-        });
     }
 
     showSeek(offset: number, time: string, progress: number): void {
@@ -49,7 +45,6 @@ class Bezel {
         this.feedbackLabel.textContent = time;
         this.feedbackFill.style.width = `${progress * 100}%`;
         this.feedbackValue.textContent = delta ?? `${Math.round(progress * 100)}%`;
-        this.container.classList.remove('neoplayer-bezel-transition');
         this.showFeedback(this.seekOverlay);
     }
 
@@ -74,12 +69,12 @@ class Bezel {
     }
 
     switch(icon: string): void {
+        // Keep the current opacity when play and pause alternate mid-fade.
+        const opacity = Number(getComputedStyle(this.container).opacity);
         this.feedback?.cancel();
         this.container.innerHTML = icon;
-        this.container.classList.add('neoplayer-bezel-transition');
-        for (const animation of this.container.getAnimations()) {
-            animation.currentTime = 0;
-        }
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.feedback = this.container.animate([{ opacity: reduced ? 1 : opacity, easing: 'ease-out' }, { opacity: 1, offset: 0.14 }, { opacity: 1, offset: 0.48, easing: 'ease-in-out' }, { opacity: 0 }], reduced ? 320 : 540);
     }
 }
 
