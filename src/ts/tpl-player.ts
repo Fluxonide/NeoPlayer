@@ -293,17 +293,18 @@ export function tplPlayer(data: PlayerTplData): string {
         </div>
     </div>
 </div>
-<div class="neoplayer-info-panel neoplayer-info-panel-hide">
-    <div class="neoplayer-info-panel-actions">
-        <span class="neoplayer-info-panel-copy" title="Copy stats">[Copy]</span>
-        <span class="neoplayer-info-panel-close" title="Close">[x]</span>
+<div class="neoplayer-panel neoplayer-info-panel neoplayer-info-panel-hide" role="dialog" aria-label="${escAttr(tran('video-info'))}">
+    <div class="neoplayer-panel-header">
+        <span>${escText(tran('video-info'))}</span>
+        <button type="button" class="neoplayer-info-panel-copy" title="Copy stats">Copy</button>
+        <button type="button" class="neoplayer-panel-close neoplayer-info-panel-close" aria-label="Close video info">×</button>
     </div>
     <div class="neoplayer-info-panel-item neoplayer-info-panel-item-version">
         <span class="neoplayer-info-panel-item-title">Player version</span>
         <span class="neoplayer-info-panel-item-data"></span>
     </div>
     <div class="neoplayer-info-panel-item neoplayer-info-panel-item-url">
-        <span class="neoplayer-info-panel-item-title">Video url</span>
+        <span class="neoplayer-info-panel-item-title">Video URL</span>
         <span class="neoplayer-info-panel-item-data"></span>
     </div>
     <div class="neoplayer-info-panel-item neoplayer-info-panel-item-resolution">

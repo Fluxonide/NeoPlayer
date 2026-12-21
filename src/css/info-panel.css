@@ -1,54 +1,98 @@
-.neoplayer-info-panel {
+.neoplayer .neoplayer-panel {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    inset: 10px auto auto 10px;
+    z-index: 2;
     width: 430px;
     max-width: calc(100% - 20px);
     max-height: calc(100% - 20px);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
     background: var(--neoplayer-surface);
     border: 1px solid #68665e;
     box-shadow: 3px 3px 0 #101010;
-    padding: 12px 14px;
-    color: #fff;
-    font-size: 12px;
+    color: #fafafa;
+    font:
+        500 13px / 18px system-ui,
+        sans-serif;
     font-variant-numeric: tabular-nums;
     user-select: text;
-    box-sizing: border-box;
 
     &.neoplayer-info-panel-hide {
         display: none;
     }
 
-    .neoplayer-info-panel-actions {
+    .neoplayer-panel-header {
         display: flex;
-        justify-content: flex-end;
-        margin-bottom: 4px;
+        align-items: center;
         gap: 8px;
-    }
-
-    .neoplayer-info-panel-copy,
-    .neoplayer-info-panel-close {
-        cursor: pointer;
-        opacity: 0.75;
-        transition: opacity 0.15s ease;
-
-        &:hover {
-            opacity: 1;
+        position: sticky;
+        top: 0;
+        padding: 4px 6px 4px 12px;
+        background: var(--neoplayer-accent);
+        color: #151515;
+        font-size: 15px;
+        font-weight: 800;
+        span {
+            margin-right: auto;
+        }
+        button {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            border: 0;
+            cursor: pointer;
+            font:
+                700 13px / 32px system-ui,
+                sans-serif;
+            &:is(:hover, :focus-visible) {
+                background: #0002;
+            }
+        }
+        .neoplayer-info-panel-copy {
+            min-width: 56px;
+        }
+        .neoplayer-panel-close {
+            width: 32px;
+            font-size: 23px;
         }
     }
 
-    .neoplayer-info-panel-item {
-        display: grid;
-        grid-template-columns: min(42%, 120px) minmax(0, 1fr);
-        column-gap: 12px;
-        line-height: 18px;
-        overflow-wrap: anywhere;
+    dl,
+    dd {
+        margin: 0;
     }
 
-    .neoplayer-info-panel-item-title {
-        text-align: right;
-        color: rgba(255, 255, 255, 0.7);
+    .neoplayer-info-panel-item,
+    dl > div {
+        display: grid;
+        grid-template-columns: min(40%, 128px) minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        padding: 5px 12px;
+        overflow-wrap: anywhere;
+        border-bottom: 1px solid #ffffff14;
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    .neoplayer-info-panel-item-title,
+    dt {
+        color: #ccc;
+    }
+
+    dl > div {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    kbd {
+        color: var(--neoplayer-accent);
+        font: 700 13px / 18px monospace;
+        white-space: nowrap;
     }
 
     .neoplayer-info-panel-item-url .neoplayer-info-panel-item-data {

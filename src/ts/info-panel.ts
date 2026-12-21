@@ -83,6 +83,10 @@ class InfoPanel {
         });
     }
 
+    get visible(): boolean {
+        return !this.container.classList.contains('neoplayer-info-panel-hide');
+    }
+
     show(): void {
         this.update();
         this.player.timer.enable('info');
@@ -95,7 +99,7 @@ class InfoPanel {
     }
 
     triggle(): void {
-        if (this.container.classList.contains('neoplayer-info-panel-hide')) {
+        if (!this.visible) {
             this.show();
         } else {
             this.hide();
@@ -148,9 +152,9 @@ class InfoPanel {
         const text = lines.join('\n');
 
         const flashCopied = (): void => {
-            this.template.infoPanelCopy.textContent = '[Copied]';
+            this.template.infoPanelCopy.textContent = 'Copied';
             setTimeout(() => {
-                this.template.infoPanelCopy.textContent = '[Copy]';
+                this.template.infoPanelCopy.textContent = 'Copy';
             }, 1500);
         };
 
