@@ -347,6 +347,12 @@ class Controller {
     }
 
     initFullButton(): void {
+        const { browserFullButton, webFullButton } = this.player.template;
+        const label = (button: HTMLElement, key: string) => this.player.template.setButtonLabel(button, this.player.tran(key));
+        this.player.on('fullscreen', () => label(browserFullButton, 'exit-fullscreen'));
+        this.player.on('fullscreen_cancel', () => label(browserFullButton, 'fullscreen'));
+        this.player.on('webfullscreen', () => label(webFullButton, 'exit-web-fullscreen'));
+        this.player.on('webfullscreen_cancel', () => label(webFullButton, 'web-fullscreen'));
         this.player.template.browserFullButton.addEventListener('click', () => {
             this.player.fullScreen.toggle('browser');
         });
