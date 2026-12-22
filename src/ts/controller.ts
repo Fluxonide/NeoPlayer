@@ -287,7 +287,7 @@ class Controller {
             let percentage = (getClientX(e) - utils.getBoundingClientRectViewLeft(this.player.template.playedBarWrap)) / this.player.template.playedBarWrap.clientWidth;
             percentage = Math.max(0, Math.min(1, percentage));
             this.player.bar.set('played', percentage, 'width');
-            this.player.seek(this.player.bar.get('played') * this.player.video.duration);
+            this.player.seek(percentage * this.player.video.duration, true);
             this.player.moveBar = false;
             if (!utils.isMobile) this.setAutoHide();
         };

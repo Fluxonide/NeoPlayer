@@ -1,3 +1,4 @@
+import type Template from './template';
 import utils from './utils';
 
 class Bezel {
@@ -19,7 +20,8 @@ class Bezel {
     private lastSeek = 0;
     private totalOffset = 0;
 
-    constructor(container: HTMLElement, controller: HTMLElement) {
+    constructor(private template: Template) {
+        const { bezel: container, controller } = template;
         this.container = container;
         this.skip.className = 'neoplayer-skip-feedback';
         this.skip.setAttribute('aria-hidden', 'true');
@@ -30,7 +32,7 @@ class Bezel {
         this.skip.append(this.skipRail, badge);
         controller.before(this.skip);
 
-        this.seekOverlay.className = 'neoplayer-seek-overlay';
+        this.seekOverlay.className = 'neoplayer-seek-overlay neoplayer-speed-feedback';
         this.seekOverlay.setAttribute('aria-hidden', 'true');
         const track = document.createElement('span');
         track.className = 'neoplayer-seek-track';
@@ -52,24 +54,24 @@ class Bezel {
         this.totalOffset = repeat ? this.totalOffset + offset : offset;
         this.lastSeek = now;
         const seconds = Math.round(Math.abs(this.totalOffset));
-        this.skipDelta.textContent = seconds ? `${this.totalOffset > 0 ? '+' : '−'}${seconds}s` : '0s';
+        const label = seconds ? `${this.totalOffset > 0 ? '+' : '−'}${seconds}s` : '0s';
+        this.showSeekBadge(label, target, duration);
+    }
+
+    showPosition(target: number, duration: number): void {
+        this.totalOffset = 0;
+        this.showSeekBadge(`${Math.round((target / duration) * 100)}%`, target, duration);
+    }
+
+    private showSeekBadge(label: string, target: number, duration: number): void {
+        this.skipDelta.textContent = label;
         const hours = duration >= 3600 && target < 3600 ? '00:' : '';
         this.skipTime.textContent = `${hours}${utils.secondToTime(target)} / ${utils.secondToTime(duration)}`;
         this.skip.style.setProperty('--seek-position', String(target / duration));
         this.showFeedback(this.skip);
     }
 
-    showPosition(time: string, progress: number): void {
-        this.totalOffset = 0;
-        this.seekOverlay.classList.remove('neoplayer-speed-feedback');
-        this.feedbackLabel.textContent = time;
-        this.feedbackFill.style.width = `${progress * 100}%`;
-        this.feedbackValue.textContent = `${Math.round(progress * 100)}%`;
-        this.showFeedback(this.seekOverlay);
-    }
-
     showSpeed(label: string, rate: number, progress: number): void {
-        this.seekOverlay.classList.add('neoplayer-speed-feedback');
         this.feedbackLabel.textContent = label;
         this.feedbackFill.style.width = `${progress * 100}%`;
         this.feedbackValue.textContent = `${rate}×`;

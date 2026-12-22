@@ -136,7 +136,7 @@ class NeoPlayer {
 
         this.video = this.template.video;
         this.bar = new Bar(this.template);
-        this.bezel = new Bezel(this.template.bezel, this.template.controller);
+        this.bezel = new Bezel(this.template);
         this.fullScreen = new FullScreen(this);
         this.controller = new Controller(this);
 
@@ -236,7 +236,7 @@ class NeoPlayer {
             time = Math.min(time, this.video.duration);
         }
         if (!nonotice && Number.isFinite(this.video.duration) && this.video.duration > 0) {
-            this.bezel.showPosition(utils.secondToTime(time), time / this.video.duration);
+            this.bezel.showPosition(time, this.video.duration);
         }
 
         const wasPaused = this.paused;
