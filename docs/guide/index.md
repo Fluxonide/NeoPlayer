@@ -162,38 +162,85 @@ Set `autoThumbnails: true` to generate frames when the pointer moves over the ti
 const player = new NeoPlayer({
     container: document.getElementById('player')!,
     autoThumbnails: true,
-    screenshot: true,
-    globalHotkey: false,
     video: { url: '/movie.mp4' },
 });
 ```
 
-Press **D** twice in quick succession to see the accumulated seek time. Seek and speed notifications sit above the controls when visible. During playback, keyboard seeking leaves hidden controls hidden.
+Press **0** through **9** to jump to 0% through 90%. The playhead badge shows the percentage, destination time, and total duration together. Clicking or dragging the timeline updates the timestamp without a separate popup.
+
+Press **D** twice in quick succession to see the accumulated seek time. The skip count follows the playhead above the timeline. When the toolbar can’t show both timestamps, the badge includes the new position and total duration. When controls are hidden, a slim timeline shows chapter markers without opening the toolbar.
+
+## Subtitles
+
+Pass `subtitle` to load one or more WebVTT tracks. When multiple tracks are provided, a track selector appears in the control bar.
+
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
+    video: { url: '/movie.mp4' },
+    subtitle: {
+        url: [
+            { subtitle: '/subs-en.vtt', lang: 'en', name: 'English' },
+            { subtitle: '/subs-ja.vtt', lang: 'ja', name: 'Japanese' },
+        ],
+        defaultSubtitle: 'en',
+        fontSize: '20px',
+        bottom: '40px',
+        color: '#fff',
+    },
+});
+```
+
+For a single track, pass a URL string (`url: '/subs.vtt'`). `defaultSubtitle` accepts a matching `lang`, `name`, or zero-based index.
+
+## Highlights and context menu
+
+Use `highlight` to mark key moments on the progress bar and `contextmenu` to add custom items to the right-click menu.
+
+```ts
+const player = new NeoPlayer({
+    container: document.getElementById('player')!,
+    video: { url: '/movie.mp4' },
+    highlight: [
+        { time: 30, text: 'Opening' },
+        { time: 180, text: 'Chorus' },
+    ],
+    contextmenu: [
+        { text: 'Project repo', link: 'https://github.com/Fluxonide/NeoPlayer' },
+        { text: 'Reset speed', shortcut: 'R', click: (p) => p.speed(1) },
+    ],
+});
+```
 
 ## Player options
 
-| Option          | Purpose                                                                         |
-| --------------- | ------------------------------------------------------------------------------- |
-| `container`     | Required HTML element for the player                                            |
-| `video`         | Required media source or quality list                                           |
-| `autoplay`      | Start playback when allowed by the browser                                      |
-| `theme`         | Accent color for icons, bars, sliders, and toggles (e.g. `'#dafa75'`)           |
-| `loop`          | Repeat the current video                                                        |
-| `live`          | Enable live stream UI badge and behavior                                        |
-| `volume`        | Initial volume from `0` to `1`                                                  |
-| `playbackSpeed` | Custom list of speed presets (defaults to `[0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]`) |
-| `autoThumbnails` | Set to `true` to generate seek previews on demand for direct video and HLS. Defaults to `false`. A supplied `video.thumbnails` sprite takes priority. |
-| `hotkey`        | Enable player keyboard shortcuts                                                |
-| `globalHotkey`  | Listen for keyboard shortcuts even when the player is not focused               |
-| `rememberQuality` | Save and restore quality on this site using local storage. Defaults to `true`. |
-| `screenshot`    | Show the camera button                                                          |
-| `airplay`       | Show AirPlay control when supported                                             |
-| `chromecast`    | Show Chromecast control when supported                                          |
-| `lang`          | Interface language (`en`, `zh-cn`, `zh-tw`, `ko`, `de`, `ja`, `ru`)             |
-| `subtitle`      | External subtitle track or list of tracks                                       |
-| `danmaku`       | Timed comment connection                                                        |
-| `contextmenu`   | Additional right-click menu items                                               |
-| `highlight`     | Mark selected moments on the progress bar                                       |
+| Option               | Purpose                                                                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `container`          | Required HTML element for the player                                                                                                         |
+| `video`              | Required media source (`url`, `pic`, `type`, `quality`, `defaultQuality`, `thumbnails`, `chapters`, `resumeId`, `fps`, `name`, `customType`) |
+| `autoplay`           | Start playback when allowed by the browser (`false`)                                                                                         |
+| `theme`              | Accent color for icons, bars, sliders, and toggles (e.g. `'#dafa75'`)                                                                        |
+| `loop`               | Repeat the current video (`false`)                                                                                                           |
+| `live`               | Enable live stream UI badge and behavior (`false`)                                                                                           |
+| `preload`            | Media preload hint: `'none'`, `'metadata'` (default), or `'auto'` (`'none'` for `webtorrent`)                                                |
+| `volume`             | Initial volume from `0` to `1` (`1`)                                                                                                         |
+| `playbackSpeed`      | Custom list of speed presets (`[0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]`)                                                                    |
+| `autoThumbnails`     | Generate seek previews on demand for direct video and HLS (`false`). A supplied `video.thumbnails` sprite takes priority                     |
+| `hotkey`             | Enable player keyboard shortcuts (`true`)                                                                                                    |
+| `globalHotkey`       | Listen for keyboard shortcuts even when the player is not focused (`true`)                                                                   |
+| `rememberQuality`    | Save and restore quality on this site using local storage (`true`)                                                                           |
+| `mutex`              | Pause other NeoPlayer instances on the page when this one starts (`true`)                                                                    |
+| `preventClickToggle` | Disable play/pause toggling when clicking the video surface (`false`)                                                                        |
+| `screenshot`         | Show the camera button (`false`)                                                                                                             |
+| `airplay`            | Show AirPlay control when supported (`true`)                                                                                                 |
+| `chromecast`         | Show Chromecast control when supported (`false`)                                                                                             |
+| `lang`               | Interface language (`en`, `zh-cn`, `zh-tw`, `ko-kr`, `de`, `ja`, `ru`)                                                                       |
+| `subtitle`           | External WebVTT subtitle track or list of tracks                                                                                             |
+| `danmaku`            | Timed comment connection                                                                                                                     |
+| `apiBackend`         | Custom `{ send, read }` backend for danmaku                                                                                                  |
+| `pluginOptions`      | Configuration passed to `hls`, `flv`, `dash`, or `webtorrent`                                                                                |
+| `contextmenu`        | Additional right-click menu items                                                                                                            |
+| `highlight`          | Mark selected moments on the progress bar                                                                                                    |
 
 ## Theming
 
