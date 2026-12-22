@@ -4,10 +4,7 @@ import utils from './utils';
 class Bezel {
     private container: HTMLElement;
 
-    private seekOverlay = document.createElement('span');
-    private feedbackLabel = document.createElement('span');
-    private feedbackFill = document.createElement('span');
-    private feedbackValue = document.createElement('span');
+    private speedBadge = document.createElement('span');
     private volumeOverlay = document.createElement('span');
     private volumeLabel = document.createElement('span');
     private volumeFill = document.createElement('span');
@@ -35,12 +32,8 @@ class Bezel {
         this.skip.append(this.skipRail, this.skipBadge);
         controller.before(this.skip);
 
-        this.seekOverlay.className = 'neoplayer-seek-overlay neoplayer-speed-feedback';
-        this.seekOverlay.setAttribute('aria-hidden', 'true');
-        const track = document.createElement('span');
-        track.className = 'neoplayer-seek-track';
-        track.append(this.feedbackFill);
-        this.seekOverlay.append(this.feedbackLabel, track, this.feedbackValue);
+        this.speedBadge.className = 'neoplayer-speed-feedback';
+        this.speedBadge.setAttribute('aria-hidden', 'true');
         this.volumeOverlay.className = 'neoplayer-volume-overlay';
         this.volumeOverlay.setAttribute('aria-hidden', 'true');
         const volumeTrack = document.createElement('span');
@@ -48,7 +41,7 @@ class Bezel {
         volumeTrack.append(this.volumeFill);
         this.volumeIcon.className = 'neoplayer-volume-symbol';
         this.volumeOverlay.append(this.volumeLabel, volumeTrack, this.volumeIcon);
-        container.after(this.seekOverlay, this.volumeOverlay);
+        container.after(this.speedBadge, this.volumeOverlay);
     }
 
     showSeek(offset: number, target: number, duration: number): void {
@@ -112,11 +105,10 @@ class Bezel {
         this.feedback?.cancel();
     }
 
-    showSpeed(label: string, rate: number, progress: number): void {
-        this.feedbackLabel.textContent = label;
-        this.feedbackFill.style.width = `${progress * 100}%`;
-        this.feedbackValue.textContent = `${rate}×`;
-        this.showFeedback(this.seekOverlay);
+    showSpeed(rate: number): void {
+        if (this.template.container.classList.contains('neoplayer-boosting')) return;
+        this.speedBadge.textContent = `${rate}×`;
+        this.showFeedback(this.speedBadge);
     }
 
     showVolume(level: number, icon: string): void {

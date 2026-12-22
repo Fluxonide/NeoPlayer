@@ -1351,8 +1351,8 @@
     color: var(--neoplayer-accent);
 }
 
-.neoplayer-boosting .neoplayer-bezel::after {
-    content: "▶▶  2×";
+.neoplayer-boosting .neoplayer-bezel::after,
+.neoplayer-speed-feedback {
     position: absolute;
     top: 6%;
     left: 50%;
@@ -1366,6 +1366,30 @@
         800 14px / 18px system-ui,
         sans-serif;
     pointer-events: none;
+}
+
+.neoplayer-boosting .neoplayer-bezel::after {
+    content: "▶▶  2×";
+}
+
+.neoplayer-speed-feedback {
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 18px 48px;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    opacity: 0;
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+        content: "▶▶";
+        font-size: 11px;
+    }
+}
+
+.neoplayer-boosting .neoplayer-speed-feedback {
+    display: none;
 }
 
 @keyframes neoplayer-quality-enter {

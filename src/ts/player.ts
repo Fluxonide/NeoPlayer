@@ -801,7 +801,7 @@ class NeoPlayer {
             this.template.speedIndicator.innerText = `${rate}x`;
         }
         this.setting?.updateSpeedPanelActive(rate);
-        if (showFeedback) this.bezel.showSpeed(this.tran('speed'), rate, this.setting.getSpeedProgress(rate));
+        if (showFeedback) this.bezel.showSpeed(rate);
     }
 
     destroy(): void {
