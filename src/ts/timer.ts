@@ -67,8 +67,8 @@ class Timer {
     private initloadingChecker(): void {
         let lastPlayPos = 0;
         let currentPlayPos = 0;
-        let bufferingDetected = false;
         let lastRecoverTime = 0;
+        let waitingTicks = 0;
 
         const trackPresentedFrames = () => {
             const vid = this.player.video as HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => void };
@@ -85,20 +85,18 @@ class Timer {
             if (this.enableloadingChecker) {
                 currentPlayPos = this.player.video.currentTime;
 
-                if (!bufferingDetected && currentPlayPos === lastPlayPos && !this.player.video.paused) {
-                    this.player.container.classList.add('neoplayer-loading');
-                    bufferingDetected = true;
-                }
+                const video = this.player.video;
+                // A seek moves currentTime before the requested frame is available.
+                // Keep one loading state and let the stream finish its pending request.
+                const waitingForData = video.seeking || video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA;
+                const playing = !video.paused && !this.player.paused && !video.ended;
+                // Ignore brief gaps between frames and buffered seeks.
+                waitingTicks = playing && (video.seeking || currentPlayPos === lastPlayPos) ? waitingTicks + 1 : 0;
+                this.player.container.classList.toggle('neoplayer-loading', waitingTicks >= 2);
 
-                if (bufferingDetected && currentPlayPos > lastPlayPos && !this.player.video.paused) {
-                    this.player.container.classList.remove('neoplayer-loading');
-                    bufferingDetected = false;
-                    this.stalledCount = 0;
-                }
-
-                // Automatic Video Freeze & Stall Recovery Watchdog
-                const isNearEnd = this.player.video.duration && currentPlayPos >= this.player.video.duration - 0.5;
-                if (!document.hidden && !this.player.video.paused && !this.player.paused && !isNearEnd) {
+                // Only attempt decoder recovery when media is already available.
+                const isNearEnd = video.duration && currentPlayPos >= video.duration - 0.5;
+                if (!document.hidden && playing && !waitingForData && !isNearEnd) {
                     const now = Date.now();
                     const vid = this.player.video as HTMLVideoElement & { requestVideoFrameCallback?: unknown };
 
@@ -161,6 +159,7 @@ class Timer {
 
                 lastPlayPos = currentPlayPos;
             } else {
+                waitingTicks = 0;
                 this.lastPresentedFrameTime = Date.now();
                 this.stalledCount = 0;
             }
