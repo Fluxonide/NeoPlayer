@@ -221,7 +221,7 @@ class HotKey {
 
     /** Seek to a percentage of the total duration */
     seekToPercent(percent: number): void {
-        if (this.player.video.duration) {
+        if (!this.player.moveBar && this.player.video.duration) {
             const time = (percent / 100) * this.player.video.duration;
             this.player.seek(time);
         }

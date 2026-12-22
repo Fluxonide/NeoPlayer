@@ -103,6 +103,7 @@ class Controller {
 
     seekBy(offset: number, end = this.player.video.duration): void {
         const { video, bezel } = this.player;
+        if (this.player.moveBar) return;
         if (!Number.isFinite(video.duration) || video.duration <= 0) return;
         const start = video.currentTime;
         const target = Math.max(0, Math.min(start + offset, end, video.duration));
