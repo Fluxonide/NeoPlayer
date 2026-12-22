@@ -64,16 +64,17 @@ Reserve space for the player while the browser loads the video.
 
 ## Video sources
 
-Set `video.url` to the media URL. NeoPlayer detects common streaming formats when `type` is `auto`.
+Set `video.url` to the media URL and optionally `video.pic` for a poster image. NeoPlayer detects common streaming formats when `type` is `auto`.
 
-| Type     | Format                                | Extra library |
-| -------- | ------------------------------------- | ------------- |
-| `normal` | MP4, WebM and browser-supported video | None          |
-| `hls`    | HLS playlists                         | hls.js where native HLS is unavailable        |
-| `dash`   | MPEG-DASH                             | dash.js       |
-| `flv`    | FLV                                   | flv.js        |
+| Type         | Format                                | Extra library                           |
+| ------------ | ------------------------------------- | --------------------------------------- |
+| `normal`     | MP4, WebM and browser-supported video | None                                    |
+| `hls`        | HLS playlists                         | hls.js where native HLS is unavailable  |
+| `dash`       | MPEG-DASH                             | dash.js                                 |
+| `flv`        | FLV                                   | flv.js                                  |
+| `webtorrent` | WebTorrent                            | webtorrent                              |
 
-Load the relevant library before creating the player. You can also supply a custom playback function through `video.customType`.
+Load the relevant library before creating the player. Use `pluginOptions` (`hls`, `flv`, `dash`, `webtorrent`) to pass configuration directly to the underlying library, or supply a custom playback function through `video.customType`.
 
 ```ts
 const player = new NeoPlayer({
