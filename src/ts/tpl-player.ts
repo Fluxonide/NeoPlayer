@@ -35,9 +35,11 @@ export function tplPlayer(data: PlayerTplData): string {
 
     const speedMenuItems = speeds.map((v) => `<button type="button" class="neoplayer-setting-speed-item${v === 1 ? ' neoplayer-setting-speed-item-active' : ''}" data-speed="${v}">${v}x</button>`).join('');
 
+    const shortcut = (key: string) => (options.hotkey ? `aria-keyshortcuts="${key}"` : '');
+
     const screenshotHtml = options.screenshot
         ? `
-        <button type="button" aria-label="${escAttr(tran('screenshot'))}" class="neoplayer-icon neoplayer-camera-icon" data-balloon="${escAttr(tran('screenshot'))}" data-balloon-pos="up">
+        <button type="button" aria-label="${escAttr(tran('screenshot'))}" class="neoplayer-icon neoplayer-camera-icon" ${shortcut('P')} data-balloon="${escAttr(tran('screenshot'))}" data-balloon-pos="up">
             <span class="neoplayer-icon-content">${icons.camera}</span>
         </button>`
         : '';
@@ -166,7 +168,7 @@ export function tplPlayer(data: PlayerTplData): string {
         options.live
             ? ''
             : `
-        <button type="button" class="neoplayer-icon neoplayer-skip" data-seconds="${seconds}"
+        <button type="button" class="neoplayer-icon neoplayer-skip" data-seconds="${seconds}" ${shortcut(seconds < 0 ? 'A' : 'D')}
             aria-label="${seconds < 0 ? 'Back' : 'Forward'} ${Math.abs(seconds)} seconds" data-balloon="${seconds < 0 ? '−' : '+'}${Math.abs(seconds)}s" data-balloon-pos="up">
             <svg class="neoplayer-icon-neobrutalist" viewBox="0 0 28 28" aria-hidden="true" fill="none">
                 <path d="M7 6h11l6 6v6l-6 6H9l-5-5v-6M10 2 6 6l4 4"
@@ -196,12 +198,12 @@ export function tplPlayer(data: PlayerTplData): string {
     ${commentBoxHtml}
     <div class="neoplayer-icons neoplayer-icons-left">
         ${skipButton(-5)}
-        <button type="button" class="neoplayer-icon neoplayer-play-icon" aria-label="Play">
+        <button type="button" class="neoplayer-icon neoplayer-play-icon" ${shortcut('K')} data-balloon="Play" data-balloon-pos="up" aria-label="Play">
             <span class="neoplayer-icon-content">${icons.play}</span>
         </button>
         ${skipButton(5)}
         <div class="neoplayer-volume">
-            <button type="button" class="neoplayer-icon neoplayer-volume-icon" aria-label="Mute">
+            <button type="button" class="neoplayer-icon neoplayer-volume-icon" ${shortcut('M')} data-balloon="Mute" data-balloon-pos="up" aria-label="Mute">
                 <span class="neoplayer-icon-content">${icons.volumeDown}</span>
             </button>
             <div class="neoplayer-volume-bar-wrap" data-balloon-pos="up">
@@ -267,10 +269,10 @@ export function tplPlayer(data: PlayerTplData): string {
             </div>
         </div>
         <div class="neoplayer-full">
-            <button class="neoplayer-icon neoplayer-full-in-icon" aria-label="${escAttr(tran('web-fullscreen'))}" data-balloon="${escAttr(tran('web-fullscreen'))}" data-balloon-pos="up">
+            <button class="neoplayer-icon neoplayer-full-in-icon" ${shortcut('T')} aria-label="${escAttr(tran('web-fullscreen'))}" data-balloon="${escAttr(tran('web-fullscreen'))}" data-balloon-pos="up">
                 <span class="neoplayer-icon-content">${icons.fullWeb}</span>
             </button>
-            <button class="neoplayer-icon neoplayer-full-icon" aria-label="${escAttr(tran('fullscreen'))}" data-balloon="${escAttr(tran('fullscreen'))}" data-balloon-pos="up">
+            <button class="neoplayer-icon neoplayer-full-icon" ${shortcut('F')} aria-label="${escAttr(tran('fullscreen'))}" data-balloon="${escAttr(tran('fullscreen'))}" data-balloon-pos="up">
                 <span class="neoplayer-icon-content">${icons.full}</span>
             </button>
         </div>

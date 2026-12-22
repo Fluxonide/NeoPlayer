@@ -1205,12 +1205,6 @@
         display: none;
     }
 
-    .neoplayer-full-icon[data-balloon]::after {
-        left: auto;
-        right: 0;
-        transform: none;
-    }
-
     @container (max-width: 780px) {
         .neoplayer-volume .neoplayer-volume-bar-wrap {
             position: absolute;
