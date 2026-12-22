@@ -60,6 +60,7 @@ class Bezel {
     }
 
     private showSeekBadge(label: string, target: number, duration: number, kind: 'relative' | 'absolute'): void {
+        this.skip.setAttribute('data-active', '');
         this.skipBadge.dataset.kind = kind;
         this.skipDelta.textContent = label;
         const hours = duration >= 3600 && target < 3600 ? '00:' : '';
@@ -98,6 +99,7 @@ class Bezel {
         this.previewObserver?.disconnect();
         this.skipAnimation?.cancel();
         this.skipAnimation = undefined;
+        this.skip.removeAttribute('data-active');
         this.template.playedBarWrap.classList.remove('neoplayer-preview-covered');
         this.totalOffset = 0;
     }

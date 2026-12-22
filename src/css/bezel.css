@@ -142,6 +142,11 @@
     container-type: inline-size;
 }
 
+/* Switch timelines in the same frame while the badge is visible. */
+.neoplayer-skip-feedback[data-active] + .neoplayer-controller {
+    transition-duration: 0s;
+}
+
 .neoplayer-skip-rail {
     display: none;
 }
