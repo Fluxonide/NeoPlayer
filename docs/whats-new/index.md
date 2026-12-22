@@ -1,0 +1,132 @@
+---
+title: What’s new
+pageClass: release-notes
+---
+
+# What’s new
+
+<nav class="release-links" aria-label="Latest releases">
+  <a href="#stable">Latest stable <strong>1.4.0</strong></a>
+  <a href="#preview">Latest preview <strong>1.4.1-rc.1</strong></a>
+</nav>
+
+## 1.4.1-rc.1 · Preview {#preview}
+
+Try the [live demo](/#live-demo) or install the release candidate.
+
+```bash
+npm install neoplayer@1.4.1-rc.1
+```
+
+### Shortcut hints and five-second skips
+
+Hover over a control to see its keyboard shortcut. The speaker shows **Mute** and **M** until you mute the video, then changes to **Unmute**.
+
+![NeoPlayer with the Mute tooltip and M key above the speaker button](./shortcuts.webp)
+
+The skip buttons now jump five seconds, just like the arrow keys. Use **J** and **L** for ten-second jumps. [See all keyboard shortcuts](/guide/#keyboard-shortcuts).
+
+### Timeline feedback
+
+Press **3** to jump to 30%. The badge shows the destination and total duration. If a thumbnail and the badge overlap, the most recent action takes priority.
+
+![The 30% badge shows 00:26 of 01:29 above the timeline with chapter markers visible](./timeline.webp)
+
+### Playback speed
+
+The speed badge appears at the top of the video, even when the controls are hidden. It updates as you drag the slider or use the keyboard.
+
+![Compact 1.25× speed badge at the top of the video](./speed.webp)
+
+## 1.4.0 · Stable {#stable}
+
+### Quality and chapters in Settings
+
+Choose a [quality level](/guide/#quality-selection) under Settings. NeoPlayer remembers your preference across videos on the same site. Expand **Chapters** to jump to a section.
+
+![NeoPlayer Settings with playback speed presets, Chapters, and the 1080p quality row](./settings.webp)
+
+### Resume and temporary 2× playback
+
+- **[Resume playback](/guide/#chapters-and-resume).** Set a unique `video.resumeId` to restore the last playback position.
+- **[Temporary 2× playback](/guide/#playback-speed).** Hold Space to speed up, even while paused. Release it to restore your previous speed and playback state.
+
+::: details 1.4.0 release candidates · 4 builds
+
+- **1.4.0-rc.1** introduced the floating control bar, skip buttons and a compact speed menu with a 1.75× preset.
+- **1.4.0-rc.2** added `video.name` for screenshot filenames and showed the destination when seeking.
+- **1.4.0-rc.3** added chapters, playback resume, frame stepping, temporary 2× playback and the keyboard shortcut panel.
+- **1.4.0-rc.4** added remembered quality, FHD and QHD badges, and temporary 2× playback from pause. Idle controls began hiding on paused videos.
+
+![Keyboard shortcut panel in NeoPlayer 1.4.0-rc.3](./1.4.0-rc.3.webp)
+
+:::
+
+## 1.3.0 · Seek previews {#v1-3-0}
+
+Hover over the timeline to see the frame at that point before you jump. Set `autoThumbnails: true` to generate [seek previews](/guide/#seek-previews) from the video or HLS stream.
+
+![NeoPlayer 1.3.0 showing a thumbnail at 00:24 while playback stays at 00:38](./1.3.0.webp)
+
+::: details 1.3.0 release candidates · 4 builds
+
+- **1.3.0-rc.1** added on-screen feedback for seeking and volume changes. The speed control moved to the right.
+- **1.3.0-rc.2** introduced a speed indicator over the video and arranged playback statistics in a grid.
+- **1.3.0-rc.3** added automatic thumbnail generation and kept the context menu inside the player.
+- **1.3.0-rc.4** updated the keyboard shortcut reference.
+
+![The original speed indicator showing 1.25× in NeoPlayer 1.3.0-rc.2](./1.3.0-rc.2.webp)
+
+:::
+
+## 1.2.0 · Theme colors {#v1-2-0}
+
+Set `--neoplayer-theme` on the player to change the accent color across the timeline, icons and notifications. The example below uses sky blue.
+
+![NeoPlayer 1.2.0 with sky-blue controls and the Speed and Loop settings open](./1.2.0.webp)
+
+**Upgrading from 1.1?** Update custom CSS selectors that start with `.dplayer-` to use `.neoplayer-`.
+
+::: details 1.2.0 release candidates · 2 builds
+
+- **1.2.0-rc.1** renamed the CSS class prefix to `.neoplayer-` and added a dark mode to the demo.
+- **1.2.0-rc.2** moved the build to Vite, the docs to VitePress and the styles from Less to CSS. The player switched from Axios to the browser’s Fetch API.
+
+![NeoPlayer 1.2.0-rc.1 with a mint accent on the controls and timeline](./1.2.0-rc.1.webp)
+
+:::
+
+## 1.1.2 · Preview only {#v1-1-2}
+
+The theme changes in these builds shipped in 1.2.0.
+
+::: details 1.1.2 release candidates · 2 builds
+
+- **1.1.2-rc.1** introduced the `--neoplayer-theme` CSS variable and applied the selected accent to player icons.
+- **1.1.2-rc.2** extended the theme color to notification text.
+
+![NeoPlayer 1.1.2-rc.2 with a yellow notification and matching controls](./1.1.2-rc.2.webp)
+
+:::
+
+## 1.1.1 · Codec detection {#v1-1-1}
+
+The [1.1.1 patch](https://github.com/Fluxonide/NeoPlayer/tree/v1.1.1) improved audio and video codec detection for HLS streams. Video Info also began identifying streams played through Media Source Extensions and showing measured throughput instead of browser connection estimates.
+
+## 1.1.0 · Playback statistics {#v1-1-0}
+
+Open **Video Info** from the right-click menu to inspect resolution, dropped frames and buffer health. Use **Copy** to share the details when troubleshooting playback.
+
+![NeoPlayer 1.1.0 showing playback statistics and the Copy action over a concert scene](./1.1.0.webp)
+
+## 1.0.0 · First release {#v1-0-0}
+
+The first release included keyboard playback controls, PNG frame capture and optional scrolling comments. The original toolbar placed the speed selector beside the timestamp.
+
+![NeoPlayer 1.0.0 with the original playback controls and speed selector](./1.0.0.webp)
+
+[Browse releases on GitHub](https://github.com/Fluxonide/NeoPlayer/releases)
+
+---
+
+Screenshots show the [Bocchi the Rock! opening](https://v.animethemes.moe/BocchiTheRock-OP1-NCBD1080.webm), animated by CloverWorks. Video via AnimeThemes.
