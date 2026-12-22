@@ -224,6 +224,7 @@ class HotKey {
         if (!this.player.moveBar && this.player.video.duration) {
             const time = (percent / 100) * this.player.video.duration;
             this.player.seek(time);
+            if (this.player.controller.isShow()) this.player.controller.setAutoHide();
         }
     }
 
