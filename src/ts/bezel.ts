@@ -21,7 +21,10 @@ class Bezel {
     private lastSeek = 0;
     private totalOffset = 0;
 
-    constructor(private template: Template) {
+    constructor(
+        private template: Template,
+        private readonly currentVideo: () => HTMLVideoElement
+    ) {
         const { bezel: container, controller } = template;
         this.container = container;
         this.skip.className = 'neoplayer-skip-feedback';
@@ -60,6 +63,17 @@ class Bezel {
     }
 
     private showSeekBadge(label: string, target: number, duration: number, kind: 'relative' | 'absolute'): void {
+        // Keep the requested position stable for the whole badge animation,
+        // even if the stream starts or stops buffering midway through it.
+        const { buffered } = this.currentVideo();
+        let bufferedTarget = false;
+        for (let i = 0; i < buffered.length; i++) {
+            if (target >= buffered.start(i) && target <= buffered.end(i)) {
+                bufferedTarget = true;
+                break;
+            }
+        }
+        this.skip.toggleAttribute('data-unbuffered', !bufferedTarget);
         this.skip.setAttribute('data-active', '');
         this.skipBadge.dataset.kind = kind;
         this.skipDelta.textContent = label;

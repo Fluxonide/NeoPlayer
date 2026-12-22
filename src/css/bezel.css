@@ -180,7 +180,23 @@
 
 .neoplayer-hide-controller .neoplayer-skip-feedback {
     bottom: 18px;
+}
 
+/* Pin the fallback rail to the toolbar track while the target is unavailable. */
+.neoplayer:not(.neoplayer-hide-controller) .neoplayer-skip-feedback[data-unbuffered] {
+    z-index: 1;
+    .neoplayer-skip-rail {
+        position: absolute;
+        inset: 0 0 auto;
+    }
+}
+
+.neoplayer-skip-feedback[data-active][data-unbuffered] + .neoplayer-controller .neoplayer-bar .neoplayer-thumb {
+    visibility: hidden;
+}
+
+.neoplayer-hide-controller .neoplayer-skip-feedback,
+.neoplayer-skip-feedback[data-unbuffered] {
     .neoplayer-skip-rail {
         display: block;
         height: 6px;
@@ -208,7 +224,7 @@
 
 /* Only relative skips can rely on the toolbar clock. */
 @container (width > 560px) {
-    .neoplayer:not(.neoplayer-hide-controller) .neoplayer-skip-feedback:has(+ .neoplayer-controller .neoplayer-time[aria-pressed="false"]) {
+    .neoplayer:not(.neoplayer-hide-controller) .neoplayer-skip-feedback:not([data-unbuffered]):has(+ .neoplayer-controller .neoplayer-time[aria-pressed="false"]) {
         &:not(:has(+ .neoplayer-controller .neoplayer-volume:is(:hover, .neoplayer-volume-active, :focus-within))) .neoplayer-skip-badge[data-kind="relative"] span {
             display: none;
         }
