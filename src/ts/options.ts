@@ -71,6 +71,7 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
     // Append built-in context menu items
     merged.contextmenu = (merged.contextmenu ?? []).concat([
         {
+            icon: 'info' as const,
             key: 'video-info',
             click: (player) => {
                 player.infoPanel.triggle();
@@ -79,6 +80,7 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
         ...(merged.hotkey
             ? [
                   {
+                      icon: 'keyboard' as const,
                       text: 'Keyboard shortcuts',
                       shortcut: '?',
                       click: (player: NeoPlayerInstance) => player.hotkey.toggleHelp(),
@@ -86,10 +88,12 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
               ]
             : []),
         {
+            icon: 'author' as const,
             key: 'about-author',
             link: 'https://github.com/Fluxonide',
         },
         {
+            icon: 'player' as const,
             text: `NeoPlayer v${NEOPLAYER_VERSION}`,
             link: 'https://github.com/Fluxonide/NeoPlayer',
         },
