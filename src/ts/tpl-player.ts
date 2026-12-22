@@ -167,11 +167,11 @@ export function tplPlayer(data: PlayerTplData): string {
             ? ''
             : `
         <button type="button" class="neoplayer-icon neoplayer-skip" data-seconds="${seconds}"
-            aria-label="${seconds < 0 ? 'Back' : 'Forward'} 10 seconds" data-balloon="${seconds < 0 ? '−' : '+'}10s" data-balloon-pos="up">
+            aria-label="${seconds < 0 ? 'Back' : 'Forward'} ${Math.abs(seconds)} seconds" data-balloon="${seconds < 0 ? '−' : '+'}${Math.abs(seconds)}s" data-balloon-pos="up">
             <svg class="neoplayer-icon-neobrutalist" viewBox="0 0 28 28" aria-hidden="true" fill="none">
                 <path d="M7 6h11l6 6v6l-6 6H9l-5-5v-6M10 2 6 6l4 4"
                     transform="${seconds > 0 ? 'translate(28 0) scale(-1 1)' : ''}" stroke="currentColor" stroke-width="2.4"/>
-                <text x="14" y="19" fill="currentColor" text-anchor="middle" font-family="monospace" font-size="10" font-weight="bold">10</text>
+                <text x="14" y="19" fill="currentColor" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold">${Math.abs(seconds)}</text>
             </svg>
         </button>`;
 
@@ -195,11 +195,11 @@ export function tplPlayer(data: PlayerTplData): string {
 <div class="neoplayer-controller">
     ${commentBoxHtml}
     <div class="neoplayer-icons neoplayer-icons-left">
-        ${skipButton(-10)}
+        ${skipButton(-5)}
         <button type="button" class="neoplayer-icon neoplayer-play-icon" aria-label="Play">
             <span class="neoplayer-icon-content">${icons.play}</span>
         </button>
-        ${skipButton(10)}
+        ${skipButton(5)}
         <div class="neoplayer-volume">
             <button type="button" class="neoplayer-icon neoplayer-volume-icon" aria-label="Mute">
                 <span class="neoplayer-icon-content">${icons.volumeDown}</span>
