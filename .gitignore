@@ -11,3 +11,6 @@ docs/.vitepress/dist
 docs/.vitepress/cache
 dist
 demo/test-keyboard.html
+
+# Local Cloudflare Wrangler state and cache
+.wrangler/
