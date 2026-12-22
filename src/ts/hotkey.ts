@@ -259,7 +259,6 @@ class HotKey {
             e.preventDefault();
             if (offset !== undefined) {
                 player.controller.seekBy(offset);
-                if (player.paused) player.controller.setAutoHide();
             } else {
                 this.seekToPercent(Number(key) * 10);
             }

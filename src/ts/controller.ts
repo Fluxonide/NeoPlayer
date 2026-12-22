@@ -107,6 +107,7 @@ class Controller {
         const start = video.currentTime;
         const target = Math.max(0, Math.min(start + offset, end, video.duration));
         this.player.seek(target, true);
+        if (!utils.isMobile && this.isShow()) this.setAutoHide();
         bezel.showSeek(target - start, target, video.duration);
     }
 
