@@ -27,6 +27,8 @@ export type TranslationKey =
     | 'setting'
     | 'fullscreen'
     | 'web-fullscreen'
+    | 'exit-fullscreen'
+    | 'exit-web-fullscreen'
     | 'send'
     | 'screenshot'
     | 'airplay'
@@ -72,6 +74,8 @@ const standard: Record<TranslationKey, string> = {
     setting: 'Setting',
     fullscreen: 'Full screen',
     'web-fullscreen': 'Web full screen',
+    'exit-fullscreen': 'Exit full screen',
+    'exit-web-fullscreen': 'Exit web full screen',
     send: 'Send',
     screenshot: 'Screenshot',
     airplay: 'AirPlay',
@@ -116,6 +120,8 @@ const tranTxt: TranslationStore = {
         setting: '设置',
         fullscreen: '全屏',
         'web-fullscreen': '页面全屏',
+        'exit-fullscreen': '退出全屏',
+        'exit-web-fullscreen': '退出页面全屏',
         send: '发送',
         screenshot: '截图',
         airplay: '无线投屏',
@@ -157,6 +163,8 @@ const tranTxt: TranslationStore = {
         setting: '設定',
         fullscreen: '全螢幕',
         'web-fullscreen': '頁面全螢幕',
+        'exit-fullscreen': '退出全螢幕',
+        'exit-web-fullscreen': '退出頁面全螢幕',
         send: '發送',
         screenshot: '截圖',
         airplay: '無線投屏',
@@ -198,6 +206,8 @@ const tranTxt: TranslationStore = {
         setting: '설정',
         fullscreen: '전체 화면',
         'web-fullscreen': '웹 내 전체화면',
+        'exit-fullscreen': '전체화면 종료',
+        'exit-web-fullscreen': '웹 전체화면 종료',
         send: '보내기',
         screenshot: '화면 캡쳐',
         airplay: '에어플레이',
@@ -239,6 +249,8 @@ const tranTxt: TranslationStore = {
         setting: 'Einstellungen',
         fullscreen: 'Vollbild',
         'web-fullscreen': 'Browser Vollbild',
+        'exit-fullscreen': 'Vollbild beenden',
+        'exit-web-fullscreen': 'Browser-Vollbild beenden',
         send: 'Senden',
         screenshot: 'Screenshot',
         airplay: 'AirPlay',
@@ -280,6 +292,8 @@ const tranTxt: TranslationStore = {
         setting: '設定',
         fullscreen: '全画面表示',
         'web-fullscreen': 'ブラウザ全体表示',
+        'exit-fullscreen': '全画面表示を終了',
+        'exit-web-fullscreen': 'ブラウザ全体表示を終了',
         send: '送信',
         screenshot: '画面コピー',
         airplay: 'AirPlay',
@@ -321,6 +335,8 @@ const tranTxt: TranslationStore = {
         setting: 'Настройки',
         fullscreen: 'На весь экран',
         'web-fullscreen': 'На весь Web экран',
+        'exit-fullscreen': 'Выйти из полноэкранного режима',
+        'exit-web-fullscreen': 'Выйти из режима на весь экран браузера',
         send: 'Отправить',
         screenshot: 'Скриншот',
         airplay: 'AirPlay',
