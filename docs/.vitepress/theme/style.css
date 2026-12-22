@@ -247,7 +247,7 @@ html .VPDoc.has-sidebar {
     --vp-sidebar-bg-color: var(--sidebar);
     border-right: 1px solid var(--line);
 }
-.overview a:hover:not(.hero-actions a) {
+.overview a:hover:not(.hero-actions a, .neoplayer-menu a) {
     text-decoration: underline;
 }
 .install-command button {
