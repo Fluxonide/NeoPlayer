@@ -103,9 +103,11 @@ class Controller {
 
     seekBy(offset: number, end = this.player.video.duration): void {
         const { video, bezel } = this.player;
-        const target = Math.max(0, Math.min(video.currentTime + offset, end || Infinity));
+        if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+        const start = video.currentTime;
+        const target = Math.max(0, Math.min(start + offset, end, video.duration));
         this.player.seek(target, true);
-        bezel.showSeek(offset, utils.secondToTime(target), video.duration ? target / video.duration : 0);
+        bezel.showSeek(target - start, target, video.duration);
     }
 
     private clearPendingTap = (): void => {
@@ -150,6 +152,7 @@ class Controller {
         const list = menu.querySelector('div')!;
         list.replaceChildren();
         template.playedBarWrap.querySelectorAll('.neoplayer-chapter-mark').forEach((mark) => mark.remove());
+        this.player.bezel.skipRail.replaceChildren();
         this.chapters = (options.live || !Number.isFinite(video.duration) ? [] : (options.video.chapters ?? [])).filter(({ time, title }) => time >= 0 && time < video.duration && title).sort((a, b) => a.time - b.time);
         this.currentChapter = -1;
         menu.hidden = !this.chapters.length;
@@ -159,6 +162,7 @@ class Controller {
                 mark.className = 'neoplayer-chapter-mark';
                 mark.style.left = `${(chapter.time / video.duration) * 100}%`;
                 template.playedBarWrap.append(mark);
+                this.player.bezel.skipRail.append(mark.cloneNode());
             }
             const button = document.createElement('button');
             button.type = 'button';

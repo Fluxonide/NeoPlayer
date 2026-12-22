@@ -1,3 +1,5 @@
+import utils from './utils';
+
 class Bezel {
     private container: HTMLElement;
 
@@ -10,11 +12,24 @@ class Bezel {
     private volumeFill = document.createElement('span');
     private volumeIcon = document.createElement('span');
     private feedback?: Animation;
+    private skip = document.createElement('span');
+    private skipDelta = document.createElement('strong');
+    private skipTime = document.createElement('span');
+    readonly skipRail = document.createElement('span');
     private lastSeek = 0;
     private totalOffset = 0;
 
-    constructor(container: HTMLElement) {
+    constructor(container: HTMLElement, controller: HTMLElement) {
         this.container = container;
+        this.skip.className = 'neoplayer-skip-feedback';
+        this.skip.setAttribute('aria-hidden', 'true');
+        this.skipRail.className = 'neoplayer-skip-rail';
+        const badge = document.createElement('span');
+        badge.className = 'neoplayer-skip-badge';
+        badge.append(this.skipDelta, this.skipTime);
+        this.skip.append(this.skipRail, badge);
+        controller.before(this.skip);
+
         this.seekOverlay.className = 'neoplayer-seek-overlay';
         this.seekOverlay.setAttribute('aria-hidden', 'true');
         const track = document.createElement('span');
@@ -31,20 +46,25 @@ class Bezel {
         container.after(this.seekOverlay, this.volumeOverlay);
     }
 
-    showSeek(offset: number, time: string, progress: number): void {
+    showSeek(offset: number, target: number, duration: number): void {
         const now = performance.now();
-        const repeat = now - this.lastSeek < 1000 && Math.sign(offset) === Math.sign(this.totalOffset);
+        const repeat = now - this.lastSeek < 900 && (!offset || Math.sign(offset) === Math.sign(this.totalOffset));
         this.totalOffset = repeat ? this.totalOffset + offset : offset;
         this.lastSeek = now;
-        this.showPosition(time, progress, `${this.totalOffset > 0 ? '+' : '−'}${Math.abs(this.totalOffset)}s`);
+        const seconds = Math.round(Math.abs(this.totalOffset));
+        this.skipDelta.textContent = seconds ? `${this.totalOffset > 0 ? '+' : '−'}${seconds}s` : '0s';
+        const hours = duration >= 3600 && target < 3600 ? '00:' : '';
+        this.skipTime.textContent = `${hours}${utils.secondToTime(target)} / ${utils.secondToTime(duration)}`;
+        this.skip.style.setProperty('--seek-position', String(target / duration));
+        this.showFeedback(this.skip);
     }
 
-    showPosition(time: string, progress: number, delta?: string): void {
-        if (!delta) this.totalOffset = 0;
+    showPosition(time: string, progress: number): void {
+        this.totalOffset = 0;
         this.seekOverlay.classList.remove('neoplayer-speed-feedback');
         this.feedbackLabel.textContent = time;
         this.feedbackFill.style.width = `${progress * 100}%`;
-        this.feedbackValue.textContent = delta ?? `${Math.round(progress * 100)}%`;
+        this.feedbackValue.textContent = `${Math.round(progress * 100)}%`;
         this.showFeedback(this.seekOverlay);
     }
 
