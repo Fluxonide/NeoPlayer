@@ -512,8 +512,6 @@ class NeoPlayer {
                                             hls.destroy();
                                             break;
                                     }
-                                } else if (data.details === (win.Hls?.ErrorDetails?.BUFFER_STALLED_ERROR ?? 'bufferStalledError')) {
-                                    hls.startLoad();
                                 }
                             });
                         }
