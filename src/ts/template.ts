@@ -38,6 +38,7 @@ class Template {
 
     // Controls
     playButton!: HTMLElement;
+    playIcon!: HTMLElement;
     mobilePlayButton!: HTMLElement;
     controllerMask!: HTMLElement;
     controller!: HTMLElement;
@@ -124,6 +125,13 @@ class Template {
     infoTracks!: HTMLElement;
     infoDanmakuAmount!: HTMLElement;
 
+    setButtonLabel(button: HTMLElement, label: string): void {
+        button.setAttribute('aria-label', label);
+        button.dataset.balloon = label;
+        const text = button.querySelector('.neoplayer-shortcut-tip span');
+        if (text) text.textContent = label;
+    }
+
     constructor(options: TemplateConstructorOptions) {
         this.container = options.container;
         this.options = options.options;
@@ -151,6 +159,18 @@ class Template {
             },
         });
 
+        for (const button of this.container.querySelectorAll<HTMLElement>('button[aria-keyshortcuts]')) {
+            const tip = document.createElement('span');
+            tip.className = 'neoplayer-shortcut-tip';
+            tip.setAttribute('aria-hidden', 'true');
+            const label = document.createElement('span');
+            label.textContent = button.dataset.balloon ?? '';
+            const key = document.createElement('kbd');
+            key.textContent = button.getAttribute('aria-keyshortcuts');
+            tip.append(label, key);
+            button.append(tip);
+        }
+
         // Typed helper: query and cast in one call
         const q = <T extends HTMLElement = HTMLElement>(sel: string): T => this.container.querySelector<T>(sel) as T;
 
@@ -169,6 +189,7 @@ class Template {
         this.video = q<HTMLVideoElement>('.neoplayer-video-current');
         this.bezel = q('.neoplayer-bezel-icon');
         this.playButton = q('.neoplayer-play-icon');
+        this.playIcon = q('.neoplayer-play-icon .neoplayer-icon-content');
         this.mobilePlayButton = q('.neoplayer-mobile-play');
         this.videoWrap = q('.neoplayer-video-wrap');
         this.controllerMask = q('.neoplayer-controller-mask');

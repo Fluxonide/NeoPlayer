@@ -270,8 +270,8 @@ class NeoPlayer {
         }
         this.paused = false;
 
-        this.template.playButton.innerHTML = Icons.pause;
-        this.template.playButton.setAttribute('aria-label', 'Pause');
+        this.template.playIcon.innerHTML = Icons.pause;
+        this.template.setButtonLabel(this.template.playButton, 'Pause');
         this.template.mobilePlayButton.setAttribute('aria-label', 'Pause');
         this.template.mobilePlayButton.innerHTML = Icons.pause;
 
@@ -312,8 +312,8 @@ class NeoPlayer {
         this._pausedAt = Date.now();
         this.container.classList.remove('neoplayer-loading');
 
-        this.template.playButton.innerHTML = Icons.play;
-        this.template.playButton.setAttribute('aria-label', 'Play');
+        this.template.playIcon.innerHTML = Icons.play;
+        this.template.setButtonLabel(this.template.playButton, 'Play');
         this.template.mobilePlayButton.setAttribute('aria-label', 'Play');
         this.template.mobilePlayButton.innerHTML = Icons.play;
 
@@ -334,7 +334,7 @@ class NeoPlayer {
         const level = this.video.muted ? 0 : this.volume();
         const icon = level >= 0.95 ? Icons.volumeUp : level > 0 ? Icons.volumeDown : Icons.volumeOff;
         this.template.volumeIcon.innerHTML = icon;
-        this.template.volumeButtonIcon.setAttribute('aria-label', level ? 'Mute' : 'Unmute');
+        this.template.setButtonLabel(this.template.volumeButtonIcon, level ? 'Mute' : 'Unmute');
         this.bar.set('volume', level, 'width');
         this.template.volumeBarWrapWrap.dataset['balloon'] = `${Math.round(level * 100)}%`;
         if (showFeedback) this.bezel.showVolume(level, icon);
