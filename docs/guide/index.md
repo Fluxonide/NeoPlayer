@@ -322,27 +322,43 @@ Set `danmaku` when you have a compatible comment API. The `id` identifies the vi
 ```ts
 const player = new NeoPlayer({
     container: document.getElementById('player')!,
-    video: { url: '/movie.mp4', type: 'normal' },
+    video: { url: '/movie.mp4' },
     danmaku: {
         id: 'movie-1',
         api: 'https://your-comment-service.example/api/',
         user: 'viewer',
+        maximum: 1000,
+        speedRate: 1,
+        bottom: '15%',
+        unlimited: false,
     },
 });
 ```
 
+You can also pass `token` for authenticated sending, `addition` for extra comment endpoint URLs, or a custom `apiBackend` with `send` and `read` handlers.
+
 ## JavaScript API
 
-Use the player instance to control playback or react to events.
+Use the player instance to control playback, UI panels, or react to events.
 
 ```ts
 player.play();
 player.pause();
+player.toggle();
 player.seek(30);
 player.volume(0.5);
+player.toggleMute();
 player.speed(1.25);
 player.switchQuality(1);
 player.switchVideo({ url: '/another-movie.mp4', type: 'normal' });
+player.notice('Saved', 2000, 0.8);
+player.resize();
+
+player.fullScreen.request('browser'); // or 'web'
+player.fullScreen.cancel('browser');
+
+player.subtitle?.toggle();
+player.danmaku?.hide();
 
 player.on('play', () => console.log('Playback started'));
 player.on('screenshot', () => console.log('Frame captured'));
@@ -351,6 +367,11 @@ player.destroy();
 ```
 
 `switchQuality` applies when `video.quality` is configured. Call `destroy()` when removing the player from the page.
+
+Common events for `player.on(event, callback)`:
+
+- **Video events**: `play`, `pause`, `ended`, `timeupdate`, `seeking`, `seeked`, `ratechange`, `volumechange`, `loadedmetadata`, `waiting`, `error`
+- **Player events**: `screenshot`, `quality_start`, `quality_end`, `fullscreen`, `fullscreen_cancel`, `webfullscreen`, `webfullscreen_cancel`, `subtitle_show`, `subtitle_hide`, `subtitle_change`, `danmaku_send`, `danmaku_show`, `danmaku_hide`, `notice_show`, `notice_hide`, `resize`, `destroy`
 
 ## Live demo
 
