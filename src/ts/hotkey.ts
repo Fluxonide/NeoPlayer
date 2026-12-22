@@ -295,7 +295,7 @@ class HotKey {
                         this.pauseAfterBoost = player.paused;
                         this.previousRate = player.video.playbackRate;
                         player.container.classList.add('neoplayer-boosting');
-                        player.template.bezel.getAnimations().forEach((animation) => animation.cancel());
+                        player.bezel.cancelFeedback();
                         player.controller.hide();
                         player.speed(2, false);
                         if (this.pauseAfterBoost) player.play();

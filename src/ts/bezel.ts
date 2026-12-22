@@ -108,6 +108,10 @@ class Bezel {
         this.totalOffset = 0;
     }
 
+    cancelFeedback(): void {
+        this.feedback?.cancel();
+    }
+
     showSpeed(label: string, rate: number, progress: number): void {
         this.feedbackLabel.textContent = label;
         this.feedbackFill.style.width = `${progress * 100}%`;
