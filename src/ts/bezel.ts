@@ -51,15 +51,16 @@ class Bezel {
         this.lastSeek = now;
         const seconds = Math.round(Math.abs(this.totalOffset));
         const label = seconds ? `${this.totalOffset > 0 ? '+' : '−'}${seconds}s` : '0s';
-        this.showSeekBadge(label, target, duration);
+        this.showSeekBadge(label, target, duration, 'relative');
     }
 
     showPosition(target: number, duration: number): void {
         this.totalOffset = 0;
-        this.showSeekBadge(`${Math.round((target / duration) * 100)}%`, target, duration);
+        this.showSeekBadge(`${Math.round((target / duration) * 100)}%`, target, duration, 'absolute');
     }
 
-    private showSeekBadge(label: string, target: number, duration: number): void {
+    private showSeekBadge(label: string, target: number, duration: number, kind: 'relative' | 'absolute'): void {
+        this.skipBadge.dataset.kind = kind;
         this.skipDelta.textContent = label;
         const hours = duration >= 3600 && target < 3600 ? '00:' : '';
         this.skipTime.textContent = `${hours}${utils.secondToTime(target)} / ${utils.secondToTime(duration)}`;

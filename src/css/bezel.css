@@ -201,10 +201,10 @@
     filter: drop-shadow(0 2px #101010);
 }
 
-/* The toolbar already shows elapsed and total time on wide players. */
+/* Only relative skips can rely on the toolbar clock. */
 @container (width > 560px) {
     .neoplayer:not(.neoplayer-hide-controller) .neoplayer-skip-feedback:has(+ .neoplayer-controller .neoplayer-time[aria-pressed="false"]) {
-        &:not(:has(+ .neoplayer-controller .neoplayer-volume:is(:hover, .neoplayer-volume-active, :focus-within))) .neoplayer-skip-badge span {
+        &:not(:has(+ .neoplayer-controller .neoplayer-volume:is(:hover, .neoplayer-volume-active, :focus-within))) .neoplayer-skip-badge[data-kind="relative"] span {
             display: none;
         }
     }
