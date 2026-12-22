@@ -11,10 +11,9 @@
 .neoplayer-controller {
     container-type: inline-size;
     position: absolute;
-    --dock-gap: clamp(5px, 1.3%, 16px);
     bottom: 10px;
-    left: var(--dock-gap);
-    right: var(--dock-gap);
+    left: var(--neoplayer-dock-gap);
+    right: var(--neoplayer-dock-gap);
     height: 54px;
     background: #181816f5;
     border: 2px solid #090909;
