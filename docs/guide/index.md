@@ -17,9 +17,9 @@ npm install neoplayer
 For a plain HTML page, load the stylesheet and browser bundle from the same release. Replace `/movie.mp4` with your video URL.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/neoplayer@1.3.0/dist/NeoPlayer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/neoplayer@latest/dist/NeoPlayer.css">
 <div id="player" style="aspect-ratio: 16 / 9"></div>
-<script src="https://cdn.jsdelivr.net/npm/neoplayer@1.3.0/dist/NeoPlayer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/neoplayer@latest/dist/NeoPlayer.min.js"></script>
 <script>
     const player = new NeoPlayer({
         container: document.getElementById('player'),
