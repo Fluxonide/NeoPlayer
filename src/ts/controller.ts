@@ -293,6 +293,7 @@ class Controller {
         };
 
         this.player.template.playedBarWrap.addEventListener(utils.nameMap.dragStart, () => {
+            this.player.bezel.dismissSkip();
             this.player.moveBar = true;
             document.addEventListener(utils.nameMap.dragMove, thumbMove);
             document.addEventListener(utils.nameMap.dragEnd, thumbUp);
@@ -315,6 +316,7 @@ class Controller {
             const width = playedBarWrap.clientWidth;
             playedBarTime.style.left = `${Math.max(0, Math.min(width - playedBarTime.offsetWidth, tx - playedBarTime.offsetWidth / 2))}px`;
             this.autoThumbnails?.move(tx, width, time, this.player.video.duration);
+            this.player.bezel.checkPreview(true);
         });
 
         this.player.template.playedBarWrap.addEventListener(utils.nameMap.dragEnd, () => {
@@ -555,6 +557,7 @@ class Controller {
     }
 
     destroy(): void {
+        this.player.bezel.dismissSkip();
         this.autoThumbnails?.destroy();
         if (utils.isMobile) {
             this.player.template.videoWrap.removeEventListener('click', this.handleMobileTap);

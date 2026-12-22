@@ -14,6 +14,10 @@ class Bezel {
     private volumeIcon = document.createElement('span');
     private feedback?: Animation;
     private skip = document.createElement('span');
+    private skipBadge = document.createElement('span');
+    private skipAnimation?: Animation;
+    private previewPriority = false;
+    private readonly previewObserver = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => this.checkPreview());
     private skipDelta = document.createElement('strong');
     private skipTime = document.createElement('span');
     readonly skipRail = document.createElement('span');
@@ -26,10 +30,9 @@ class Bezel {
         this.skip.className = 'neoplayer-skip-feedback';
         this.skip.setAttribute('aria-hidden', 'true');
         this.skipRail.className = 'neoplayer-skip-rail';
-        const badge = document.createElement('span');
-        badge.className = 'neoplayer-skip-badge';
-        badge.append(this.skipDelta, this.skipTime);
-        this.skip.append(this.skipRail, badge);
+        this.skipBadge.className = 'neoplayer-skip-badge';
+        this.skipBadge.append(this.skipDelta, this.skipTime);
+        this.skip.append(this.skipRail, this.skipBadge);
         controller.before(this.skip);
 
         this.seekOverlay.className = 'neoplayer-seek-overlay neoplayer-speed-feedback';
@@ -68,7 +71,41 @@ class Bezel {
         const hours = duration >= 3600 && target < 3600 ? '00:' : '';
         this.skipTime.textContent = `${hours}${utils.secondToTime(target)} / ${utils.secondToTime(duration)}`;
         this.skip.style.setProperty('--seek-position', String(target / duration));
-        this.showFeedback(this.skip);
+        const animation = this.showFeedback(this.skip);
+        this.skipAnimation = animation;
+        const { playedBarWrap, barPreview } = this.template;
+        // A thumbnail can finish decoding after the key press.
+        this.previewPriority = false;
+        this.previewObserver?.observe(barPreview);
+        this.previewObserver?.observe(playedBarWrap);
+        this.previewObserver?.observe(this.skipBadge);
+        animation.onfinish = animation.oncancel = () => {
+            if (this.skipAnimation !== animation) return;
+            this.dismissSkip();
+        };
+        this.checkPreview();
+    }
+
+    checkPreview(pointerMoved = false): void {
+        if (!this.skipAnimation) return;
+        if (pointerMoved) this.previewPriority = true;
+        const { playedBarWrap, playedBarTime, barPreview } = this.template;
+        const badge = this.skipBadge.getBoundingClientRect();
+        const overlaps = [playedBarTime, barPreview].some((element) => {
+            if (element.classList.contains('hidden')) return false;
+            const rect = element.getBoundingClientRect();
+            return rect.width && rect.left < badge.right + 4 && rect.right > badge.left - 4 && rect.bottom > badge.top - 4 && rect.top < badge.bottom + 4;
+        });
+        if (this.previewPriority && overlaps) this.dismissSkip();
+        else playedBarWrap.classList.toggle('neoplayer-preview-covered', overlaps);
+    }
+
+    dismissSkip(): void {
+        this.previewObserver?.disconnect();
+        this.skipAnimation?.cancel();
+        this.skipAnimation = undefined;
+        this.template.playedBarWrap.classList.remove('neoplayer-preview-covered');
+        this.totalOffset = 0;
     }
 
     showSpeed(label: string, rate: number, progress: number): void {
@@ -85,9 +122,10 @@ class Bezel {
         this.showFeedback(this.volumeOverlay);
     }
 
-    private showFeedback(overlay: HTMLElement): void {
+    private showFeedback(overlay: HTMLElement): Animation {
         this.feedback?.cancel();
         this.feedback = overlay.animate([{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 900);
+        return this.feedback;
     }
 
     switch(icon: string): void {

@@ -274,19 +274,9 @@
     }
 }
 
-/* Keep the hover timestamp and thumbnail clear while skipping by keyboard. */
-.neoplayer-skip-feedback:has(+ .neoplayer-controller .neoplayer-bar-wrap:hover) {
-    top: 12px;
-    bottom: auto;
-
-    &::after {
-        display: none;
-    }
-
-    .neoplayer-skip-badge {
-        top: 0;
-        bottom: auto;
-    }
+/* Keep the hover preview measurable while the playhead badge has priority. */
+.neoplayer-bar-wrap.neoplayer-preview-covered :is(.neoplayer-bar-time, .neoplayer-bar-preview) {
+    visibility: hidden;
 }
 
 @container (max-width: 260px) {
