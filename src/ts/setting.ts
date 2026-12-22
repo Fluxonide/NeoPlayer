@@ -292,18 +292,7 @@ class Setting {
 
                 if (speed === lastDragSpeed) return;
                 lastDragSpeed = speed;
-                this.currentSpeed = speed;
-
-                const snapped = this.getSpeedProgress(speed);
-                this.player.template.speedSliderThumb.style.left = `${snapped * 100}%`;
-                this.player.template.speedSliderFilled.style.width = `${snapped * 100}%`;
-                this._highlightActivePreset(speed);
-
-                this.player.video.playbackRate = speed;
-                this.player._savedPlaybackRate = speed;
-                if (this.player.template.speedIndicator) {
-                    this.player.template.speedIndicator.innerText = `${speed}x`;
-                }
+                this.player.speed(speed);
             };
 
             const thumbDragEnd = (): void => {
