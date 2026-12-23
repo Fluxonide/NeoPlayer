@@ -56,6 +56,11 @@ async function load() {
         autoThumbnails: true,
         screenshot: true,
         hotkey: true,
+        subtitle: {
+            url: withBase('/bocchi-en.vtt'),
+            fontSize: 'clamp(13px, 2vw, 22px)',
+            bottom: 'var(--demo-caption-bottom, 84px)',
+        },
         video: {
             url: 'https://cdn.rapidfile.cc/sTb8s6SXKa/BocchiTheRock-OP1-NCBD1080.webm',
             pic: withBase('/neoplayer-demo-poster.jpg'),
@@ -83,3 +88,15 @@ onBeforeUnmount(() => {
     player = null;
 });
 </script>
+
+<style scoped>
+.dplayer :deep(.neoplayer-hide-controller), .dplayer.neoplayer-hide-controller {
+    --demo-caption-bottom: 8%;
+}
+.dplayer :deep(.neoplayer-subtitle p) {
+    margin: 0;
+    line-height: 1.35;
+    font-weight: 600;
+    text-shadow: 0 1px 3px #000, 0 0 5px #000;
+}
+</style>
