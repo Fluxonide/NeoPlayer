@@ -1,0 +1,71 @@
+import type NeoPlayer from './player';
+import utils from './utils';
+
+export function bindVideoEvents(player: NeoPlayer, video: HTMLVideoElement): void {
+    // Duration
+    player.on('durationchange', () => {
+        if (video === player.video && Number.isFinite(video.duration)) {
+            player.controller.updateTime();
+            player.template.dtime.innerHTML = utils.secondToTime(video.duration);
+        }
+    });
+
+    // Buffer progress
+    player.on('progress', () => {
+        const pct = video.buffered.length ? video.buffered.end(video.buffered.length - 1) / video.duration : 0;
+        player.bar.set('loaded', pct, 'width');
+    });
+
+    // Error
+    player.on('error', () => {
+        if (!player.video.error) return;
+        if (player.tran && player.type !== 'webtorrent') {
+            player.notice(player.tran('video-failed'));
+        }
+    });
+
+    // Ended
+    player.on('ended', () => {
+        player.bar.set('played', 1, 'width');
+        if (!player.setting.loop) {
+            player.pause();
+        } else {
+            player.seek(0, true);
+            player.play();
+        }
+        if (player.danmaku) player.danmaku.danIndex = 0;
+    });
+
+    player.on('play', () => {
+        if (player.paused) player.play(true);
+    });
+
+    player.on('pause', () => {
+        if (!player.paused) player.pause(true);
+    });
+
+    // Preserve playback rate when browser resets it (e.g. 3-finger tap on macOS)
+    player.on('ratechange', () => {
+        if (player._savedPlaybackRate && player.video.playbackRate !== player._savedPlaybackRate) {
+            const target = player._savedPlaybackRate;
+            setTimeout(() => {
+                if (player._savedPlaybackRate === target && player.video.playbackRate !== target) {
+                    player.video.playbackRate = target;
+                }
+            }, 0);
+        }
+    });
+
+    player.on('timeupdate', () => {
+        if (!player.moveBar) {
+            player.bar.set('played', player.video.currentTime / player.video.duration, 'width');
+            player.controller.updateTime();
+        }
+    });
+
+    for (const eventName of player.events.videoEvents) {
+        video.addEventListener(eventName, (e: Event) => {
+            player.events.trigger(eventName, e);
+        });
+    }
+}
