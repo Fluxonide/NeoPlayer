@@ -195,7 +195,7 @@ For a single track, pass a URL string (`url: '/subs.vtt'`). `defaultSubtitle` ac
 
 ## Highlights and context menu
 
-Use `highlight` to mark key moments on the progress bar and `contextmenu` to add custom items to the right-click menu.
+Use `highlight` to mark key moments on the progress bar and `contextmenu` to add custom items (with optional `icon` and `shortcut`) to the right-click menu.
 
 ```ts
 const player = new NeoPlayer({
