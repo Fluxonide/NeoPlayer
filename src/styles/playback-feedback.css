@@ -188,6 +188,10 @@
     translate: 0 50%;
     transform: translateX(clamp(0px, calc(var(--neoplayer-seek-position) * 100cqw - 50%), calc(100cqw - 100%)));
     box-sizing: border-box;
+    display: grid;
+    place-content: center;
+    overflow: hidden;
+    width: max-content;
     min-width: 44px;
     padding: 2px;
     text-align: center;

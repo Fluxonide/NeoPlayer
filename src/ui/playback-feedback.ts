@@ -12,6 +12,7 @@ class PlaybackFeedback {
     private skip = document.createElement('span');
     private skipBadge = document.createElement('span');
     private skipAnimation?: Animation;
+    private badgeMorph?: Animation;
     private previewPriority = false;
     private readonly previewObserver = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => this.checkPreview());
     readonly skipRail = document.createElement('span');
@@ -42,11 +43,11 @@ class PlaybackFeedback {
 
     showSeek(offset: number, target: number, duration: number): void {
         const now = performance.now();
-        const repeat = now - this.lastSeek < 900 && Math.sign(offset) === Math.sign(this.totalOffset);
+        const repeat = now - this.lastSeek < 900;
         this.totalOffset = repeat ? this.totalOffset + offset : offset;
         this.lastSeek = now;
         const seconds = Math.round(Math.abs(this.totalOffset));
-        const label = `${this.totalOffset > 0 ? '+' : '−'}${seconds || '<1'}`;
+        const label = Math.abs(this.totalOffset) < 0.001 ? '0' : `${this.totalOffset > 0 ? '+' : '−'}${seconds || '<1'}`;
         this.showSeekBadge(label, target, duration);
     }
 
@@ -59,6 +60,7 @@ class PlaybackFeedback {
         this.skip.setAttribute('data-active', '');
         this.skipBadge.textContent = label;
         this.skip.style.setProperty('--neoplayer-seek-position', String(target / duration));
+        this.morphBadge();
         const animation = this.showFeedback(this.skip);
         this.skipAnimation = animation;
         const { playedBarWrap, barPreview } = this.template;
@@ -72,6 +74,33 @@ class PlaybackFeedback {
             this.dismissSkip();
         };
         this.checkPreview();
+    }
+
+    private morphBadge(): void {
+        const elapsed = Math.min(Number(this.badgeMorph?.currentTime ?? 0), 200);
+        const duration = 900 + elapsed;
+        this.badgeMorph?.cancel();
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        // Grow at the seek target, then collapse back to the square thumb.
+        const thumb = { minWidth: '14px', width: '14px', height: '14px', color: 'transparent' };
+        const badge = { minWidth: '14px', width: `${this.skipBadge.offsetWidth}px`, height: '24px', color: '#101010' };
+        // Only reveal the label at full width so the digits never clip.
+        const blank = { ...badge, color: 'transparent' };
+        this.badgeMorph = this.skipBadge.animate(
+            [
+                { ...thumb, easing: 'cubic-bezier(.05, 0, 0, 1)' },
+                { ...blank, offset: 100 / duration, easing: 'cubic-bezier(0, 0, .2, 1)' },
+                { ...badge, offset: 200 / duration },
+                { ...badge, offset: 1 - 240 / duration, easing: 'cubic-bezier(.4, 0, 1, 1)' },
+                { ...blank, offset: 1 - 140 / duration, easing: 'cubic-bezier(.4, 0, .2, 1)' },
+                { ...thumb, offset: 1 - 40 / duration },
+                thumb,
+            ],
+            { duration, fill: 'forwards' }
+        );
+        // Repeated skips extend the hold without replaying the opening.
+        this.badgeMorph.currentTime = elapsed;
     }
 
     checkPreview(pointerMoved = false): void {
@@ -92,6 +121,8 @@ class PlaybackFeedback {
         this.previewObserver?.disconnect();
         this.skipAnimation?.cancel();
         this.skipAnimation = undefined;
+        this.badgeMorph?.cancel();
+        this.badgeMorph = undefined;
         this.skip.removeAttribute('data-active');
         this.template.playedBarWrap.classList.remove('neoplayer-preview-covered');
         this.totalOffset = 0;
@@ -115,8 +146,15 @@ class PlaybackFeedback {
     }
 
     private showFeedback(overlay: HTMLElement): Animation {
+        const entrance: Keyframe[] = [];
+        if (overlay === this.skip && !this.skipAnimation && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            entrance.push({ opacity: 0, easing: 'cubic-bezier(0, 0, .2, 1)' }, { opacity: 1, offset: 1 / 9 });
+        } else {
+            entrance.push({ opacity: 1 });
+        }
         this.feedback?.cancel();
-        this.feedback = overlay.animate([{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 900);
+        const fade = overlay === this.skip ? { offset: 8 / 9, easing: 'cubic-bezier(.4, 0, 1, 1)' } : { offset: 0.8 };
+        this.feedback = overlay.animate([...entrance, { opacity: 1, ...fade }, { opacity: 0 }], 900);
         return this.feedback;
     }
 
