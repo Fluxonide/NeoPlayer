@@ -288,9 +288,11 @@ html .VPDoc.has-sidebar {
     flex: 1;
 }
 .news-row span {
-    width: 98px;
-    padding: 5px;
+    min-width: 112px;
+    flex-shrink: 0;
+    padding: 5px 8px;
     text-align: center;
+    white-space: nowrap;
     font: 700 12px / 1.25 var(--vp-font-family-mono);
     color: #141414;
     background: var(--purple);
@@ -392,7 +394,9 @@ html .VPDoc.has-sidebar {
         gap: 10px;
     }
     .news-row span {
-        width: 86px;
+        min-width: 102px;
+        padding: 4px 6px;
+        font-size: 11px;
     }
 }
 @media (min-width: 960px) {
