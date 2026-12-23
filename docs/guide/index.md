@@ -351,7 +351,7 @@ player.toggleMute();
 player.speed(1.25);
 player.switchQuality(1);
 player.switchVideo({ url: '/another-movie.mp4', type: 'normal' });
-player.notice('Saved', 2000, 0.8);
+player.notice('Saved');
 player.resize();
 
 player.fullScreen.request('browser'); // or 'web'
