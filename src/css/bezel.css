@@ -188,12 +188,13 @@
     left: 0;
     translate: 0 50%;
     transform: translateX(clamp(0px, calc(var(--neoplayer-seek-position) * 100cqw - 50%), calc(100cqw - 100%)));
-    min-width: 4ch;
-    padding: 4px 6px;
+    box-sizing: border-box;
+    min-width: 42px;
+    padding: 2px;
     text-align: center;
     white-space: nowrap;
     font:
-        800 14px / 16px system-ui,
+        800 13px / 16px system-ui,
         sans-serif;
     font-variant-numeric: tabular-nums;
     color: #101010;
