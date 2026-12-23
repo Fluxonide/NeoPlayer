@@ -89,7 +89,7 @@ class Setting {
                 else await this.player.video.requestPictureInPicture();
                 this.hide();
             } catch {
-                this.player.notice('Picture in picture unavailable');
+                this.player.notice('Picture-in-picture is unavailable');
             }
         });
         this.player.on('loadedmetadata', () => this.updateMediaInfo());
