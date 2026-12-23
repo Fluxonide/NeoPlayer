@@ -149,15 +149,29 @@
     transition-duration: 0s;
 }
 
-.neoplayer-skip-rail {
+/* The rail and label share one visibility state, even during toolbar fades. */
+.neoplayer-skip-feedback:not([data-active]) {
     display: none;
-    position: absolute;
-    inset: 0 0 auto;
 }
 
-/* Start each new seek at its target. Only visible badges transition between skips. */
-.neoplayer-skip-feedback:not([data-active]) .neoplayer-skip-badge {
-    display: none;
+.neoplayer-skip-rail {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: #626260;
+    box-shadow: 0 0 0 1px #101010;
+
+    &::before {
+        content: "";
+        display: block;
+        height: 100%;
+        width: var(--playhead);
+        background: var(--neoplayer-accent);
+    }
+
+    .neoplayer-chapter-mark {
+        top: 0;
+    }
 }
 
 /* All seek labels replace the playhead at the center of the six-pixel track. */
@@ -190,20 +204,6 @@
 
 .neoplayer-skip-feedback[data-active] + .neoplayer-controller .neoplayer-bar .neoplayer-thumb {
     visibility: hidden;
-}
-
-.neoplayer-hide-controller .neoplayer-skip-feedback,
-.neoplayer-skip-feedback[data-unbuffered] {
-    .neoplayer-skip-rail {
-        display: block;
-        height: 6px;
-        background: linear-gradient(to right, var(--neoplayer-accent) var(--playhead), #484846e6 0);
-        box-shadow: 0 0 0 1px #101010;
-
-        .neoplayer-chapter-mark {
-            top: 0;
-        }
-    }
 }
 
 /* Keep the hover preview measurable while the playhead badge has priority. */

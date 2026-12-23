@@ -136,7 +136,7 @@ class NeoPlayer {
 
         this.video = this.template.video;
         this.bar = new Bar(this.template);
-        this.bezel = new Bezel(this.template, () => this.video);
+        this.bezel = new Bezel(this.template);
         this.fullScreen = new FullScreen(this);
         this.controller = new Controller(this);
 
