@@ -7,15 +7,15 @@ pageClass: release-notes
 
 <nav class="release-links" aria-label="Latest releases">
   <a href="#stable">Latest stable <strong>1.4.0</strong></a>
-  <a href="#preview">Latest preview <strong>1.4.1-rc.1</strong></a>
+  <a href="#preview">Latest preview <strong>1.4.1-rc.2</strong></a>
 </nav>
 
-## 1.4.1-rc.1 · Preview {#preview}
+## 1.4.1-rc.2 · Preview {#preview}
 
 Try the [live demo](/#live-demo) or install the release candidate.
 
 ```bash
-npm install neoplayer@1.4.1-rc.1
+npm install neoplayer@1.4.1-rc.2
 ```
 
 ### Shortcut hints and five-second skips
@@ -28,7 +28,11 @@ The skip buttons now jump five seconds, just like the arrow keys. Use **J** and 
 
 ### Timeline feedback
 
-Press **3** to jump to 30%. The badge shows the destination and total duration. If a thumbnail and the badge overlap, the most recent action takes priority.
+Relative skips anchor directly to the progress track as a compact playhead badge, while unbuffered seeks pin the skip rail.
+
+![The +5 relative skip badge anchored on the progress track at 00:43](./relative-skip.webp)
+
+Press **3** to jump to 30%—the badge shows the destination and total duration. If a thumbnail and the badge overlap, the most recent action takes priority.
 
 ![The 30% badge shows 00:26 of 01:29 above the timeline with chapter markers visible](./timeline.webp)
 
@@ -37,6 +41,20 @@ Press **3** to jump to 30%. The badge shows the destination and total duration. 
 The speed badge appears at the top of the video, even when the controls are hidden. It updates as you drag the slider or use the keyboard.
 
 ![Compact 1.25× speed badge at the top of the video](./speed.webp)
+
+### Context menu icons
+
+The right-click context menu has a refreshed layout with compact icon-backed rows. Custom `contextmenu` entries can also set an `icon` (`'info'`, `'keyboard'`, `'author'`, or `'player'`).
+
+![NeoPlayer right-click context menu with icons for Video info, Keyboard shortcuts, About author, and NeoPlayer version](./contextmenu.webp)
+
+::: details 1.4.1-rc.2 changes
+
+- Anchored relative skip badges onto the progress track and pinned skip rails on unbuffered seeks.
+- Redesigned context menu items and added an optional `icon` field for custom entries.
+- Improved timer seek recovery without loading flashes and dropped `startLoad` on HLS buffer stall errors.
+
+:::
 
 ## 1.4.0 · Stable {#stable}
 

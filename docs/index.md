@@ -22,7 +22,7 @@ titleTemplate: Video player for the web
 
 <section class="news" aria-labelledby="news-title">
   <div class="section-header"><h2 id="news-title">What’s new</h2><a href="./whats-new/">All updates ↗︎</a></div>
-  <a class="news-row" href="./whats-new/#preview"><span>1.4.1-rc.1</span><strong>Shortcut hints and more precise seeking</strong><b>↗︎</b></a>
+  <a class="news-row" href="./whats-new/#preview"><span>1.4.1-rc.2</span><strong>Track-anchored skip badges and context menu icons</strong><b>↗︎</b></a>
   <a class="news-row" href="./whats-new/#stable"><span>1.4.0</span><strong>Saved quality, chapters and playback resume</strong><b>↗︎</b></a>
 </section>
 </main>
