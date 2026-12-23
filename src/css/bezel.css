@@ -189,7 +189,7 @@
     transform: translateX(clamp(0px, calc(var(--neoplayer-seek-position) * 100cqw - 50%), calc(100cqw - 100%)));
     box-sizing: border-box;
     min-width: 42px;
-    padding: 0 2px;
+    padding: 2px;
     text-align: center;
     white-space: nowrap;
     font:

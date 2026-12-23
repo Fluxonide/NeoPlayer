@@ -202,7 +202,7 @@
     .neoplayer-icons {
         height: 38px;
         position: absolute;
-        bottom: 5px;
+        bottom: 6px;
 
         &.neoplayer-comment-box {
             display: none;
@@ -513,7 +513,7 @@
                 &[data-quality]:not([data-quality=""])::before {
                     content: attr(data-quality);
                     position: absolute;
-                    top: 3px;
+                    top: 5px;
                     right: 0;
                     z-index: 1;
                     padding: 1px 2px;
