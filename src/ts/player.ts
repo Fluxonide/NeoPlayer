@@ -750,7 +750,7 @@ class NeoPlayer {
         });
     }
 
-    notice(text: string, time = 2000, opacity = 0.8, id?: string): void {
+    notice(text: string, time = 2000, opacity = 1, id?: string): void {
         const noticeListEl = this.template.noticeList;
         if (noticeListEl) {
             // Clear all existing notices to prevent spam
