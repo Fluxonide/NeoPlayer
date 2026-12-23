@@ -355,6 +355,6 @@ export function tplPlayer(data: PlayerTplData): string {
     ${infoDanmakuHtml}
 </div>
 <div class="neoplayer-menu">${menuHtml}</div>
-<div class="neoplayer-notice-list"></div>
+<div class="neoplayer-notice-list" role="status" aria-atomic="true"></div>
 <button type="button" aria-label="Play" class="neoplayer-mobile-play">${icons.play}</button>`;
 }
