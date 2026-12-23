@@ -181,6 +181,38 @@
     }
 }
 
+/* Relative skips temporarily replace the playhead on the six-pixel track. */
+.neoplayer-skip-feedback:has([data-kind="relative"]) {
+    z-index: 1;
+    &::after {
+        display: none;
+    }
+    .neoplayer-skip-badge {
+        bottom: -3px;
+        translate: 0 50%;
+        background: var(--neoplayer-accent);
+        border-radius: 0;
+        box-shadow: 1px 1px #101010;
+        strong {
+            min-width: 4ch;
+            padding: 4px 6px;
+            font:
+                800 14px / 16px system-ui,
+                sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+        span {
+            display: none;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .neoplayer-skip-feedback[data-active] .neoplayer-skip-badge[data-kind="relative"] {
+        transition: transform 100ms ease-out;
+    }
+}
+
 .neoplayer-skip-feedback[data-unbuffered] {
     z-index: 1;
 }
@@ -214,15 +246,6 @@
     border-top: 8px solid var(--neoplayer-accent);
     border-bottom: 0;
     filter: drop-shadow(0 2px #101010);
-}
-
-/* Only relative skips can rely on the toolbar clock. */
-@container (width > 560px) {
-    .neoplayer:not(.neoplayer-hide-controller) .neoplayer-skip-feedback:not([data-unbuffered]):has(+ .neoplayer-controller .neoplayer-time[aria-pressed="false"]) {
-        &:not(:has(+ .neoplayer-controller .neoplayer-volume:is(:hover, .neoplayer-volume-active, :focus-within))) .neoplayer-skip-badge[data-kind="relative"] span {
-            display: none;
-        }
-    }
 }
 
 /* Keep the hover preview measurable while the playhead badge has priority. */

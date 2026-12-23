@@ -53,7 +53,7 @@ class Bezel {
         this.totalOffset = repeat ? this.totalOffset + offset : offset;
         this.lastSeek = now;
         const seconds = Math.round(Math.abs(this.totalOffset));
-        const label = seconds ? `${this.totalOffset > 0 ? '+' : '−'}${seconds}s` : '0s';
+        const label = seconds ? `${this.totalOffset > 0 ? '+' : '−'}${seconds}` : '0';
         this.showSeekBadge(label, target, duration, 'relative');
     }
 
