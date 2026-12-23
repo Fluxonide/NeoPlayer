@@ -132,13 +132,21 @@
     height: 20px;
 }
 
+/* Animate one position so the fill and badge stay together, including at the edges. */
+@property --neoplayer-seek-position {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
 .neoplayer-skip-feedback {
     position: absolute;
     inset-inline: calc(var(--neoplayer-dock-gap) + 2px);
     /* Anchor both rails to the top of the toolbar track. */
-    bottom: 66px;
+    bottom: 60px;
+    height: 6px;
     z-index: 1;
-    --playhead: calc(var(--seek-position) * 100%);
+    --playhead: calc(var(--neoplayer-seek-position) * 100%);
     pointer-events: none;
     opacity: 0;
     container-type: inline-size;
@@ -156,8 +164,7 @@
 
 .neoplayer-skip-rail {
     position: absolute;
-    inset: 0 0 auto;
-    height: 6px;
+    inset: 0;
     background: #626260;
     box-shadow: 0 0 0 1px #101010;
 
@@ -177,10 +184,10 @@
 /* All seek labels replace the playhead at the center of the six-pixel track. */
 .neoplayer-skip-badge {
     position: absolute;
-    bottom: -3px;
+    bottom: 50%;
     left: 0;
     translate: 0 50%;
-    transform: translateX(clamp(0px, calc(var(--seek-position) * 100cqw - 50%), calc(100cqw - 100%)));
+    transform: translateX(clamp(0px, calc(var(--neoplayer-seek-position) * 100cqw - 50%), calc(100cqw - 100%)));
     min-width: 4ch;
     padding: 4px 6px;
     text-align: center;
@@ -197,8 +204,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .neoplayer-skip-feedback[data-active] .neoplayer-skip-badge {
-        transition: transform 100ms ease-out;
+    .neoplayer-skip-feedback[data-active] {
+        transition: --neoplayer-seek-position 100ms ease-out;
     }
 }
 

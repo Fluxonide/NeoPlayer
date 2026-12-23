@@ -42,11 +42,11 @@ class Bezel {
 
     showSeek(offset: number, target: number, duration: number): void {
         const now = performance.now();
-        const repeat = now - this.lastSeek < 900 && (!offset || Math.sign(offset) === Math.sign(this.totalOffset));
+        const repeat = now - this.lastSeek < 900 && Math.sign(offset) === Math.sign(this.totalOffset);
         this.totalOffset = repeat ? this.totalOffset + offset : offset;
         this.lastSeek = now;
         const seconds = Math.round(Math.abs(this.totalOffset));
-        const label = seconds ? `${this.totalOffset > 0 ? '+' : '−'}${seconds}` : '0';
+        const label = `${this.totalOffset > 0 ? '+' : '−'}${seconds || '<1'}`;
         this.showSeekBadge(label, target, duration);
     }
 
@@ -58,7 +58,7 @@ class Bezel {
     private showSeekBadge(label: string, target: number, duration: number): void {
         this.skip.setAttribute('data-active', '');
         this.skipBadge.textContent = label;
-        this.skip.style.setProperty('--seek-position', String(target / duration));
+        this.skip.style.setProperty('--neoplayer-seek-position', String(target / duration));
         const animation = this.showFeedback(this.skip);
         this.skipAnimation = animation;
         const { playedBarWrap, barPreview } = this.template;
