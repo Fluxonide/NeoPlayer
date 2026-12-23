@@ -7,15 +7,15 @@ pageClass: release-notes
 
 <nav class="release-links" aria-label="Latest releases">
   <a href="#stable">Latest stable <strong>1.4.0</strong></a>
-  <a href="#preview">Latest preview <strong>1.4.1-rc.3</strong></a>
+  <a href="#preview">Latest preview <strong>1.4.1-rc.3.2</strong></a>
 </nav>
 
-## 1.4.1-rc.3 · Preview {#preview}
+## 1.4.1-rc.3.2 · Preview {#preview}
 
 Try the [live demo](/#live-demo) or install the release candidate.
 
 ```bash
-npm install neoplayer@1.4.1-rc.3
+npm install neoplayer@1.4.1-rc.3.2
 ```
 
 ### Shortcut hints and five-second skips
@@ -28,7 +28,7 @@ The skip buttons now jump five seconds, just like the arrow keys. Use **J** and 
 
 ### Timeline feedback
 
-All seek badges—both relative skips and percentage jumps—anchor directly to the progress track as a compact playhead badge, while unbuffered seeks pin the skip rail.
+Press **→** twice to skip ten seconds. The badge changes from **+5** to **+10** and moves with the progress bar, even when the controls are hidden. Press **←** to start counting in the other direction.
 
 ![The +5 relative skip badge anchored on the progress track at 00:43](./relative-skip.webp)
 
@@ -47,6 +47,20 @@ The speed badge appears at the top of the video, even when the controls are hidd
 The right-click context menu has a refreshed layout with compact icon-backed rows. Custom `contextmenu` entries can also set an `icon` (`'info'`, `'keyboard'`, `'author'`, or `'player'`).
 
 ![NeoPlayer right-click context menu with icons for Video info, Keyboard shortcuts, About author, and NeoPlayer version](./contextmenu.webp)
+
+::: details 1.4.1-rc.3.2 changes
+
+- The larger seek badge and progress bar move together. The playhead square disappears immediately while the badge is visible.
+- Skipping backward at the start or forward at the end no longer triggers another seek.
+- Switching videos or quality clears the previous seek badge. Hover previews have more space above the timeline.
+
+:::
+
+::: details 1.4.1-rc.3.1 changes
+
+- The timeline and seek badge appear and fade together, including when a video is buffering.
+
+:::
 
 ::: details 1.4.1-rc.3 changes
 
@@ -69,6 +83,8 @@ The right-click context menu has a refreshed layout with compact icon-backed row
 - Changed control bar skip buttons from 10 seconds to 5 seconds.
 - Added the skip feedback badge, slim timeline rail, percentage seek display, and compact speed feedback badge.
 - Fixed desktop/percentage seek auto-hide, skip badge and preview overlap, and bezel feedback cancellation on 2× boost start.
+
+![The original 30% badge with playback time above the timeline in 1.4.1-rc.1](./1.4.1-rc.1.webp)
 
 :::
 
