@@ -6,16 +6,15 @@ pageClass: release-notes
 # What’s new
 
 <nav class="release-links" aria-label="Latest releases">
-  <a href="#stable">Latest stable <strong>1.4.0</strong></a>
-  <a href="#preview">Latest preview <strong>1.4.1-rc.3.2</strong></a>
+  <a href="#stable">Latest stable <strong>1.4.1</strong></a>
 </nav>
 
-## 1.4.1-rc.3.2 · Preview {#preview}
+## 1.4.1 · Stable {#stable}
 
-Try the [live demo](/#live-demo) or install the release candidate.
+Try the [live demo](/#live-demo) or install the latest release.
 
 ```bash
-npm install neoplayer@1.4.1-rc.3.2
+npm install neoplayer@1.4.1
 ```
 
 ### Shortcut hints and five-second skips
@@ -47,6 +46,20 @@ The speed badge appears at the top of the video, even when the controls are hidd
 The right-click context menu has a refreshed layout with compact icon-backed rows. Custom `contextmenu` entries can also set an `icon` (`'info'`, `'keyboard'`, `'author'`, or `'player'`).
 
 ![NeoPlayer right-click context menu with icons for Video info, Keyboard shortcuts, About author, and NeoPlayer version](./contextmenu.webp)
+
+### Notices and screenshots
+
+Toast notices use a crisp, opaque surface with a left accent bar and `role="status"` live-region updates. Taking a screenshot now includes the capture timestamp in the notice.
+
+![Screenshot notice toast showing ✓ Screenshot · 00:00:38](./notice.webp)
+
+::: details 1.4.1 changes
+
+- Restyled notice toasts with dock-gap anchoring, opaque surfaces, `prefers-reduced-motion` support, and `role="status"` accessibility attributes.
+- Defaulted `notice()` opacity to `1` and included the video timestamp in screenshot notices.
+- Refined error, quality-switching, and Picture-in-Picture notice copy, and removed extra margin on the time display button.
+
+:::
 
 ::: details 1.4.1-rc.3.2 changes
 
@@ -88,7 +101,7 @@ The right-click context menu has a refreshed layout with compact icon-backed row
 
 :::
 
-## 1.4.0 · Stable {#stable}
+## 1.4.0 {#v1-4-0}
 
 ### Quality and chapters in Settings
 
