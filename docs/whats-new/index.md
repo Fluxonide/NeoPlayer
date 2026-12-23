@@ -63,6 +63,15 @@ The right-click context menu has a refreshed layout with compact icon-backed row
 
 :::
 
+::: details 1.4.1-rc.1 changes
+
+- Added keyboard shortcut tooltips (`<kbd>` badges) to control bar buttons and `exit-fullscreen` / `exit-web-fullscreen` translations.
+- Changed control bar skip buttons from 10 seconds to 5 seconds.
+- Added the skip feedback badge, slim timeline rail, percentage seek display, and compact speed feedback badge.
+- Fixed desktop/percentage seek auto-hide, skip badge and preview overlap, and bezel feedback cancellation on 2× boost start.
+
+:::
+
 ## 1.4.0 · Stable {#stable}
 
 ### Quality and chapters in Settings
