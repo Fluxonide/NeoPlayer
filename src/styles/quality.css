@@ -1,0 +1,49 @@
+.neoplayer-controller {
+    .neoplayer-icons {
+        .neoplayer-setting {
+            .neoplayer-quality-choice {
+                &:disabled {
+                    cursor: default;
+                    background: transparent;
+                }
+                strong {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    margin-left: 12px;
+                }
+                &:enabled strong {
+                    color: var(--neoplayer-accent);
+                    &::after {
+                        content: "  ›";
+                        font-size: 18px;
+                    }
+                }
+            }
+            .neoplayer-quality-page {
+                animation: neoplayer-quality-enter 150ms ease-out;
+                .neoplayer-quality-back {
+                    position: sticky;
+                    top: 0;
+                    z-index: 1;
+                    background: var(--neoplayer-surface);
+                    border-bottom: 1px solid #ffffff26;
+                    color: var(--neoplayer-accent);
+                }
+                button {
+                    text-align: left;
+                    overflow-wrap: anywhere;
+                    min-height: 38px;
+                    &[aria-pressed="true"] {
+                        color: var(--neoplayer-accent);
+                        background: #ffffff0f;
+                        box-shadow: inset 3px 0 var(--neoplayer-accent);
+                        &::after {
+                            content: "✓";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

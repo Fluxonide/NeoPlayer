@@ -1,0 +1,227 @@
+.neoplayer:fullscreen .neoplayer-full-icon,
+.neoplayer-fulled .neoplayer-full-in-icon,
+.neoplayer:has(.neoplayer-subtitle:not(.neoplayer-subtitle-hide)) .neoplayer-subtitle-icon {
+    --neoplayer-icon-color: var(--neoplayer-accent);
+}
+
+.neoplayer-controller .neoplayer-icons {
+    .neoplayer-ptime {
+        color: #fff;
+    }
+
+    .neoplayer-dtime {
+        color: #bcbcb5;
+    }
+
+    .neoplayer-speed-indicator:is(:hover, :focus-visible, [aria-expanded="true"]) {
+        border-color: var(--neoplayer-accent);
+    }
+
+    .neoplayer-speed-indicator[data-balloon]::after {
+        bottom: calc(100% + 31px);
+    }
+
+    .neoplayer-speed-indicator[aria-expanded="true"]::after {
+        display: none;
+    }
+
+    @container (max-width: 780px) {
+        .neoplayer-volume .neoplayer-volume-bar-wrap {
+            position: absolute;
+            left: 100%;
+            background: var(--neoplayer-surface);
+            z-index: 3;
+        }
+
+        .neoplayer-volume:is(:hover, .neoplayer-volume-active, :has(:focus-visible)) ~ .neoplayer-time {
+            visibility: hidden;
+        }
+
+        .neoplayer-full .neoplayer-full-in-icon {
+            display: none;
+        }
+    }
+
+    @container (max-width: 680px) {
+        .neoplayer-icon.neoplayer-skip {
+            display: none;
+        }
+    }
+
+    @container (max-width: 560px) {
+        .neoplayer-tools:has(.neoplayer-icon) {
+            position: absolute;
+            bottom: 67px;
+            right: 0;
+            background: var(--neoplayer-surface);
+            border: 1px solid #68665e;
+            box-shadow: 2px 2px #101010;
+        }
+
+        .neoplayer-time {
+            font-size: 0;
+        }
+
+        .neoplayer-ptime {
+            font-size: 14px;
+        }
+
+        .neoplayer-dtime {
+            display: none;
+        }
+    }
+
+    @container (max-width: 440px) {
+        .neoplayer-speed-wrap {
+            display: none;
+        }
+
+        .neoplayer-icon,
+        .neoplayer-icon.neoplayer-volume-icon {
+            width: 32px;
+        }
+    }
+}
+
+/* Keep transport controls on the main row when there are no extra tracks or menus. */
+.neoplayer-no-danmaku .neoplayer-controller:not(:has(.neoplayer-subtitles, .neoplayer-subtitle-btn, .neoplayer-airplay-icon, .neoplayer-chromecast-icon)) {
+    @container (min-width: 540px) {
+        .neoplayer-icons .neoplayer-icon.neoplayer-skip {
+            display: inline-block;
+        }
+    }
+
+    @container (440px <= width <= 560px) {
+        .neoplayer-icons .neoplayer-time {
+            font-size: 14px;
+        }
+
+        .neoplayer-icons .neoplayer-dtime {
+            display: inline;
+        }
+    }
+
+    @container (min-width: 350px) {
+        .neoplayer-icons .neoplayer-speed-wrap {
+            display: inline-flex;
+        }
+    }
+
+    @container (min-width: 275px) {
+        .neoplayer-icons .neoplayer-tools:not(:empty) {
+            position: static;
+            background: none;
+            border: none;
+            box-shadow: none;
+        }
+    }
+}
+
+.neoplayer-controller .neoplayer-icons button.neoplayer-time {
+    /* The reserved minus sign already separates the clock from volume. */
+    margin-inline-start: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    &[aria-pressed="false"] .neoplayer-ptime::before {
+        content: "−";
+        visibility: hidden;
+    }
+    &:is(:hover, :focus-visible, [aria-pressed="true"]) .neoplayer-ptime {
+        color: var(--neoplayer-accent);
+    }
+}
+
+.neoplayer-chapter-mark {
+    position: absolute;
+    top: 7px;
+    height: 6px;
+    width: 3px;
+    transform: translateX(-50%);
+    background: #111;
+    box-shadow: 1px 0 #fff9;
+    pointer-events: none;
+}
+.neoplayer-chapters {
+    border-bottom: 1px solid #ffffff26;
+    summary {
+        cursor: pointer;
+        padding: 9px 10px;
+        color: var(--neoplayer-accent);
+    }
+    button {
+        text-align: left;
+        overflow-wrap: anywhere;
+        gap: 10px;
+    }
+    strong {
+        font-variant-numeric: tabular-nums;
+        flex: none;
+    }
+}
+
+.neoplayer .neoplayer-chapters button[aria-current="true"] {
+    box-shadow: inset 3px 0 var(--neoplayer-accent);
+    background: #ffffff10;
+    color: var(--neoplayer-accent);
+}
+
+.neoplayer-boosting .neoplayer-bezel::after,
+.neoplayer-speed-feedback {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    background: var(--neoplayer-surface);
+    color: var(--neoplayer-accent);
+    box-shadow: 3px 3px #101010;
+    border: 1px solid currentColor;
+    font:
+        800 14px / 18px system-ui,
+        sans-serif;
+    pointer-events: none;
+}
+
+.neoplayer-boosting .neoplayer-bezel::after {
+    content: "▶▶  2×";
+}
+
+.neoplayer-speed-feedback {
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 18px 48px;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    opacity: 0;
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+        content: "▶▶";
+        font-size: 11px;
+    }
+}
+
+.neoplayer-boosting .neoplayer-speed-feedback {
+    display: none;
+}
+
+@keyframes neoplayer-quality-enter {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .neoplayer .neoplayer-controller .neoplayer-setting :is(.neoplayer-setting-box, .neoplayer-slider-top, .neoplayer-slider-bottom, .neoplayer-quality-page) {
+        transition: none !important;
+        animation: none !important;
+    }
+}

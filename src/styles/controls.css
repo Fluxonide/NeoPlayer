@@ -1,0 +1,38 @@
+.neoplayer-controller-mask {
+    background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAADGCAYAAAAT+OqFAAAAdklEQVQoz42QQQ7AIAgEF/T/D+kbq/RWAlnQyyazA4aoAB4FsBSA/bFjuF1EOL7VbrIrBuusmrt4ZZORfb6ehbWdnRHEIiITaEUKa5EJqUakRSaEYBJSCY2dEstQY7AuxahwXFrvZmWl2rh4JZ07z9dLtesfNj5q0FU3A5ObbwAAAABJRU5ErkJggg==)
+        repeat-x bottom;
+    height: 98px;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    transition: all 0.3s ease;
+}
+
+.neoplayer-controller {
+    container-type: inline-size;
+    position: absolute;
+    bottom: 10px;
+    left: var(--neoplayer-dock-gap);
+    right: var(--neoplayer-dock-gap);
+    height: var(--neoplayer-dock-height);
+    background: #181816f5;
+    border: 2px solid #090909;
+    box-shadow:
+        3px 3px 0 #080808,
+        inset 0 0 0 1px #ffffff30;
+    user-select: none;
+    transition:
+        opacity 0.2s,
+        transform 0.2s;
+
+    &.neoplayer-controller-comment {
+        .neoplayer-icons.neoplayer-icons-left,
+        .neoplayer-icons.neoplayer-icons-right {
+            display: none;
+        }
+
+        .neoplayer-icons.neoplayer-comment-box {
+            display: block;
+        }
+    }
+}

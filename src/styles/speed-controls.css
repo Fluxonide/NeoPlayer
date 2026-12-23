@@ -1,0 +1,195 @@
+.neoplayer-controller {
+    .neoplayer-icons {
+        .neoplayer-setting {
+            .neoplayer-setting-speed-panel {
+                --speed-slider-control-size: 32px;
+                border-bottom: 1px solid #ffffff26;
+                margin-bottom: 5px;
+
+                .neoplayer-setting-speed-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 7px 10px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+                }
+
+                .neoplayer-setting-speed-current {
+                    color: var(--neoplayer-accent);
+                    font:
+                        600 14px / 20px system-ui,
+                        sans-serif;
+                    font-weight: 700;
+                    white-space: nowrap;
+                }
+
+                .neoplayer-setting-speed-custom {
+                    padding: 8px 10px;
+                }
+
+                .neoplayer-speed-slider-wrap {
+                    position: relative;
+                    width: 100%;
+                    padding: 0;
+                    box-sizing: border-box;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+
+                .neoplayer-speed-slider-btn {
+                    border-radius: 0;
+                    position: relative;
+                    flex-shrink: 0;
+                    box-sizing: border-box;
+                    border: 1px solid #55554e;
+                    background: #30302d;
+                    color: rgba(255, 255, 255, 0.85);
+                    font-size: 0;
+                    width: var(--speed-slider-control-size);
+                    height: var(--speed-slider-control-size);
+                    cursor: pointer;
+                    padding: 0;
+                    user-select: none;
+                    transition:
+                        color 0.15s ease,
+                        opacity 0.15s ease;
+
+                    &::before,
+                    &.neoplayer-speed-slider-btn-plus::after {
+                        content: "";
+                        position: absolute;
+                        inset: 0;
+                        width: 12px;
+                        height: 2px;
+                        margin: auto;
+                        background: currentColor;
+                    }
+
+                    &.neoplayer-speed-slider-btn-plus::after {
+                        transform: rotate(90deg);
+                    }
+
+                    &:hover {
+                        color: #fff;
+                    }
+
+                    &:active {
+                        transform: scale(0.92);
+                    }
+                }
+
+                .neoplayer-speed-slider-inner {
+                    flex: 1;
+                    min-width: 0;
+                }
+
+                .neoplayer-speed-slider-track {
+                    position: relative;
+                    width: 100%;
+                    height: var(--speed-slider-control-size);
+                    cursor: pointer;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        left: 0;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: 100%;
+                        height: 4px;
+                        background: #575750;
+                    }
+                }
+
+                .neoplayer-speed-slider-filled {
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    height: 4px;
+                    background: var(--neoplayer-accent);
+                    pointer-events: none;
+                    z-index: 1;
+                }
+
+                .neoplayer-speed-slider-thumb {
+                    position: absolute;
+                    top: 50%;
+                    width: 12px;
+                    height: 12px;
+                    background: var(--neoplayer-accent);
+                    border: 2px solid #20201e;
+                    transform: translate(-50%, -50%);
+                    cursor: grab;
+                    z-index: 3;
+
+                    &.neoplayer-speed-slider-thumb-active {
+                        cursor: grabbing;
+                    }
+                }
+
+                .neoplayer-speed-slider-tick {
+                    position: absolute;
+                    top: 50%;
+                    width: 5px;
+                    height: 5px;
+                    background: #96968d;
+                    transform: translate(-50%, -50%);
+                    z-index: 2;
+                    pointer-events: none;
+                    transition: background 0.15s ease;
+
+                    &.neoplayer-speed-slider-tick-filled,
+                    &.neoplayer-speed-slider-tick-active {
+                        background: var(--neoplayer-accent);
+                    }
+                }
+
+                .neoplayer-setting-speed-list {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 6px;
+                    padding: 0 10px 10px;
+                }
+            }
+
+            .neoplayer-setting-item {
+                height: 30px;
+                padding: 5px 10px;
+                box-sizing: border-box;
+                cursor: pointer;
+                position: relative;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.1);
+                }
+            }
+
+            .neoplayer-setting-speed-item {
+                border-radius: 0;
+                min-width: 0;
+                padding: 6px 2px;
+                border: 0;
+                background: #30302d;
+                color: #eee;
+                font:
+                    600 14px / 20px system-ui,
+                    sans-serif;
+                text-align: center;
+                white-space: nowrap;
+                cursor: pointer;
+                box-sizing: border-box;
+
+                &:hover {
+                    background: #45453f;
+                }
+
+                &.neoplayer-setting-speed-item-active {
+                    background: var(--neoplayer-accent);
+                    color: #191919;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,75 @@
+.neoplayer-controller {
+    .neoplayer-icons {
+        .neoplayer-setting {
+            .neoplayer-setting-danmaku {
+                padding: 5px 0;
+
+                .neoplayer-label {
+                    padding: 0 10px;
+                    display: inline;
+                }
+
+                &:hover {
+                    .neoplayer-label {
+                        display: none;
+                    }
+
+                    .neoplayer-danmaku-bar-wrap {
+                        display: inline-block;
+                    }
+                }
+
+                &.neoplayer-setting-danmaku-active {
+                    .neoplayer-label {
+                        display: none;
+                    }
+
+                    .neoplayer-danmaku-bar-wrap {
+                        display: inline-block;
+                    }
+                }
+
+                .neoplayer-danmaku-bar-wrap {
+                    padding: 0 10px;
+                    box-sizing: border-box;
+                    display: none;
+                    vertical-align: middle;
+                    height: 100%;
+                    width: 100%;
+
+                    .neoplayer-danmaku-bar {
+                        position: relative;
+                        top: 8.5px;
+                        width: 100%;
+                        height: 3px;
+                        background: #fff;
+                        transition: all 0.3s ease-in-out;
+
+                        .neoplayer-danmaku-bar-inner {
+                            position: absolute;
+                            bottom: 0;
+                            left: 0;
+                            height: 100%;
+                            transition: all 0.1s ease;
+                            background: #aaa;
+                            will-change: width;
+
+                            .neoplayer-thumb {
+                                position: absolute;
+                                top: 0;
+                                right: 5px;
+                                margin-top: -4px;
+                                margin-right: -10px;
+                                height: 11px;
+                                width: 11px;
+                                cursor: pointer;
+                                transition: all 0.3s ease-in-out;
+                                background: #aaa;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

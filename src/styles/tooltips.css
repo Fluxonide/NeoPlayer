@@ -1,0 +1,107 @@
+.neoplayer [data-balloon] {
+    position: relative;
+
+    &::after {
+        content: attr(data-balloon);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translate(-50%, 4px);
+        padding: 0.3em 0.7em;
+        background: var(--neoplayer-surface);
+        border: 1px solid #68665e;
+        box-shadow: 3px 3px 0 #101010;
+        border-radius: 0;
+        color: #fff;
+        font-size: 12px;
+        line-height: 1.2;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition:
+            opacity 0.18s ease-out,
+            transform 0.18s ease-out;
+        z-index: 10;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.neoplayer [data-balloon=""]::after {
+    display: none;
+}
+
+.neoplayer [aria-keyshortcuts][data-balloon]::after {
+    display: none;
+}
+
+.neoplayer .neoplayer-shortcut-tip {
+    position: absolute;
+    z-index: 10;
+    bottom: calc(100% + 28px);
+    left: 50%;
+    --tip-x: -50%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 6px 5px 10px;
+    background: var(--neoplayer-surface);
+    color: #fff;
+    border: 1px solid #68665e;
+    box-shadow: 3px 3px #101010;
+    font:
+        650 13px / 18px system-ui,
+        sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(var(--tip-x), 4px);
+    transition:
+        opacity 100ms ease-out,
+        transform 120ms ease-out;
+
+    kbd {
+        min-width: 20px;
+        font: 800 12px / 19px monospace;
+        text-align: center;
+        color: #101010;
+        background: var(--neoplayer-accent);
+        box-shadow: 0 2px #000;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+        transform: translateX(var(--tip-x));
+    }
+}
+
+.neoplayer button:is(:hover, :focus-visible) > .neoplayer-shortcut-tip {
+    opacity: 1;
+    transform: translateX(var(--tip-x));
+    transition-delay: 160ms;
+}
+
+.neoplayer :is(.neoplayer-full-in-icon, .neoplayer-full-icon) > .neoplayer-shortcut-tip,
+.neoplayer .neoplayer-full-icon[data-balloon]::after {
+    left: auto;
+    right: 0;
+    --tip-x: 0px;
+    transform: translateX(0);
+}
+
+.neoplayer :is(.neoplayer-skip:first-child, .neoplayer-play-icon) > .neoplayer-shortcut-tip {
+    left: 0;
+    --tip-x: 0px;
+}
+
+@container (max-width: 560px) {
+    .neoplayer .neoplayer-camera-icon > .neoplayer-shortcut-tip {
+        left: auto;
+        right: 0;
+        --tip-x: 0px;
+    }
+}

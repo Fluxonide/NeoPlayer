@@ -1,0 +1,112 @@
+.neoplayer-controller {
+    .neoplayer-icons {
+        &:has(.neoplayer-setting-box-open) {
+            .neoplayer-setting-icon,
+            .neoplayer-speed-indicator {
+                position: relative;
+                z-index: 2;
+            }
+        }
+
+        .neoplayer-setting {
+            display: inline-block;
+            height: 100%;
+
+            .neoplayer-setting-box {
+                position: absolute;
+                right: 0;
+                bottom: 67px;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                box-sizing: border-box;
+                overflow-x: hidden;
+                transform-origin: bottom right;
+                transform: translateY(6px) scale(0.97);
+                transition:
+                    opacity 120ms ease,
+                    transform 160ms ease-out,
+                    visibility 160ms;
+                width: min(292px, calc(100cqi - 20px));
+                max-height: min(70vh, var(--neoplayer-menu-height, 70vh));
+                background: var(--neoplayer-surface);
+                border: 1px solid #68665e;
+                box-shadow: 3px 3px 0 #101010;
+
+                padding: 0 0 5px;
+                overflow-y: auto;
+                scrollbar-width: thin;
+                overscroll-behavior: contain;
+                font:
+                    600 14px / 20px system-ui,
+                    sans-serif;
+                font-variant-numeric: tabular-nums;
+                color: #eee;
+                z-index: 2;
+
+                &.neoplayer-speed-only {
+                    padding-bottom: 0;
+
+                    > :not(.neoplayer-setting-speed-panel) {
+                        display: none;
+                    }
+
+                    .neoplayer-setting-speed-panel {
+                        margin-bottom: 0;
+                        border-bottom: 0;
+                    }
+                }
+
+                &:has(> .neoplayer-quality-page:not([hidden])) > :not(.neoplayer-quality-page) {
+                    display: none;
+                }
+
+                &.neoplayer-setting-box-open {
+                    transform: none;
+                    transition-timing-function: ease-out, cubic-bezier(0.2, 0.9, 0.25, 1.18), linear;
+                    opacity: 1;
+                    visibility: visible;
+                    pointer-events: auto;
+                }
+            }
+
+            .neoplayer-setting-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                box-sizing: border-box;
+                width: 100%;
+                padding: 6px 10px;
+                background: transparent;
+                border: 0;
+                color: inherit;
+                font: inherit;
+
+                &[hidden] {
+                    display: none;
+                }
+                strong {
+                    color: #ccc;
+                }
+            }
+
+            button.neoplayer-setting-row {
+                cursor: pointer;
+                &:hover {
+                    background: #ffffff12;
+                }
+                span {
+                    min-width: 52px;
+                    padding: 3px 0;
+                    background: #383834;
+                    text-align: center;
+                }
+                &[aria-pressed="true"] span,
+                &:hover span {
+                    background: var(--neoplayer-accent);
+                    color: #191919;
+                }
+            }
+        }
+    }
+}

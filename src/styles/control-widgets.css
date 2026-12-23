@@ -1,0 +1,103 @@
+.neoplayer-controller {
+    .neoplayer-icons {
+        .neoplayer-full {
+            display: flex;
+            height: 100%;
+        }
+
+        .neoplayer-comment {
+            display: inline-block;
+            height: 100%;
+        }
+
+        .neoplayer-label {
+            color: #eee;
+            font-size: 13px;
+            display: inline-block;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .neoplayer-toggle {
+            width: 32px;
+            height: 20px;
+            text-align: center;
+            font-size: 0;
+            vertical-align: middle;
+            position: absolute;
+            top: 5px;
+            right: 10px;
+
+            input {
+                max-height: 0;
+                max-width: 0;
+                display: none;
+            }
+
+            input + label {
+                display: inline-block;
+                position: relative;
+                border: 1px solid rgb(223, 223, 223);
+                height: 20px;
+                width: 32px;
+                box-sizing: border-box;
+                cursor: pointer;
+                transition: 0.2s ease-in-out;
+            }
+
+            input + label:before {
+                content: "";
+                position: absolute;
+                display: block;
+                height: 18px;
+                width: 18px;
+                top: 0;
+                left: 0;
+                transition: 0.2s ease-in-out;
+            }
+
+            input + label:after {
+                content: "";
+                position: absolute;
+                display: block;
+                left: 0;
+                top: 0;
+                background: #fff;
+                transition: 0.2s ease-in-out;
+                height: 18px;
+                width: 18px;
+            }
+
+            input:checked + label {
+                border-color: rgba(255, 255, 255, 0.5);
+            }
+
+            input:checked + label:before {
+                width: 30px;
+                background: #54534a;
+            }
+
+            input:checked + label:after {
+                background: var(--neoplayer-accent);
+                left: 12px;
+            }
+        }
+    }
+}
+
+.neoplayer-mobile-play {
+    display: none;
+    width: 50px;
+    height: 50px;
+    border: none;
+    background-color: transparent;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    position: absolute;
+    bottom: 0;
+    opacity: 0.8;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}

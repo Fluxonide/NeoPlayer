@@ -1,0 +1,28 @@
+@import "./animations.css";
+@import "./player.css";
+@import "./tooltips.css";
+@import "./playback-feedback.css";
+@import "./controls.css";
+@import "./timeline.css";
+@import "./toolbar.css";
+@import "./transport.css";
+@import "./volume.css";
+@import "./subtitle-menu.css";
+@import "./settings.css";
+@import "./quality.css";
+@import "./speed-controls.css";
+@import "./danmaku-settings.css";
+@import "./control-widgets.css";
+@import "./control-states.css";
+@import "./danmaku.css";
+@import "./logo.css";
+@import "./context-menu.css";
+@import "./notifications.css";
+@import "./captions.css";
+@import "./video.css";
+@import "./info-panel.css";
+
+.neoplayer {
+    --neoplayer-accent: var(--neoplayer-theme, #ffdf6e);
+    --neoplayer-surface: #20201e;
+}

@@ -1,0 +1,57 @@
+.neoplayer-controller {
+    .neoplayer-icons {
+        .neoplayer-subtitle-btn {
+            display: inline-block;
+            height: 100%;
+        }
+
+        .neoplayer-subtitles {
+            display: inline-block;
+            height: 100%;
+
+            .neoplayer-subtitles-box {
+                position: absolute;
+                right: 0;
+                bottom: 67px;
+                transform: translateY(10px) scale(0.95);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                width: fit-content;
+                max-width: 240px;
+                min-width: 120px;
+                background: var(--neoplayer-surface);
+                border: 1px solid #68665e;
+                box-shadow: 3px 3px 0 #101010;
+
+                padding: 7px 0;
+                overflow: auto;
+                z-index: 2;
+
+                &.neoplayer-subtitles-panel {
+                    display: block;
+                }
+
+                &.neoplayer-subtitles-box-open {
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                    visibility: visible;
+                    pointer-events: auto;
+                }
+            }
+
+            .neoplayer-subtitles-item {
+                height: 30px;
+                padding: 5px 10px;
+                box-sizing: border-box;
+                cursor: pointer;
+                position: relative;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.1);
+                }
+            }
+        }
+    }
+}
