@@ -113,7 +113,7 @@ const player = new NeoPlayer({
 
 ## Player controls
 
-Move the pointer over the video to reveal the controls. The skip buttons move 5 seconds at a time. Hover over the speaker to expand the volume slider. The fullscreen controls let you fill the page or enter browser fullscreen.
+Move the pointer over the video to reveal the controls. The skip buttons move 5 seconds at a time. The playhead shows the net change as you skip. Press **←**, **→**, **→** in quick succession to see **−5**, **0**, **+5**. Hover over the speaker to expand the volume slider. The fullscreen controls let you fill the page or enter browser fullscreen.
 
 On desktop, the controls hide after three seconds of inactivity, even when paused. Move the mouse over the video to bring them back. They stay visible while you use a menu or scrub the timeline.
 
