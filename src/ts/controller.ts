@@ -58,7 +58,11 @@ class Controller {
 
         this.initHighlights();
         this.player.on('durationchange', () => this.renderChapters());
-        this.player.on('emptied', () => this.renderChapters());
+        this.player.on('emptied', () => {
+            this.player.bezel.dismissSkip();
+            this.renderChapters();
+        });
+        this.player.on('quality_start', () => this.player.bezel.dismissSkip());
         this.initAirplayButton();
         this.initChromecastButton();
 
@@ -107,6 +111,7 @@ class Controller {
         if (!Number.isFinite(video.duration) || video.duration <= 0) return;
         const start = video.currentTime;
         const target = Math.max(0, Math.min(start + offset, end, video.duration));
+        if (!Number.isFinite(target) || target === start) return;
         this.player.seek(target, true);
         if (!utils.isMobile && this.isShow()) this.setAutoHide();
         bezel.showSeek(target - start, target, video.duration);
