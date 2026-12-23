@@ -394,7 +394,7 @@ class Setting {
     }
 
     private openPanel(): void {
-        const height = Math.max(80, this.player.container.clientHeight - 100);
+        const height = Math.max(80, this.player.container.clientHeight - 107);
         this.player.template.settingBox.style.setProperty('--neoplayer-menu-height', `${height}px`);
         this.player.template.settingBox.classList.add('neoplayer-setting-box-open');
     }

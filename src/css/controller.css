@@ -14,7 +14,7 @@
     bottom: 10px;
     left: var(--neoplayer-dock-gap);
     right: var(--neoplayer-dock-gap);
-    height: 54px;
+    height: var(--neoplayer-dock-height);
     background: #181816f5;
     border: 2px solid #090909;
     box-shadow:
@@ -620,7 +620,7 @@
             .neoplayer-subtitles-box {
                 position: absolute;
                 right: 0;
-                bottom: 60px;
+                bottom: 67px;
                 transform: translateY(10px) scale(0.95);
                 opacity: 0;
                 visibility: hidden;
@@ -677,7 +677,7 @@
             .neoplayer-setting-box {
                 position: absolute;
                 right: 0;
-                bottom: 60px;
+                bottom: 67px;
                 opacity: 0;
                 visibility: hidden;
                 pointer-events: none;
@@ -1198,7 +1198,7 @@
     }
 
     .neoplayer-speed-indicator[data-balloon]::after {
-        bottom: calc(100% + 24px);
+        bottom: calc(100% + 31px);
     }
 
     .neoplayer-speed-indicator[aria-expanded="true"]::after {
@@ -1231,7 +1231,7 @@
     @container (max-width: 560px) {
         .neoplayer-tools:has(.neoplayer-icon) {
             position: absolute;
-            bottom: 58px;
+            bottom: 67px;
             right: 0;
             background: var(--neoplayer-surface);
             border: 1px solid #68665e;
