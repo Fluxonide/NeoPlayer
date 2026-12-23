@@ -137,6 +137,7 @@
     inset-inline: calc(var(--neoplayer-dock-gap) + 2px);
     /* Anchor both rails to the top of the toolbar track. */
     bottom: 66px;
+    z-index: 1;
     --playhead: calc(var(--seek-position) * 100%);
     pointer-events: none;
     opacity: 0;
@@ -154,70 +155,40 @@
     inset: 0 0 auto;
 }
 
-.neoplayer-skip-badge {
-    position: absolute;
-    bottom: calc(100% + 14px);
-    left: 0;
-    transform: translateX(clamp(0px, calc(var(--seek-position) * 100cqw - 50%), calc(100cqw - 100%)));
-    display: flex;
-    align-items: center;
-    background: var(--neoplayer-surface);
-    color: white;
-    font: bold 13px / 1.2 monospace;
-    white-space: nowrap;
-    border: 2px solid #101010;
-    box-shadow: 3px 3px #101010;
-
-    strong {
-        min-width: 5ch;
-        padding: 6px 4px;
-        text-align: center;
-        color: #101010;
-        background: var(--neoplayer-accent);
-    }
-
-    span {
-        padding: 0 8px;
-    }
+/* Start each new seek at its target. Only visible badges transition between skips. */
+.neoplayer-skip-feedback:not([data-active]) .neoplayer-skip-badge {
+    display: none;
 }
 
-/* Relative skips temporarily replace the playhead on the six-pixel track. */
-.neoplayer-skip-feedback:has([data-kind="relative"]) {
-    z-index: 1;
-    &::after {
-        display: none;
-    }
-    .neoplayer-skip-badge {
-        bottom: -3px;
-        translate: 0 50%;
-        background: var(--neoplayer-accent);
-        border-radius: 0;
-        box-shadow: 1px 1px #101010;
-        strong {
-            min-width: 4ch;
-            padding: 4px 6px;
-            font:
-                800 14px / 16px system-ui,
-                sans-serif;
-            font-variant-numeric: tabular-nums;
-        }
-        span {
-            display: none;
-        }
-    }
+/* All seek labels replace the playhead at the center of the six-pixel track. */
+.neoplayer-skip-badge {
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    translate: 0 50%;
+    transform: translateX(clamp(0px, calc(var(--seek-position) * 100cqw - 50%), calc(100cqw - 100%)));
+    min-width: 4ch;
+    padding: 4px 6px;
+    text-align: center;
+    white-space: nowrap;
+    font:
+        800 14px / 16px system-ui,
+        sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: #101010;
+    background: var(--neoplayer-accent);
+    border: 2px solid #101010;
+    border-radius: 0;
+    box-shadow: 1px 1px #101010;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .neoplayer-skip-feedback[data-active] .neoplayer-skip-badge[data-kind="relative"] {
+    .neoplayer-skip-feedback[data-active] .neoplayer-skip-badge {
         transition: transform 100ms ease-out;
     }
 }
 
-.neoplayer-skip-feedback[data-unbuffered] {
-    z-index: 1;
-}
-
-.neoplayer-skip-feedback[data-active][data-unbuffered] + .neoplayer-controller .neoplayer-bar .neoplayer-thumb {
+.neoplayer-skip-feedback[data-active] + .neoplayer-controller .neoplayer-bar .neoplayer-thumb {
     visibility: hidden;
 }
 
@@ -233,19 +204,6 @@
             top: 0;
         }
     }
-}
-
-/* Keep the pointer on the target even when the badge stops at an edge. */
-.neoplayer-skip-feedback::after {
-    content: "";
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: clamp(6px, var(--playhead), 100% - 6px);
-    transform: translateX(-50%);
-    border: 6px solid transparent;
-    border-top: 8px solid var(--neoplayer-accent);
-    border-bottom: 0;
-    filter: drop-shadow(0 2px #101010);
 }
 
 /* Keep the hover preview measurable while the playhead badge has priority. */

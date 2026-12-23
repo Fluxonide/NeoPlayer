@@ -1,5 +1,4 @@
 import type Template from './template';
-import utils from './utils';
 
 class Bezel {
     private container: HTMLElement;
@@ -15,8 +14,6 @@ class Bezel {
     private skipAnimation?: Animation;
     private previewPriority = false;
     private readonly previewObserver = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => this.checkPreview());
-    private skipDelta = document.createElement('strong');
-    private skipTime = document.createElement('span');
     readonly skipRail = document.createElement('span');
     private lastSeek = 0;
     private totalOffset = 0;
@@ -31,7 +28,6 @@ class Bezel {
         this.skip.setAttribute('aria-hidden', 'true');
         this.skipRail.className = 'neoplayer-skip-rail';
         this.skipBadge.className = 'neoplayer-skip-badge';
-        this.skipBadge.append(this.skipDelta, this.skipTime);
         this.skip.append(this.skipRail, this.skipBadge);
         controller.before(this.skip);
 
@@ -54,15 +50,15 @@ class Bezel {
         this.lastSeek = now;
         const seconds = Math.round(Math.abs(this.totalOffset));
         const label = seconds ? `${this.totalOffset > 0 ? '+' : '−'}${seconds}` : '0';
-        this.showSeekBadge(label, target, duration, 'relative');
+        this.showSeekBadge(label, target, duration);
     }
 
     showPosition(target: number, duration: number): void {
         this.totalOffset = 0;
-        this.showSeekBadge(`${Math.round((target / duration) * 100)}%`, target, duration, 'absolute');
+        this.showSeekBadge(`${Math.round((target / duration) * 100)}%`, target, duration);
     }
 
-    private showSeekBadge(label: string, target: number, duration: number, kind: 'relative' | 'absolute'): void {
+    private showSeekBadge(label: string, target: number, duration: number): void {
         // Keep the requested position stable for the whole badge animation,
         // even if the stream starts or stops buffering midway through it.
         const { buffered } = this.currentVideo();
@@ -75,10 +71,7 @@ class Bezel {
         }
         this.skip.toggleAttribute('data-unbuffered', !bufferedTarget);
         this.skip.setAttribute('data-active', '');
-        this.skipBadge.dataset.kind = kind;
-        this.skipDelta.textContent = label;
-        const hours = duration >= 3600 && target < 3600 ? '00:' : '';
-        this.skipTime.textContent = `${hours}${utils.secondToTime(target)} / ${utils.secondToTime(duration)}`;
+        this.skipBadge.textContent = label;
         this.skip.style.setProperty('--seek-position', String(target / duration));
         const animation = this.showFeedback(this.skip);
         this.skipAnimation = animation;
