@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="neoplayer-icon-neobrutalist" viewBox="0 0 24 24"
-    aria-hidden="true" focusable="false" fill="none" stroke="var(--neoplayer-icon-color, #fff)" stroke-width="2.5">
-    <path d="M6 16 H3 V4 H21 V16 H18"/>
-    <path d="M6 21 L12 13 L18 21 Z" fill="var(--neoplayer-icon-color, #fff)" stroke="none"/>
-</svg>

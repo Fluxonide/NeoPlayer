@@ -30,7 +30,7 @@ function devDemoPlugin(): Plugin {
         transformIndexHtml(html) {
             return html
                 .replace(/<link rel="stylesheet" href="NeoPlayer\.css">\s*/g, '')
-                .replace('<script src="NeoPlayer.js"></script>', '<script type="module">import NeoPlayer from "/src/ts/index.ts"; window.NeoPlayer = NeoPlayer;</script>')
+                .replace('<script src="NeoPlayer.js"></script>', '<script type="module">import NeoPlayer from "/src/browser.ts"; window.NeoPlayer = NeoPlayer;</script>')
                 .replace('<script src="demo.js"></script>', '<script defer src="demo.js"></script>');
         },
     };
@@ -56,7 +56,7 @@ export default defineConfig({
         cssMinify: 'lightningcss',
         assetsInlineLimit: 40 * 1024,
         lib: {
-            entry: resolve(import.meta.dirname, 'src/ts/index.ts'),
+            entry: resolve(import.meta.dirname, 'src/browser.ts'),
             name: 'NeoPlayer',
             formats: ['es', 'umd'],
             fileName: (format) => (format === 'es' ? 'NeoPlayer.esm.js' : 'NeoPlayer.min.js'),

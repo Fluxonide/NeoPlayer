@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="neoplayer-icon-neobrutalist" viewBox="0 0 24 24"
-    aria-hidden="true" focusable="false" fill="none" stroke="var(--neoplayer-icon-color, #fff)" stroke-width="2.4">
-    <path d="M2 7H22M2 17H22"/>
-    <path class="neoplayer-slider-top" d="M6 4H12V10H6Z" fill="var(--neoplayer-surface)"/>
-    <path class="neoplayer-slider-bottom" d="M12 14H18V20H12Z" fill="var(--neoplayer-surface)"/>
-</svg>

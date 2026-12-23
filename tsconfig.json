@@ -16,12 +16,12 @@
         "sourceMap": true,
         "declaration": true,
         "declarationDir": "./dist/types",
-        "rootDir": "./src/ts",
+        "rootDir": "./src",
         "allowJs": false,
         "resolveJsonModule": true,
         // Rollup handles emit; tsc is used for typecheck only via `npm run typecheck`
         "noEmit": false
     },
-    "include": ["src/ts/**/*"],
+    "include": ["src/**/*"],
     "exclude": ["node_modules", "dist", "docs"]
 }
