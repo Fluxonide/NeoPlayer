@@ -1,7 +1,6 @@
 * text=auto eol=lf
 *.ts text eol=lf
 *.js text eol=lf
-*.less text eol=lf
 *.css text eol=lf
 *.html text eol=lf
 *.json text eol=lf
@@ -9,6 +8,4 @@
 *.svg text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
-*.art text eol=lf
-*.styl text eol=lf
 *.vue text eol=lf
