@@ -135,6 +135,7 @@
 .neoplayer-skip-feedback {
     position: absolute;
     inset-inline: calc(var(--neoplayer-dock-gap) + 2px);
+    /* Anchor both rails to the top of the toolbar track. */
     bottom: 66px;
     --playhead: calc(var(--seek-position) * 100%);
     pointer-events: none;
@@ -149,6 +150,8 @@
 
 .neoplayer-skip-rail {
     display: none;
+    position: absolute;
+    inset: 0 0 auto;
 }
 
 .neoplayer-skip-badge {
@@ -178,17 +181,8 @@
     }
 }
 
-.neoplayer-hide-controller .neoplayer-skip-feedback {
-    bottom: 18px;
-}
-
-/* Pin the fallback rail to the toolbar track while the target is unavailable. */
-.neoplayer:not(.neoplayer-hide-controller) .neoplayer-skip-feedback[data-unbuffered] {
+.neoplayer-skip-feedback[data-unbuffered] {
     z-index: 1;
-    .neoplayer-skip-rail {
-        position: absolute;
-        inset: 0 0 auto;
-    }
 }
 
 .neoplayer-skip-feedback[data-active][data-unbuffered] + .neoplayer-controller .neoplayer-bar .neoplayer-thumb {
