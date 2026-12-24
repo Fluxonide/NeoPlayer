@@ -79,18 +79,18 @@
     }
 }
 
-.neoplayer button:is(:hover, :focus-visible) > .neoplayer-shortcut-tip {
-    opacity: 1;
-    transform: translateX(var(--tip-x));
-    transition-delay: 160ms;
-}
-
 .neoplayer :is(.neoplayer-full-in-icon, .neoplayer-full-icon) > .neoplayer-shortcut-tip,
 .neoplayer .neoplayer-full-icon[data-balloon]::after {
     left: auto;
     right: 0;
     --tip-x: 0px;
     transform: translateX(0);
+}
+
+.neoplayer button:is(:hover, :focus-visible) > .neoplayer-shortcut-tip {
+    opacity: 1;
+    transform: translateX(var(--tip-x));
+    transition-delay: 160ms;
 }
 
 .neoplayer :is(.neoplayer-skip:first-child, .neoplayer-play-icon) > .neoplayer-shortcut-tip {

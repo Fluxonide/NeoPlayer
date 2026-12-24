@@ -167,6 +167,10 @@
     color: var(--neoplayer-accent);
 }
 
+.neoplayer-boost-label {
+    display: none;
+}
+
 .neoplayer-boosting .neoplayer-boost-label,
 .neoplayer-speed-feedback {
     position: absolute;
@@ -182,10 +186,6 @@
         800 14px / 18px system-ui,
         sans-serif;
     pointer-events: none;
-}
-
-.neoplayer-boost-label {
-    display: none;
 }
 
 .neoplayer-boosting .neoplayer-boost-label {
@@ -217,12 +217,5 @@
     to {
         opacity: 1;
         transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .neoplayer .neoplayer-controller .neoplayer-setting :is(.neoplayer-setting-box, .neoplayer-slider-top, .neoplayer-slider-bottom, .neoplayer-quality-page) {
-        transition: none !important;
-        animation: none !important;
     }
 }

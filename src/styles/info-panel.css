@@ -66,10 +66,17 @@
         margin: 0;
     }
 
+    dl > div {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .neoplayer-info-panel-item {
+        grid-template-columns: min(40%, 128px) minmax(0, 1fr);
+    }
     .neoplayer-info-panel-item,
     dl > div {
         display: grid;
-        grid-template-columns: min(40%, 128px) minmax(0, 1fr);
+
         align-items: center;
         gap: 12px;
         padding: 5px 12px;
@@ -83,10 +90,6 @@
     .neoplayer-info-panel-item-title,
     dt {
         color: #ccc;
-    }
-
-    dl > div {
-        grid-template-columns: minmax(0, 1fr) auto;
     }
 
     kbd {

@@ -9,26 +9,6 @@
                     display: inline;
                 }
 
-                &:hover {
-                    .neoplayer-label {
-                        display: none;
-                    }
-
-                    .neoplayer-danmaku-bar-wrap {
-                        display: inline-block;
-                    }
-                }
-
-                &.neoplayer-setting-danmaku-active {
-                    .neoplayer-label {
-                        display: none;
-                    }
-
-                    .neoplayer-danmaku-bar-wrap {
-                        display: inline-block;
-                    }
-                }
-
                 .neoplayer-danmaku-bar-wrap {
                     padding: 0 10px;
                     box-sizing: border-box;
@@ -67,6 +47,15 @@
                                 background: #aaa;
                             }
                         }
+                    }
+                }
+                &:hover,
+                &.neoplayer-setting-danmaku-active {
+                    .neoplayer-label {
+                        display: none;
+                    }
+                    .neoplayer-danmaku-bar-wrap {
+                        display: inline-block;
                     }
                 }
             }

@@ -21,7 +21,9 @@
                 }
             }
             .neoplayer-quality-page {
-                animation: neoplayer-quality-enter 150ms ease-out;
+                @media (prefers-reduced-motion: no-preference) {
+                    animation: neoplayer-quality-enter 150ms ease-out;
+                }
                 .neoplayer-quality-back {
                     justify-content: flex-start;
                     gap: 4px;

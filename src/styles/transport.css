@@ -15,13 +15,13 @@
             right: 8px;
         }
 
-        .neoplayer-tools:empty {
-            display: none;
-        }
-
         .neoplayer-tools {
             display: flex;
             height: 100%;
+        }
+
+        .neoplayer-tools:empty {
+            display: none;
         }
 
         .neoplayer-time,
@@ -106,6 +106,9 @@
                 opacity: 0.8;
             }
 
+            &.neoplayer-play-icon .neoplayer-icon-content {
+                opacity: 1;
+            }
             &:hover,
             &:focus-visible,
             &.neoplayer-setting-icon[aria-expanded="true"],
@@ -136,9 +139,6 @@
                 border: 2px solid #080808;
                 box-shadow: 2px 2px #000;
 
-                .neoplayer-icon-content {
-                    opacity: 1;
-                }
                 svg.neoplayer-icon-neobrutalist {
                     filter: none;
                 }
@@ -183,7 +183,9 @@
                 }
                 .neoplayer-slider-top,
                 .neoplayer-slider-bottom {
-                    transition: transform 190ms cubic-bezier(0.2, 0.9, 0.25, 1.25);
+                    @media (prefers-reduced-motion: no-preference) {
+                        transition: transform 190ms cubic-bezier(0.2, 0.9, 0.25, 1.25);
+                    }
                 }
                 &[aria-expanded="true"] {
                     .neoplayer-slider-top {
