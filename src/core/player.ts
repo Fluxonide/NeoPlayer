@@ -281,9 +281,10 @@ class NeoPlayer {
                 .then(() => {});
         }
 
-        if (this.plugins.hls) {
-            const hlsInst = this.plugins.hls as { startLoad?: (pos?: number) => void };
-            if (typeof hlsInst.startLoad === 'function') {
+        // Restarting an active loader aborts in-flight fragments on slow connections.
+        if (this.plugins.hls && (this.type !== 'hls' || this.options.pluginOptions?.hls?.autoStartLoad === false)) {
+            const hlsInst = this.plugins.hls as { loadingEnabled?: boolean; startLoad?: (pos?: number) => void };
+            if (!hlsInst.loadingEnabled && typeof hlsInst.startLoad === 'function') {
                 hlsInst.startLoad(this.video.currentTime);
             }
         }
