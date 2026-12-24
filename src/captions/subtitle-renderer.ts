@@ -18,7 +18,6 @@ class SubtitleRenderer {
 
     private init(): void {
         this.container.style.fontSize = this.options.fontSize ?? '20px';
-        this.container.style.bottom = this.options.bottom ?? '40px';
         this.container.style.color = this.options.color ?? '#fff';
 
         if (this.video.textTracks && this.video.textTracks[0]) {

@@ -1,17 +1,39 @@
+.neoplayer {
+    --neoplayer-caption-clearance: calc(var(--neoplayer-dock-height) + 28px);
+    --neoplayer-caption-bottom: max(var(--neoplayer-caption-offset, 40px), var(--neoplayer-caption-clearance));
+
+    &.neoplayer-hide-controller:not(:has(.neoplayer-skip-feedback[data-active])) {
+        --neoplayer-caption-clearance: 0px;
+    }
+
+    &:not(.neoplayer-hide-controller) {
+        --neoplayer-caption-clearance: max(calc(var(--neoplayer-dock-height) + 28px), var(--neoplayer-tools-clearance, 0px), var(--neoplayer-preview-clearance, 0px));
+    }
+}
+
 .neoplayer-subtitle {
     position: absolute;
-    bottom: 78px;
+    bottom: var(--neoplayer-caption-bottom);
     width: 90%;
     left: 5%;
     text-align: center;
     color: #fff;
-    text-shadow: 0.5px 0.5px 0.5px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 3px #000;
     font-size: 20px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+
+    p {
+        margin: 0;
+    }
+
     &.neoplayer-subtitle-hide {
         display: none;
     }
 }
 
-.neoplayer-hide-controller .neoplayer-subtitle {
-    bottom: 40px;
+/* Leave the center button in place unless it would cover a cue. */
+.neoplayer.neoplayer-mobile:has(.neoplayer-subtitle:not(.neoplayer-subtitle-hide, :empty)) .neoplayer-mobile-play {
+    top: clamp(27px, calc(100% - var(--neoplayer-caption-bottom) - var(--neoplayer-caption-height, 0px) - 32px), calc(50% - 20px));
 }

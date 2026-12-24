@@ -217,3 +217,37 @@ test('play and settings icons stay centered and readable across theme changes', 
         expect(result.contrast, `${result.name} ${result.theme}`).toBeGreaterThanOrEqual(3);
     }
 });
+
+test('WebVTT cues clear the toolbar, raised tools, mobile play and hidden seek rail', async ({ page }) => {
+    await page.evaluate(async () => {
+        const container = document.querySelector('#player');
+        const url = URL.createObjectURL(await (await fetch('/clip.webm')).blob());
+        const track = URL.createObjectURL(new Blob(['WEBVTT\n\n00:00.000 --> 00:02.900\nFirst line\nSecond line\n'], { type: 'text/vtt' }));
+        window.playerInstance = new window.NeoPlayer({ container, video: { url }, screenshot: true, subtitle: { url: track, bottom: '18px' } });
+    });
+    await page.waitForFunction(() => document.querySelector('track').readyState === 2 && window.playerInstance.video.readyState >= 2);
+    await page.evaluate(() => {
+        window.playerInstance.video.currentTime = 0.5;
+    });
+    const caption = page.locator('.neoplayer-subtitle');
+    await expect(caption.locator('p')).toHaveCount(2);
+    const gap = (selector) => page.evaluate((selector) => document.querySelector(selector).getBoundingClientRect().top - document.querySelector('.neoplayer-subtitle').getBoundingClientRect().bottom, selector);
+    await expect.poll(() => gap('.neoplayer-controller')).toBeGreaterThan(0);
+    await page.locator('#player').evaluate((el) => {
+        el.style.width = '360px';
+        el.style.height = '203px';
+    });
+    await expect.poll(() => gap('.neoplayer-tools')).toBeGreaterThan(0);
+    await page.locator('#player').evaluate((el) => el.classList.add('neoplayer-mobile'));
+    await expect.poll(() => page.evaluate(() => document.querySelector('.neoplayer-subtitle').getBoundingClientRect().top - document.querySelector('.neoplayer-mobile-play').getBoundingClientRect().bottom)).toBeGreaterThan(0);
+    await page.locator('#player').evaluate((el) => el.classList.add('neoplayer-hide-controller'));
+    await expect(caption).toHaveCSS('bottom', '18px');
+    await page.locator('.neoplayer-skip-feedback').evaluate((el) => el.setAttribute('data-active', ''));
+    await expect.poll(() => gap('.neoplayer-skip-badge')).toBeGreaterThan(0);
+    await page.locator('#player').evaluate((el) => {
+        el.classList.remove('neoplayer-hide-controller');
+        el.classList.add('neoplayer-fulled');
+        el.style.setProperty('--neoplayer-caption-offset', '20%');
+    });
+    await expect(caption).toHaveCSS('bottom', '144px');
+});

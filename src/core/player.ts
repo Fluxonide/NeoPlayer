@@ -1,3 +1,4 @@
+import { bindSubtitleLayout } from '../captions/subtitle-layout';
 import { bindPlayerEvents, bindVideoEvents, unbindVideoEvents } from './video-events';
 import { cancelQualitySwitch, switchQuality } from '../media/quality-switching';
 import { showNotice } from '../ui/notifications';
@@ -213,6 +214,7 @@ class NeoPlayer {
         this.contextmenu = new ContextMenu(this);
 
         bindPlayerEvents(this);
+        if (this.options.subtitle) bindSubtitleLayout(this);
         this.initVideo(this.video, this.quality?.type ?? this.options.video.type ?? 'auto');
 
         this.infoPanel = new InfoPanel(this);
