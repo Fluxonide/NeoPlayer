@@ -1,7 +1,8 @@
 {
+    "html": { "experimentalFullSupportEnabled": true },
     "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
     "files": {
-        "includes": ["**", "!dist", "!demo", "!src/assets", "!node_modules", "!docs/.vitepress/dist", "!docs/.vitepress/cache", "!docs/.vuepress/dist", "!docs/node_modules", "!docs/**/*.md"]
+        "includes": ["**", "!dist", "!test-results", "!playwright-report", "!demo", "!src/assets", "!node_modules", "!docs/.vitepress/dist", "!docs/.vitepress/cache", "!docs/.vuepress/dist", "!docs/node_modules", "!docs/**/*.md"]
     },
     "formatter": {
         "enabled": true,
