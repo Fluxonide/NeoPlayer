@@ -1,6 +1,8 @@
 import type { NeoPlayerInstance } from '../types';
+import { closePlayerMenus, rememberFocus } from '../ui/panel-focus';
 
 class SubtitleMenu {
+    private restoreFocus?: () => void;
     private player: NeoPlayerInstance;
 
     constructor(player: NeoPlayerInstance) {
@@ -13,8 +15,8 @@ class SubtitleMenu {
         });
 
         this.player.template.subtitlesButton.addEventListener('click', () => {
-            this.adaptiveHeight();
-            this.show();
+            if (player.template.subtitlesBox.classList.contains('neoplayer-subtitles-box-open')) this.hide();
+            else this.show();
         });
 
         const items = this.player.template.subtitlesItem;
@@ -61,15 +63,27 @@ class SubtitleMenu {
     }
 
     hide(): void {
+        if (!this.player.template.subtitlesBox.classList.contains('neoplayer-subtitles-box-open')) return;
+        this.player.template.subtitlesButton.setAttribute('aria-expanded', 'false');
         this.player.template.subtitlesBox.classList.remove('neoplayer-subtitles-box-open');
         this.player.template.mask.classList.remove('neoplayer-mask-show');
         this.player.controller.disableAutoHide = false;
+        this.restoreFocus?.();
+        this.restoreFocus = undefined;
+        this.player.template.subtitlesBox.inert = true;
     }
 
     show(): void {
+        closePlayerMenus(this.player);
+        this.adaptiveHeight();
+        const { subtitlesBox, subtitlesButton, subtitlesItem } = this.player.template;
+        this.restoreFocus = rememberFocus(this.player, subtitlesBox, subtitlesButton);
+        subtitlesBox.inert = false;
+        subtitlesButton.setAttribute('aria-expanded', 'true');
         this.player.template.subtitlesBox.classList.add('neoplayer-subtitles-box-open');
         this.player.template.mask.classList.add('neoplayer-mask-show');
         this.player.controller.disableAutoHide = true;
+        subtitlesItem[this.player.options.subtitle?.index ?? 0]?.focus({ preventScroll: true });
     }
 
     adaptiveHeight(): void {

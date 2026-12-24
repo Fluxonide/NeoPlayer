@@ -41,12 +41,12 @@ export function renderToolbar(data: PlayerMarkupData): string {
             const items = (options.subtitle.url as SubtitleUrlItem[])
                 .map((sub) => {
                     const label = sub.lang ? (sub.name ? `${escText(sub.name)} (${escText(tran(sub.lang))})` : escText(tran(sub.lang))) : escText(sub.name ?? '');
-                    return `<div class="neoplayer-subtitles-item" data-subtitle="${escAttr(sub.subtitle ?? '')}"><span class="neoplayer-label">${label}</span></div>`;
+                    return `<button type="button" class="neoplayer-subtitles-item" data-subtitle="${escAttr(sub.subtitle ?? '')}"><span class="neoplayer-label">${label}</span></button>`;
                 })
                 .join('');
             subtitleHtml = `
             <div class="neoplayer-subtitles">
-                <button class="neoplayer-icon neoplayer-subtitles-icon" aria-label="${escAttr(tran('subtitle'))}" data-balloon="${escAttr(tran('subtitle'))}" data-balloon-pos="up">
+                <button type="button" aria-expanded="false" class="neoplayer-icon neoplayer-subtitles-icon" aria-label="${escAttr(tran('subtitle'))}" data-balloon="${escAttr(tran('subtitle'))}" data-balloon-pos="up">
                     <span class="neoplayer-icon-content">${icons.subtitle}</span>
                 </button>
                 <div class="neoplayer-subtitles-box">

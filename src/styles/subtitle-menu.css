@@ -34,6 +34,7 @@
                 }
 
                 &.neoplayer-subtitles-box-open {
+                    transition-property: opacity, transform;
                     transform: translateY(0) scale(1);
                     opacity: 1;
                     visibility: visible;
@@ -42,6 +43,18 @@
             }
 
             .neoplayer-subtitles-item {
+                display: block;
+                width: 100%;
+                border: 0;
+                background: transparent;
+                font: inherit;
+                text-align: left;
+                color: inherit;
+                white-space: nowrap;
+                &:focus-visible {
+                    outline: 2px solid var(--neoplayer-accent);
+                    outline-offset: -2px;
+                }
                 height: 30px;
                 padding: 5px 10px;
                 box-sizing: border-box;
