@@ -3,7 +3,7 @@ import { renderSettings } from './settings-markup';
 import type { PlayerMarkupData } from './player-markup';
 import { escAttr, escText } from './markup-helpers';
 
-export function renderToolbar(data: PlayerMarkupData, theme: string): string {
+export function renderToolbar(data: PlayerMarkupData): string {
     const { options, index, tran, icons } = data;
     const shortcut = (key: string) => (options.hotkey ? `aria-keyshortcuts="${key}"` : '');
 
@@ -99,7 +99,7 @@ export function renderToolbar(data: PlayerMarkupData, theme: string): string {
             </svg>
         </button>`;
 
-    const liveBadge = options.live ? `<span class="neoplayer-live-badge"><span class="neoplayer-live-dot" style="background:var(--neoplayer-accent, ${theme});"></span>${escText(tran('live'))}</span>` : '';
+    const liveBadge = options.live ? `<span class="neoplayer-live-badge"><span class="neoplayer-live-dot"></span>${escText(tran('live'))}</span>` : '';
 
     return `    ${commentBoxHtml}
     <div class="neoplayer-icons neoplayer-icons-left">
@@ -114,8 +114,8 @@ export function renderToolbar(data: PlayerMarkupData, theme: string): string {
             </button>
             <div class="neoplayer-volume-bar-wrap" data-balloon-pos="up">
                 <div class="neoplayer-volume-bar">
-                    <div class="neoplayer-volume-bar-inner" style="background:var(--neoplayer-accent, ${theme});">
-                        <span class="neoplayer-thumb" style="background:var(--neoplayer-accent, ${theme})"></span>
+                    <div class="neoplayer-volume-bar-inner">
+                        <span class="neoplayer-thumb"></span>
                     </div>
                 </div>
             </div>

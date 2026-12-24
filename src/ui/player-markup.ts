@@ -17,7 +17,6 @@ export interface PlayerMarkupData {
 
 export function renderPlayer(data: PlayerMarkupData): string {
     const { options, tran, icons } = data;
-    const theme = escAttr(options.theme ?? '#b7daff');
     const logoHtml = (options as NeoPlayerOptions & { logo?: string }).logo ? `<div class="neoplayer-logo"><img src="${escAttr((options as NeoPlayerOptions & { logo?: string }).logo)}"></div>` : '';
 
     const infoDanmakuHtml = options.danmaku
@@ -45,14 +44,14 @@ export function renderPlayer(data: PlayerMarkupData): string {
 </div>
 <div class="neoplayer-controller-mask"></div>
 <div class="neoplayer-controller">
-${renderToolbar(data, theme)}
+${renderToolbar(data)}
     <div class="neoplayer-bar-wrap">
         <div class="neoplayer-bar-time hidden">00:00</div>
         <div class="neoplayer-bar-preview"></div>
         <div class="neoplayer-bar">
             <div class="neoplayer-loaded" style="width:0;"></div>
-            <div class="neoplayer-played" style="width:0;background:var(--neoplayer-accent, ${theme})">
-                <span class="neoplayer-thumb" style="background:var(--neoplayer-accent, ${theme})"></span>
+            <div class="neoplayer-played" style="width:0">
+                <span class="neoplayer-thumb"></span>
             </div>
         </div>
     </div>
