@@ -43,9 +43,9 @@ class PlaybackMonitor {
         this.init();
 
         document.addEventListener('visibilitychange', this.onActivityReset);
-        this.player.video.addEventListener('play', this.onActivityReset);
-        this.player.video.addEventListener('playing', this.onActivityReset);
-        this.player.video.addEventListener('seeked', this.onActivityReset);
+        this.player.on('play', this.onActivityReset);
+        this.player.on('playing', this.onActivityReset);
+        this.player.on('seeked', this.onActivityReset);
     }
 
     private init(): void {
@@ -225,9 +225,6 @@ class PlaybackMonitor {
         this.enablefpsChecker = false;
 
         document.removeEventListener('visibilitychange', this.onActivityReset);
-        this.player.video.removeEventListener('play', this.onActivityReset);
-        this.player.video.removeEventListener('playing', this.onActivityReset);
-        this.player.video.removeEventListener('seeked', this.onActivityReset);
 
         if (this.loadingChecker !== undefined) clearInterval(this.loadingChecker);
         if (this.infoChecker !== undefined) clearInterval(this.infoChecker);

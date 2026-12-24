@@ -1,10 +1,11 @@
 import type NeoPlayer from './player';
 import utils from './utils';
 
-export function bindVideoEvents(player: NeoPlayer, video: HTMLVideoElement): void {
+export function bindPlayerEvents(player: NeoPlayer): void {
     // Duration
     player.on('durationchange', () => {
-        if (video === player.video && Number.isFinite(video.duration)) {
+        const { video } = player;
+        if (Number.isFinite(video.duration)) {
             player.controller.updateTime();
             player.template.dtime.innerHTML = utils.secondToTime(video.duration);
         }
@@ -12,6 +13,7 @@ export function bindVideoEvents(player: NeoPlayer, video: HTMLVideoElement): voi
 
     // Buffer progress
     player.on('progress', () => {
+        const { video } = player;
         const pct = video.buffered.length ? video.buffered.end(video.buffered.length - 1) / video.duration : 0;
         player.bar.set('loaded', pct, 'width');
     });
@@ -62,10 +64,20 @@ export function bindVideoEvents(player: NeoPlayer, video: HTMLVideoElement): voi
             player.controller.updateTime();
         }
     });
+}
 
+const bindings = new WeakMap<NeoPlayer, AbortController>();
+
+export function unbindVideoEvents(player: NeoPlayer): void {
+    bindings.get(player)?.abort();
+    bindings.delete(player);
+}
+
+export function bindVideoEvents(player: NeoPlayer, video: HTMLVideoElement): void {
+    unbindVideoEvents(player);
+    const controller = new AbortController();
+    bindings.set(player, controller);
     for (const eventName of player.events.videoEvents) {
-        video.addEventListener(eventName, (e: Event) => {
-            player.events.trigger(eventName, e);
-        });
+        video.addEventListener(eventName, (event) => player.events.trigger(eventName, event), { signal: controller.signal });
     }
 }

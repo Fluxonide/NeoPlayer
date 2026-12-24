@@ -1,5 +1,6 @@
 import type NeoPlayer from '../core/player';
 import { saveQuality } from './quality';
+import { bindVideoEvents } from '../core/video-events';
 import { renderVideo } from '../ui/video-markup';
 
 export function switchQuality(player: NeoPlayer, index: number | string): void {
@@ -60,6 +61,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         if (player.video !== videoEle || !player.video.error || !player.prevVideo) return;
         player.template.videoWrap.removeChild(player.video);
         player.video = player.prevVideo;
+        bindVideoEvents(player, player.video);
         if (!paused) player.video.play();
         player.qualityIndex = player.prevIndex;
         player.quality = player.options.video.quality![player.qualityIndex];

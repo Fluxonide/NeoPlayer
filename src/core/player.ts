@@ -1,4 +1,4 @@
-import { bindVideoEvents } from './video-events';
+import { bindPlayerEvents, bindVideoEvents, unbindVideoEvents } from './video-events';
 import { switchQuality } from '../media/quality-switching';
 import { showNotice } from '../ui/notifications';
 import { initializeSource } from '../media/media-source';
@@ -212,6 +212,7 @@ class NeoPlayer {
         this.hotkey = new KeyboardShortcuts(this);
         this.contextmenu = new ContextMenu(this);
 
+        bindPlayerEvents(this);
         this.initVideo(this.video, this.quality?.type ?? this.options.video.type ?? 'auto');
 
         this.infoPanel = new InfoPanel(this);
@@ -452,6 +453,7 @@ class NeoPlayer {
         this.contextmenu.destroy();
         this.controller.destroy();
         this.timer.destroy();
+        unbindVideoEvents(this);
         this.video.src = '';
         this.container.innerHTML = '';
         this.events.trigger('destroy');
