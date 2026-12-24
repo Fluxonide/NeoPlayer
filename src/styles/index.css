@@ -26,3 +26,10 @@
     --neoplayer-accent: var(--neoplayer-theme, #ffdf6e);
     --neoplayer-surface: #20201e;
 }
+
+/* Keep controls legible on the dark dock without changing the host theme. */
+@supports (color: oklch(from red max(l, 0.76) c h)) {
+    .neoplayer {
+        --neoplayer-accent: oklch(from var(--neoplayer-theme, #ffdf6e) max(l, 0.76) c h);
+    }
+}

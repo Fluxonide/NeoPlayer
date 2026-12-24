@@ -99,7 +99,7 @@ export function renderToolbar(data: PlayerMarkupData, theme: string): string {
             </svg>
         </button>`;
 
-    const liveBadge = options.live ? `<span class="neoplayer-live-badge"><span class="neoplayer-live-dot" style="background:var(--neoplayer-theme, ${theme});"></span>${escText(tran('live'))}</span>` : '';
+    const liveBadge = options.live ? `<span class="neoplayer-live-badge"><span class="neoplayer-live-dot" style="background:var(--neoplayer-accent, ${theme});"></span>${escText(tran('live'))}</span>` : '';
 
     return `    ${commentBoxHtml}
     <div class="neoplayer-icons neoplayer-icons-left">
@@ -114,8 +114,8 @@ export function renderToolbar(data: PlayerMarkupData, theme: string): string {
             </button>
             <div class="neoplayer-volume-bar-wrap" data-balloon-pos="up">
                 <div class="neoplayer-volume-bar">
-                    <div class="neoplayer-volume-bar-inner" style="background:var(--neoplayer-theme, ${theme});">
-                        <span class="neoplayer-thumb" style="background:var(--neoplayer-theme, ${theme})"></span>
+                    <div class="neoplayer-volume-bar-inner" style="background:var(--neoplayer-accent, ${theme});">
+                        <span class="neoplayer-thumb" style="background:var(--neoplayer-accent, ${theme})"></span>
                     </div>
                 </div>
             </div>

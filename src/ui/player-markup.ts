@@ -51,8 +51,8 @@ ${renderToolbar(data, theme)}
         <div class="neoplayer-bar-preview"></div>
         <div class="neoplayer-bar">
             <div class="neoplayer-loaded" style="width:0;"></div>
-            <div class="neoplayer-played" style="width:0;background:var(--neoplayer-theme, ${theme})">
-                <span class="neoplayer-thumb" style="background:var(--neoplayer-theme, ${theme})"></span>
+            <div class="neoplayer-played" style="width:0;background:var(--neoplayer-accent, ${theme})">
+                <span class="neoplayer-thumb" style="background:var(--neoplayer-accent, ${theme})"></span>
             </div>
         </div>
     </div>

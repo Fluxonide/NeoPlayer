@@ -179,3 +179,41 @@ test.describe('HLS recovery', () => {
         expect(await page.evaluate(() => window.calls)).toEqual(['destroy', 'http://player.test/next.m3u8', 'destroy']);
     });
 });
+
+test('play and settings icons stay centered and readable across theme changes', async ({ page }) => {
+    const results = await page.evaluate(() => {
+        const container = document.querySelector('#player');
+        const player = new window.NeoPlayer({ container, video: { url: '/clip.webm' } });
+        player.setting.show();
+        const context = document.createElement('canvas').getContext('2d');
+        const luminance = (color) => {
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+            const [r, g, b] = Array.from(context.getImageData(0, 0, 1, 1).data, (byte) => {
+                const channel = byte / 255;
+                return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        return ['#252050', '#b7daff'].flatMap((theme) => {
+            container.style.setProperty('--neoplayer-theme', theme);
+            return ['play-icon', 'setting-icon', 'mobile-play'].map((name) => {
+                container.classList.toggle('neoplayer-mobile', name === 'mobile-play');
+                const button = container.querySelector(`.neoplayer-${name}`);
+                const svg = button.querySelector('svg');
+                const rect = button.getBoundingClientRect();
+                const icon = svg.getBoundingClientRect();
+                const settings = name === 'setting-icon';
+                const light = luminance(settings ? getComputedStyle(svg).stroke : getComputedStyle(button).backgroundColor);
+                const dark = luminance(settings ? getComputedStyle(container).getPropertyValue('--neoplayer-surface') : getComputedStyle(svg.querySelector('path')).fill);
+                return { name, theme, width: icon.width, x: icon.x - rect.x + (icon.width - rect.width) / 2, y: icon.y - rect.y + (icon.height - rect.height) / 2, contrast: (light + 0.05) / (dark + 0.05) };
+            });
+        });
+    });
+    for (const result of results) {
+        expect(result.width).toBeGreaterThan(0);
+        expect(Math.abs(result.x)).toBeLessThan(1);
+        expect(Math.abs(result.y)).toBeLessThan(1);
+        expect(result.contrast, `${result.name} ${result.theme}`).toBeGreaterThanOrEqual(3);
+    }
+});
