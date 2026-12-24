@@ -12,7 +12,7 @@ titleTemplate: Video player for the web
     <h1>Neo<span>Player</span></h1>
     <p class="hero-description">An HTML5 player with timeline previews, keyboard controls and full-resolution screenshots.</p>
     <InstallCommand />
-    <div class="hero-actions"><a class="button-primary" href="./guide/#quick-start">Quick start <span>↗︎</span></a><a class="button-secondary" href="./guide/#cdn">Use a CDN <span>↗︎</span></a></div>
+    <div class="hero-actions"><a class="button-primary" href="./guide/#quick-start">Quick start <span><LinkArrow /></span></a><a class="button-secondary" href="./guide/#cdn">Use a CDN <span><LinkArrow /></span></a></div>
   </div>
   <section class="hero-stage" id="live-demo" aria-label="Live demo">
     <div class="stage-top"><span>LIVE DEMO / BOCCHI THE ROCK!</span><span>1080p</span></div>
@@ -21,8 +21,8 @@ titleTemplate: Video player for the web
 </section>
 
 <section class="news" aria-labelledby="news-title">
-  <div class="section-header"><h2 id="news-title">What’s new</h2><a href="./whats-new/">All updates ↗︎</a></div>
-  <a class="news-row" href="./whats-new/#stable"><span>1.4.1</span><strong>Shortcut hints, track-anchored seek badges and refreshed notices</strong><b>↗︎</b></a>
-  <a class="news-row" href="./whats-new/#v1-4-0"><span>1.4.0</span><strong>Saved quality, chapters and playback resume</strong><b>↗︎</b></a>
+  <div class="section-header"><h2 id="news-title">What’s new</h2><a href="./whats-new/">All updates <LinkArrow /></a></div>
+  <a class="news-row" href="./whats-new/#stable"><span>1.4.1</span><strong>Shortcut hints, track-anchored seek badges and refreshed notices</strong><b><LinkArrow /></b></a>
+  <a class="news-row" href="./whats-new/#v1-4-0"><span>1.4.0</span><strong>Saved quality, chapters and playback resume</strong><b><LinkArrow /></b></a>
 </section>
 </main>
