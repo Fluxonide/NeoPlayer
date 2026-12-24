@@ -4,10 +4,14 @@ import { renderVideo } from '../ui/video-markup';
 import { bindVideoEvents, unbindVideoEvents } from '../core/video-events';
 import { releaseSource } from './media-source';
 
-const pending = new WeakMap<NeoPlayer, () => void>();
+const pending = new WeakMap<NeoPlayer, (failed: boolean) => void>();
 
 export function cancelQualitySwitch(player: NeoPlayer): void {
-    pending.get(player)?.();
+    pending.get(player)?.(false);
+}
+
+export function failQualitySwitch(player: NeoPlayer): void {
+    pending.get(player)?.(true);
 }
 
 export function switchQuality(player: NeoPlayer, index: number | string): void {
@@ -50,7 +54,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         player.prevVideo = null;
         player.switchingQuality = false;
     };
-    pending.set(player, () => {
+    pending.set(player, (failed) => {
         finish();
         unbindVideoEvents(player);
         player.template.noticeList.querySelector('#neoplayer-notice-switch-quality')?.remove();
@@ -63,6 +67,11 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         player.qualityIndex = player.prevIndex;
         player.quality = player.options.video.quality![player.qualityIndex];
         bindVideoEvents(player, previous);
+        if (failed) {
+            if (!paused) previous.play();
+            player.controller.setPreviewSource(player.quality.url, type);
+            player.setting.updateQuality();
+        }
     });
     player.prevVideo = previous;
     player.video = videoEle;
