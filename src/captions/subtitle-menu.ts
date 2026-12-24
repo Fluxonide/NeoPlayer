@@ -75,7 +75,7 @@ class SubtitleMenu {
 
     show(): void {
         closePlayerMenus(this.player);
-        this.adaptiveHeight();
+        if (!this.player.container.classList.contains('neoplayer-mobile')) this.adaptiveHeight();
         const { subtitlesBox, subtitlesButton, subtitlesItem } = this.player.template;
         this.restoreFocus = rememberFocus(this.player, subtitlesBox, subtitlesButton);
         subtitlesBox.inert = false;

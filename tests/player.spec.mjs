@@ -342,3 +342,87 @@ test.describe('keyboard focus', () => {
         await expect(page.locator('body > input')).toBeFocused();
     });
 });
+
+test.describe('touch layout', () => {
+    test.use({ isMobile: true, hasTouch: true, userAgent: 'Android Mobile', viewport: { width: 320, height: 640 } });
+
+    test.beforeEach(async ({ page }) => {
+        await page.evaluate(async () => {
+            const meta = document.createElement('meta');
+            meta.name = 'viewport';
+            meta.content = 'width=device-width, initial-scale=1';
+            document.head.append(meta);
+            document.body.style.margin = '0';
+            const container = document.querySelector('#player');
+            container.style.cssText = 'width:100%;height:min(56.25vw,100vh)';
+            const url = URL.createObjectURL(await (await fetch('/clip.webm')).blob());
+            const subtitle = URL.createObjectURL(new Blob(['WEBVTT\n\n'], { type: 'text/vtt' }));
+            window.playerInstance = new window.NeoPlayer({
+                container,
+                video: {
+                    url,
+                    quality: [
+                        { name: '720p', url },
+                        { name: '480p', url },
+                    ],
+                },
+                subtitle: {
+                    url: [
+                        { lang: 'en', subtitle },
+                        { lang: 'fr', subtitle },
+                    ],
+                    defaultSubtitle: 'en',
+                },
+            });
+        });
+        await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
+    });
+
+    test('toolbar targets stay reachable with long timestamps', async ({ page }) => {
+        for (const width of [320, 360, 390, 568, 844]) {
+            await page.setViewportSize({ width, height: width < 500 ? 640 : 375 });
+            const result = await page.evaluate(() => {
+                document.querySelector('.neoplayer-ptime').textContent = '1:23:45';
+                document.querySelector('.neoplayer-dtime').textContent = '2:34:56';
+                const buttons = [...document.querySelectorAll('.neoplayer-controller button, .neoplayer-mobile-play')].filter((button) => button.offsetWidth && !button.closest('.neoplayer-setting-box,.neoplayer-subtitles-box'));
+                const unreachable = buttons
+                    .filter((button) => {
+                        const { x, y, width, height } = button.getBoundingClientRect();
+                        return width < 44 || height < 44 || [2, height / 2, height - 2].some((offset) => !button.contains(document.elementFromPoint(x + width / 2, y + offset)));
+                    })
+                    .map((button) => button.className);
+                const gap = document.querySelector('.neoplayer-icons-right').getBoundingClientRect().left - document.querySelector('.neoplayer-icons-left').getBoundingClientRect().right;
+                return { gap, unreachable };
+            });
+            expect(result.unreachable).toEqual([]);
+            expect(result.gap).toBeGreaterThan(0);
+            await expect(page.locator('.neoplayer-skip').first()).toBeVisible();
+        }
+    });
+
+    test('the expanded seek area accepts a tap above the rail without triggering playback', async ({ page }) => {
+        const rail = await page.locator('.neoplayer-bar').boundingBox();
+        await page.touchscreen.tap(rail.x + rail.width / 2, rail.y - 12);
+        await expect.poll(() => page.evaluate(() => window.playerInstance.video.currentTime)).toBeCloseTo(1.5, 1);
+        expect(await page.evaluate(() => window.playerInstance.video.paused)).toBe(true);
+        await expect(page.locator('.neoplayer-mobile-play')).toBeVisible();
+    });
+
+    test('open settings resize on rotation and allow touch speed and quality changes', async ({ page }) => {
+        await page.locator('.neoplayer-setting-icon').tap();
+        const menu = page.locator('.neoplayer-setting-box');
+        await expect(menu).toBeVisible();
+        await page.setViewportSize({ width: 568, height: 320 });
+        await expect.poll(() => menu.evaluate((el) => el.clientHeight)).toBeGreaterThan(200);
+        await page.locator('.neoplayer-speed-slider-btn-plus').tap();
+        await expect(page.locator('.neoplayer-setting-speed-current')).toHaveText('1.05x');
+        await page.locator('.neoplayer-setting-speed-item[data-speed="1.5"]').tap();
+        await expect(page.locator('.neoplayer-setting-speed-current')).toHaveText('1.5x');
+        await page.locator('.neoplayer-quality-choice').tap();
+        await page.locator('.neoplayer-quality-options button').last().tap();
+        await expect.poll(() => page.evaluate(() => window.playerInstance.qualityIndex)).toBe(1);
+        await page.setViewportSize({ width: 320, height: 640 });
+        await expect.poll(() => menu.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+        await expect.poll(() => menu.evaluate((el) => el.clientHeight)).toBeLessThan(100);
+    });
+});

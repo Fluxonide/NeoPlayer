@@ -49,6 +49,12 @@ class Settings {
         this.showDanmaku = 0;
         this.unlimitDanmaku = 0;
 
+        if (utils.isMobile && typeof ResizeObserver !== 'undefined') {
+            const observer = new ResizeObserver(() => this.updateMenuHeight());
+            observer.observe(player.container);
+            observer.observe(player.template.controller);
+            player.on('destroy', () => observer.disconnect());
+        }
         this._initMask();
         this._initLoop();
         this._initShowDanmaku();
@@ -295,9 +301,14 @@ class Settings {
         this.player.template.settingBox.inert = true;
     }
 
+    private updateMenuHeight(): void {
+        const { controller } = this.player.template;
+        const height = utils.isMobile ? controller.offsetTop - 20 : this.player.container.clientHeight - 107;
+        controller.style.setProperty('--neoplayer-menu-height', `${Math.max(utils.isMobile ? 44 : 80, height)}px`);
+    }
+
     private openPanel(): void {
-        const height = Math.max(80, this.player.container.clientHeight - 107);
-        this.player.template.settingBox.style.setProperty('--neoplayer-menu-height', `${height}px`);
+        this.updateMenuHeight();
         this.player.template.settingBox.classList.add('neoplayer-setting-box-open');
     }
 
