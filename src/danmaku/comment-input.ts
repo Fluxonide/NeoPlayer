@@ -1,5 +1,5 @@
 import utils from '../core/utils';
-import { NeoPlayerInstance } from '../types';
+import type { NeoPlayerInstance } from '../types';
 
 class CommentInput {
     private player: NeoPlayerInstance;
@@ -93,11 +93,11 @@ class CommentInput {
         const colorInput = this.player.container.querySelector<HTMLInputElement>('.neoplayer-comment-setting-color input:checked');
         const typeInput = this.player.container.querySelector<HTMLInputElement>('.neoplayer-comment-setting-type input:checked');
 
-        this.player.danmaku!.send(
+        this.player.danmaku?.send(
             {
                 text: this.player.template.commentInput.value,
                 color: utils.color2Number(colorInput?.value ?? '#ffffff'),
-                type: parseInt(typeInput?.value ?? '0'),
+                type: parseInt(typeInput?.value ?? '0', 10),
             },
             () => {
                 this.player.template.commentInput.value = '';

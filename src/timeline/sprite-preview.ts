@@ -1,5 +1,5 @@
-import { ThumbnailsOptions } from '../types';
-import Events from '../core/events';
+import type Events from '../core/events';
+import type { ThumbnailsOptions } from '../types';
 
 class SpritePreview {
     private container: HTMLElement;

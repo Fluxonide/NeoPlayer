@@ -1,8 +1,9 @@
 /* global NEOPLAYER_VERSION GIT_HASH */
-import { NeoPlayerInstance } from '../types';
-import PlayerElements from './player-elements';
-import MediaStats from '../media/media-stats';
+
 import { detectCodecs } from '../media/codec-detection';
+import MediaStats from '../media/media-stats';
+import type { NeoPlayerInstance } from '../types';
+import type PlayerElements from './player-elements';
 
 class InfoPanel {
     private container: HTMLElement;

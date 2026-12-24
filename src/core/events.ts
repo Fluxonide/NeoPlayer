@@ -1,4 +1,4 @@
-import { AllEventName, VideoEventName, PlayerEventName, EventCallback } from '../types';
+import type { AllEventName, EventCallback, PlayerEventName, VideoEventName } from '../types';
 
 class Events {
     events: Partial<Record<AllEventName, EventCallback[]>>;
@@ -66,16 +66,14 @@ class Events {
 
     on(name: AllEventName, callback: EventCallback): void {
         if (this.type(name) && typeof callback === 'function') {
-            if (!this.events[name]) {
-                this.events[name] = [];
-            }
-            this.events[name]!.push(callback);
+            this.events[name] ??= [];
+            this.events[name].push(callback);
         }
     }
 
     trigger(name: AllEventName, info?: unknown): void {
         const handlers = this.events[name];
-        if (handlers && handlers.length) {
+        if (handlers?.length) {
             for (let i = 0; i < handlers.length; i++) {
                 handlers[i](info);
             }

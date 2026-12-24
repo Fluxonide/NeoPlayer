@@ -1,5 +1,5 @@
 import type { NeoPlayerInstance } from '../types';
-import type { HlsPlugin, DashPlugin, FlvPlugin } from './plugin-stats';
+import type { DashPlugin, FlvPlugin, HlsPlugin } from './plugin-stats';
 
 export function detectCodecs(player: NeoPlayerInstance, url: string): string {
     const hls = player.plugins.hls as HlsPlugin | undefined;

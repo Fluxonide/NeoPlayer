@@ -1,6 +1,6 @@
-import type { NeoPlayerInstance } from '../types';
 import utils from '../core/utils';
-import type { HlsPlugin, DashPlugin, FlvPlugin, WebkitVideoElement } from './plugin-stats';
+import type { NeoPlayerInstance } from '../types';
+import type { DashPlugin, FlvPlugin, HlsPlugin, WebkitVideoElement } from './plugin-stats';
 
 export default class MediaStats {
     private lastDecodedBytes = 0;

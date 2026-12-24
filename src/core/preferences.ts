@@ -1,5 +1,5 @@
+import type { NeoPlayerInstance, UserDefaults, UserKey, UserStorageMap } from '../types';
 import utils from './utils';
-import { NeoPlayerInstance, UserKey, UserStorageMap, UserDefaults } from '../types';
 
 class Preferences {
     private readonly storageName: UserStorageMap;
@@ -17,7 +17,7 @@ class Preferences {
 
         this.default = {
             opacity: 0.7,
-            volume: Object.prototype.hasOwnProperty.call(player.options, 'volume') ? (player.options.volume ?? 0.7) : 0.7,
+            volume: player.options.volume ?? 0.7,
             unlimited: (player.options.danmaku?.unlimited ? 1 : 0) || 0,
             danmaku: 1,
             subtitle: 1,

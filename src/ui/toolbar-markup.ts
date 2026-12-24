@@ -1,7 +1,7 @@
 import type { SubtitleUrlItem } from '../types';
-import { renderSettings } from './settings-markup';
-import type { PlayerMarkupData } from './player-markup';
 import { escAttr, escText } from './markup-helpers';
+import type { PlayerMarkupData } from './player-markup';
+import { renderSettings } from './settings-markup';
 
 export function renderToolbar(data: PlayerMarkupData): string {
     const { options, index, tran, icons } = data;

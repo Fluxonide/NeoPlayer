@@ -1,5 +1,5 @@
-import { symbol } from './symbols';
 import type PlayerElements from './player-elements';
+import { symbol } from './symbols';
 
 class PlaybackFeedback {
     private container: HTMLElement;

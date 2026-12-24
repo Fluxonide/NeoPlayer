@@ -1,8 +1,8 @@
 import type NeoPlayer from '../core/player';
-import { saveQuality } from './quality';
-import { renderVideo } from '../ui/video-markup';
 import { bindVideoEvents, unbindVideoEvents } from '../core/video-events';
+import { renderVideo } from '../ui/video-markup';
 import { releaseSource } from './media-source';
+import { saveQuality } from './quality';
 
 const pending = new WeakMap<NeoPlayer, (failed: boolean) => void>();
 
@@ -16,8 +16,9 @@ export function failQualitySwitch(player: NeoPlayer): void {
 
 export function switchQuality(player: NeoPlayer, index: number | string): void {
     const idx = typeof index === 'string' ? parseInt(index, 10) : index;
-    const choice = player.options.video.quality?.[idx];
-    if (!choice || player.switchingQuality) return;
+    const choices = player.options.video.quality;
+    const choice = choices?.[idx];
+    if (!choices || !choice || player.switchingQuality) return;
     if (player.qualityIndex === idx) {
         if (player.options.rememberQuality) saveQuality(choice);
         return;
@@ -65,7 +66,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         player.subtitle = subtitle;
         Object.assign(player.plugins, plugins);
         player.qualityIndex = player.prevIndex;
-        player.quality = player.options.video.quality![player.qualityIndex];
+        player.quality = choices[player.qualityIndex];
         bindVideoEvents(player, previous);
         if (failed) {
             if (!paused) previous.play();
@@ -92,7 +93,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
                 previous.remove();
                 player.video.classList.add('neoplayer-video-current');
                 if (!paused) player.video.play();
-                player.notice(`${player.tran('switched-quality').replace('%q', player.quality!.name)}`, undefined, undefined, 'switch-quality');
+                player.notice(`${player.tran('switched-quality').replace('%q', choice.name)}`, undefined, undefined, 'switch-quality');
                 if (player.options.rememberQuality) saveQuality(choice);
                 player.events.trigger('quality_end');
             }
@@ -104,10 +105,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         'error',
         () => {
             if (player.video !== videoEle || !player.video.error || !player.prevVideo) return;
-            cancelQualitySwitch(player);
-            if (!paused) player.video.play();
-            player.controller.setPreviewSource(player.quality!.url, type);
-            player.setting.updateQuality();
+            failQualitySwitch(player);
         },
         { signal: controller.signal }
     );

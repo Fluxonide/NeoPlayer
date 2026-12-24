@@ -1,5 +1,5 @@
-import type { PlayerMarkupData } from './player-markup';
 import { escAttr, escText } from './markup-helpers';
+import type { PlayerMarkupData } from './player-markup';
 
 export function renderMenu({ options, tran }: PlayerMarkupData): string {
     const menuIcons = {

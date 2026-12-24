@@ -1,5 +1,5 @@
-import type { NeoPlayerInstance } from '../types';
 import utils from '../core/utils';
+import type { NeoPlayerInstance } from '../types';
 
 // Only store positions for titles explicitly identified by the host.
 export default class PlaybackResume {

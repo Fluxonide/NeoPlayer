@@ -1,4 +1,4 @@
-import { SubtitleOptions } from '../types';
+import type { SubtitleOptions } from '../types';
 
 export interface VideoMarkupData {
     current: boolean;
@@ -25,9 +25,9 @@ export function renderVideo(data: VideoMarkupData): string {
     const enableSubtitle = subtitle && subtitle.type === 'webvtt';
 
     const subtitleUrl = enableSubtitle
-        ? typeof subtitle!.url === 'string'
-            ? subtitle!.url
-            : ((subtitle!.url as Array<{ url?: string; subtitle?: string }>)[subtitle!.index ?? 0]?.url ?? (subtitle!.url as Array<{ url?: string; subtitle?: string }>)[subtitle!.index ?? 0]?.subtitle ?? '')
+        ? typeof subtitle.url === 'string'
+            ? subtitle.url
+            : ((subtitle.url as Array<{ url?: string; subtitle?: string }>)[subtitle.index ?? 0]?.url ?? (subtitle.url as Array<{ url?: string; subtitle?: string }>)[subtitle.index ?? 0]?.subtitle ?? '')
         : '';
 
     return `<video

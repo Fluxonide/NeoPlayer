@@ -14,8 +14,8 @@ function resolution(choice: Choice): number {
 function preference(choice: Choice): string {
     const height = resolution(choice);
     if (height) return String(height);
-    if (choice.name) return 'name:' + choice.name;
-    return choice.bitrate ? 'bitrate:' + choice.bitrate : '';
+    if (choice.name) return `name:${choice.name}`;
+    return choice.bitrate ? `bitrate:${choice.bitrate}` : '';
 }
 
 export function saveQuality(choice: Choice | null): void {

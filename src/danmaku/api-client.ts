@@ -24,7 +24,7 @@ const defaultApiBackend: ApiBackend = {
             body: JSON.stringify(options.data),
         })
             .then((data) => {
-                if (!data || data.code !== 0) {
+                if (data?.code !== 0) {
                     options.error?.(data?.msg);
                     return;
                 }
@@ -39,7 +39,7 @@ const defaultApiBackend: ApiBackend = {
     read(options: ApiReadOptions): void {
         requestJson<DanmakuApiResponse>(options.url)
             .then((data) => {
-                if (!data || data.code !== 0) {
+                if (data?.code !== 0) {
                     options.error?.(data?.msg);
                     return;
                 }

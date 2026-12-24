@@ -1,4 +1,4 @@
-import { NeoPlayerInstance } from '../types';
+import type { NeoPlayerInstance } from '../types';
 
 class ContextMenu {
     private player: NeoPlayerInstance;
@@ -12,7 +12,7 @@ class ContextMenu {
         Array.prototype.slice.call(this.player.template.menuItem).forEach((item: HTMLElement, index: number) => {
             if (this.player.options.contextmenu?.[index]?.click) {
                 item.addEventListener('click', () => {
-                    this.player.options.contextmenu![index].click!(this.player);
+                    this.player.options.contextmenu?.[index]?.click?.(this.player);
                     this.hide();
                 });
             }

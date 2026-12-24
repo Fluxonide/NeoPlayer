@@ -1,5 +1,5 @@
-import { BarType, BarDirection } from '../types';
-import PlayerElements from '../ui/player-elements';
+import type { BarDirection, BarType } from '../types';
+import type PlayerElements from '../ui/player-elements';
 
 type BarElements = Record<BarType, HTMLElement>;
 

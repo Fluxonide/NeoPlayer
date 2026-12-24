@@ -1,8 +1,8 @@
-import { bindHlsRecovery } from './hls-recovery';
-import { failQualitySwitch } from './quality-switching';
 import type NeoPlayer from '../core/player';
 import type { HlsLib } from '../types';
+import { bindHlsRecovery } from './hls-recovery';
 import { preferredQuality } from './quality';
+import { failQualitySwitch } from './quality-switching';
 
 function attachHlsListeners(player: NeoPlayer, hlsInst: unknown): void {
     const hls = hlsInst as { levels?: { height?: number; bitrate?: number }[]; loadLevel: number; on?: (event: string, cb: (e: string, data: unknown) => void) => void };

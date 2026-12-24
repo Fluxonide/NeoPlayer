@@ -1,6 +1,6 @@
+import type Events from '../core/events';
 import utils from '../core/utils';
-import { DanmakuConstructorOptions, DanmakuItem, DanmakuAPIOptions } from '../types';
-import Events from '../core/events';
+import type { DanmakuAPIOptions, DanmakuConstructorOptions, DanmakuItem } from '../types';
 
 interface DanmakuTunnel {
     right: Record<string, HTMLElement[]>;
@@ -170,7 +170,7 @@ class DanmakuRenderer {
         const itemY = Math.floor(danHeight / itemHeight);
 
         const danItemRight = (ele: HTMLElement): number => {
-            const eleWidth = ele.offsetWidth || parseInt(ele.style.width);
+            const eleWidth = ele.offsetWidth || parseInt(ele.style.width, 10);
             const eleRight = ele.getBoundingClientRect().right || this.container.getBoundingClientRect().right + eleWidth;
             return this.container.getBoundingClientRect().right - eleRight;
         };
@@ -184,11 +184,11 @@ class DanmakuRenderer {
                 const tunnel = this.danTunnel[type];
                 const item = tunnel[String(i)];
 
-                if (item && item.length) {
+                if (item?.length) {
                     if (type !== 'right') continue;
                     for (let j = 0; j < item.length; j++) {
                         const danRight = danItemRight(item[j]) - 10;
-                        if (danRight <= danWidth - tmp * danSpeed(parseInt(item[j].style.width)) || danRight <= 0) {
+                        if (danRight <= danWidth - tmp * danSpeed(parseInt(item[j].style.width, 10)) || danRight <= 0) {
                             break;
                         }
                         if (j === item.length - 1) {
@@ -264,7 +264,7 @@ class DanmakuRenderer {
                     tunnel = -1;
             }
 
-            if (tunnel! >= 0) {
+            if (tunnel >= 0) {
                 item.classList.add('neoplayer-danmaku-move');
                 item.style.animationDuration = this._danAnimation(d.type as string);
                 docFragment.appendChild(item);

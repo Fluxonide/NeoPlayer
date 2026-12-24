@@ -1,8 +1,8 @@
-import type { NeoPlayerInstance } from '../types';
 import utils from '../core/utils';
+import type { NeoPlayerInstance } from '../types';
+import Chapters from './chapters';
 import FramePreview from './frame-preview';
 import SpritePreview from './sprite-preview';
-import Chapters from './chapters';
 
 export default class SeekBar {
     readonly chapters: Chapters;
@@ -61,7 +61,7 @@ export default class SeekBar {
             });
 
             this.player.on('loadedmetadata', () => {
-                this.thumbnails!.resize(160, (this.player.video.videoHeight / this.player.video.videoWidth) * 160, this.player.template.barWrap.offsetWidth);
+                this.thumbnails?.resize(160, (this.player.video.videoHeight / this.player.video.videoWidth) * 160, this.player.template.barWrap.offsetWidth);
             });
         }
     }
@@ -70,7 +70,7 @@ export default class SeekBar {
         this.chapters.update(seconds);
         const { ptime } = this.player.template;
         const duration = this.player.video.duration;
-        const remaining = ptime.parentElement!.getAttribute('aria-pressed') === 'true' && Number.isFinite(duration);
+        const remaining = ptime.parentElement?.getAttribute('aria-pressed') === 'true' && Number.isFinite(duration);
         const value = remaining ? Math.ceil(Math.max(0, duration - seconds)) : seconds;
         const hours = Number.isFinite(duration) && duration >= 3600 && value < 3600 ? '0:' : '';
         const label = (remaining ? '−' : '') + hours + utils.secondToTime(value);
@@ -78,8 +78,8 @@ export default class SeekBar {
     }
 
     initPlayedBar(): void {
-        const time = this.player.template.ptime.parentElement!;
-        time.addEventListener('click', (event) => {
+        const time = this.player.template.ptime.parentElement;
+        time?.addEventListener('click', (event) => {
             if (event.detail > 0) time.blur();
             const remaining = time.getAttribute('aria-pressed') !== 'true';
             time.setAttribute('aria-pressed', String(remaining));

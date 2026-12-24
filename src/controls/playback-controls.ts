@@ -1,9 +1,9 @@
-import TouchGestures from './touch-gestures';
-import SeekBar from '../timeline/seek-bar';
-import Casting from '../media/casting';
 import utils from '../core/utils';
-import SpritePreview from '../timeline/sprite-preview';
-import { NeoPlayerInstance } from '../types';
+import Casting from '../media/casting';
+import SeekBar from '../timeline/seek-bar';
+import type SpritePreview from '../timeline/sprite-preview';
+import type { NeoPlayerInstance } from '../types';
+import TouchGestures from './touch-gestures';
 
 class PlaybackControls {
     private player: NeoPlayerInstance;
@@ -198,13 +198,13 @@ class PlaybackControls {
 
     initSubtitleButton(): void {
         this.player.events.on('subtitle_show', () => {
-            this.player.template.subtitleButton.dataset['balloon'] = this.player.tran('hide-subs');
+            this.player.template.subtitleButton.dataset.balloon = this.player.tran('hide-subs');
             this.player.template.subtitleButtonInner.style.opacity = '';
             this.player.user.set('subtitle', 1);
         });
 
         this.player.events.on('subtitle_hide', () => {
-            this.player.template.subtitleButton.dataset['balloon'] = this.player.tran('show-subs');
+            this.player.template.subtitleButton.dataset.balloon = this.player.tran('show-subs');
             this.player.template.subtitleButtonInner.style.opacity = '0.4';
             this.player.user.set('subtitle', 0);
         });

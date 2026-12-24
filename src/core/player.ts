@@ -1,30 +1,31 @@
 import { bindSubtitleLayout } from '../captions/subtitle-layout';
-import { bindPlayerEvents, bindVideoEvents, unbindVideoEvents } from './video-events';
+import { initializeSource, releaseSource } from '../media/media-source';
 import { cancelQualitySwitch, switchQuality } from '../media/quality-switching';
 import { showNotice } from '../ui/notifications';
-import { initializeSource, releaseSource } from '../media/media-source';
+import { bindPlayerEvents, bindVideoEvents, unbindVideoEvents } from './video-events';
+
 /* global NEOPLAYER_VERSION */
 
-import ProgressBars from '../controls/progress-bars';
-import PlaybackFeedback from '../ui/playback-feedback';
-import PlaybackResume from '../media/playback-resume';
-import CommentInput from '../danmaku/comment-input';
+import SubtitleMenu from '../captions/subtitle-menu';
+import SubtitleRenderer from '../captions/subtitle-renderer';
 import ContextMenu from '../controls/context-menu';
-import PlaybackControls from '../controls/playback-controls';
-import DanmakuRenderer from '../danmaku/renderer';
-import Events from './events';
-import FullScreen from '../media/fullscreen';
 import KeyboardShortcuts from '../controls/keyboard-shortcuts';
+import PlaybackControls from '../controls/playback-controls';
+import ProgressBars from '../controls/progress-bars';
+import Settings from '../controls/settings';
+import CommentInput from '../danmaku/comment-input';
+import DanmakuRenderer from '../danmaku/renderer';
 import { i18n } from '../i18n/index';
+import FullScreen from '../media/fullscreen';
+import PlaybackResume from '../media/playback-resume';
+import type { AllEventName, DanmakuOptions, EventCallback, NeoPlayerOptions, VideoOptions, VideoQualityOption } from '../types';
 import Icons from '../ui/icons';
 import InfoPanel from '../ui/info-panel';
-import handleOption from './options';
-import Settings from '../controls/settings';
-import SubtitleRenderer from '../captions/subtitle-renderer';
-import SubtitleMenu from '../captions/subtitle-menu';
+import PlaybackFeedback from '../ui/playback-feedback';
 import PlayerElements from '../ui/player-elements';
+import Events from './events';
+import handleOption from './options';
 import PlaybackMonitor from './playback-monitor';
-import type { AllEventName, DanmakuOptions, EventCallback, NeoPlayerOptions, VideoOptions, VideoQualityOption } from '../types';
 import Preferences from './preferences';
 import utils from './utils';
 
@@ -73,17 +74,18 @@ class NeoPlayer {
     subtitles?: SubtitleMenu;
 
     constructor(options: Partial<NeoPlayerOptions> & { video: VideoOptions }) {
-        this.options = handleOption({
+        const resolved = handleOption({
             preload: options.video.type === 'webtorrent' ? 'none' : 'metadata',
             ...options,
         });
+        this.options = resolved;
 
         if (this.options.video.quality) {
             this.qualityIndex = this.options.video.defaultQuality ?? 0;
             this.quality = this.options.video.quality[this.qualityIndex];
         }
 
-        this.tran = new i18n(this.options.lang!).tran;
+        this.tran = new i18n(resolved.lang).tran;
         this.events = new Events();
         this.user = new Preferences(this);
         this.container = this.options.container;
@@ -155,8 +157,8 @@ class NeoPlayer {
                 error: (msg) => {
                     this.notice(msg ?? '');
                 },
-                apiBackend: this.options.apiBackend!,
-                borderColor: this.options.theme!,
+                apiBackend: resolved.apiBackend,
+                borderColor: resolved.theme,
                 height: this.arrow ? 24 : 30,
                 time: () => this.video.currentTime,
                 unlimited: this.user.get('unlimited'),
@@ -335,7 +337,7 @@ class NeoPlayer {
         this.template.volumeIcon.innerHTML = icon;
         this.template.setButtonLabel(this.template.volumeButtonIcon, level ? 'Mute' : 'Unmute');
         this.bar.set('volume', level, 'width');
-        this.template.volumeBarWrapWrap.dataset['balloon'] = `${Math.round(level * 100)}%`;
+        this.template.volumeBarWrapWrap.dataset.balloon = `${Math.round(level * 100)}%`;
         if (showFeedback) this.bezel.showVolume(level, icon);
     }
 
@@ -346,7 +348,7 @@ class NeoPlayer {
     volume(percentage?: number, nostorage?: boolean, nonotice?: boolean): number {
         if (percentage !== undefined) {
             const p = Math.max(0, Math.min(1, parseFloat(String(percentage))));
-            if (!isNaN(p)) {
+            if (!Number.isNaN(p)) {
                 if (!nostorage) this.user.set('volume', p);
                 this.video.volume = p;
                 if (this.video.muted) this.video.muted = false;
@@ -440,7 +442,7 @@ class NeoPlayer {
         this._savedPlaybackRate = rate;
         this.video.playbackRate = rate;
         if (this.template.speedIndicator) {
-            this.template.speedIndicator.innerText = `${rate}x`;
+            this.template.speedIndicator.textContent = `${rate}x`;
         }
         this.setting?.updateSpeedPanelActive(rate);
         if (showFeedback) this.bezel.showSpeed(rate);

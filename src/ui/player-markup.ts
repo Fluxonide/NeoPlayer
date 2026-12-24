@@ -1,9 +1,9 @@
+import type { NeoPlayerOptions } from '../types';
+import type { IconsMap } from './icons';
+import { escAttr, escText } from './markup-helpers';
+import { renderMenu } from './menu-markup';
 import { symbol } from './symbols';
 import { renderToolbar } from './toolbar-markup';
-import { renderMenu } from './menu-markup';
-import { escAttr, escText } from './markup-helpers';
-import { NeoPlayerOptions } from '../types';
-import { IconsMap } from './icons';
 import { renderVideo } from './video-markup';
 
 export interface PlayerMarkupData {

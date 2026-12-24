@@ -1,6 +1,6 @@
-import { symbol } from './symbols';
 import type NeoPlayer from '../core/player';
 import PlayerElements from './player-elements';
+import { symbol } from './symbols';
 
 export function showNotice(player: NeoPlayer, text: string, time: number, opacity: number, id?: string): void {
     const list = player.template.noticeList;

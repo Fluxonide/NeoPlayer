@@ -1,10 +1,12 @@
-import { NeoPlayerInstance } from '../types';
+import type { NeoPlayerInstance } from '../types';
 
 class SubtitleMenu {
     private player: NeoPlayerInstance;
 
     constructor(player: NeoPlayerInstance) {
         this.player = player;
+        const { subtitle } = player.options;
+        if (!subtitle) return;
 
         this.player.template.mask.addEventListener('click', () => {
             this.hide();
@@ -22,13 +24,13 @@ class SubtitleMenu {
         for (let i = 0; i < lastItemIndex; i++) {
             items[i].addEventListener('click', () => {
                 this.hide();
-                if (this.player.options.subtitle!.index !== i) {
+                if (subtitle.index !== i) {
                     // Clear current subtitle content
                     this.player.template.subtitle.innerHTML = '<p></p>';
                     // Update track source
                     this.player.template.subtrack.src = (items[i] as HTMLElement & { dataset: DOMStringMap }).dataset.subtitle ?? '';
                     // Track current index
-                    this.player.options.subtitle!.index = i;
+                    subtitle.index = i;
                     if (this.player.template.subtitle.classList.contains('neoplayer-subtitle-hide')) {
                         this.subContainerShow();
                     }
@@ -39,10 +41,10 @@ class SubtitleMenu {
         // Last item = "Off"
         items[lastItemIndex].addEventListener('click', () => {
             this.hide();
-            if (this.player.options.subtitle!.index !== lastItemIndex) {
+            if (subtitle.index !== lastItemIndex) {
                 this.player.template.subtitle.innerHTML = '<p></p>';
                 this.player.template.subtrack.src = '';
-                this.player.options.subtitle!.index = lastItemIndex;
+                subtitle.index = lastItemIndex;
                 this.subContainerHide();
             }
         });

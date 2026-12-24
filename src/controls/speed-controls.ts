@@ -189,7 +189,7 @@ export default class SpeedControls {
         }
 
         if (this.player.template.speedCurrent) {
-            this.player.template.speedCurrent.innerText = `${rounded}x`;
+            this.player.template.speedCurrent.textContent = `${rounded}x`;
         }
     }
 }

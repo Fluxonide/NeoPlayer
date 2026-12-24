@@ -1,4 +1,4 @@
-import { NeoPlayerInstance } from '../types';
+import type { NeoPlayerInstance } from '../types';
 
 type TimerType = 'loading' | 'info' | 'fps';
 

@@ -1,10 +1,11 @@
 /* global NEOPLAYER_VERSION */
-import { preferredQuality } from '../media/quality';
-import defaultApiBackend from '../danmaku/api-client';
-import { NeoPlayerInstance, NeoPlayerOptions } from '../types';
 
-export default function handleOption(options: Partial<NeoPlayerOptions> & { video: NeoPlayerOptions['video'] }): NeoPlayerOptions {
-    const defaultOption: NeoPlayerOptions = {
+import defaultApiBackend from '../danmaku/api-client';
+import { preferredQuality } from '../media/quality';
+import type { NeoPlayerInstance, NeoPlayerOptions } from '../types';
+
+export default function handleOption(options: Partial<NeoPlayerOptions> & { video: NeoPlayerOptions['video'] }) {
+    const defaultOption = {
         container: (options.element ?? document.getElementsByClassName('neoplayer')[0]) as HTMLElement,
         live: false,
         autoplay: false,
@@ -26,16 +27,15 @@ export default function handleOption(options: Partial<NeoPlayerOptions> & { vide
         mutex: true,
         pluginOptions: { hls: {}, flv: {}, dash: {}, webtorrent: {} },
         preventClickToggle: false,
+    } satisfies NeoPlayerOptions;
+
+    const merged: NeoPlayerOptions & Required<Pick<NeoPlayerOptions, 'lang' | 'theme' | 'apiBackend'>> = {
+        ...defaultOption,
+        ...options,
+        lang: options.lang ?? defaultOption.lang,
+        theme: options.theme ?? defaultOption.theme,
+        apiBackend: options.apiBackend ?? defaultOption.apiBackend,
     };
-
-    // Merge defaults into options (only for keys not already set)
-    (Object.keys(defaultOption) as (keyof NeoPlayerOptions)[]).forEach((key) => {
-        if (!Object.prototype.hasOwnProperty.call(options, key)) {
-            (options as Record<string, unknown>)[key] = defaultOption[key];
-        }
-    });
-
-    const merged = { ...options } as NeoPlayerOptions;
 
     // Video defaults
     if (merged.video) {

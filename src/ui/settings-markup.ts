@@ -1,8 +1,8 @@
-import { symbol } from './symbols';
-import type { PlayerMarkupData } from './player-markup';
 import { escAttr, escText } from './markup-helpers';
+import type { PlayerMarkupData } from './player-markup';
+import { symbol } from './symbols';
 
-export function renderSettings({ options, tran, icons, index }: PlayerMarkupData): string {
+export function renderSettings({ options, tran, icons }: PlayerMarkupData): string {
     const speeds = options.playbackSpeed ?? [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 
     const speedTicks = speeds.map((v) => `<div class="neoplayer-speed-slider-tick${v === 1 ? ' neoplayer-speed-slider-tick-active' : ''}" data-speed="${v}"></div>`).join('');

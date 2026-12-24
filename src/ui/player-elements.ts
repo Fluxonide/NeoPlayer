@@ -1,6 +1,6 @@
-import Icons from './icons';
 import utils from '../core/utils';
-import { NeoPlayerOptions, TemplateConstructorOptions } from '../types';
+import type { NeoPlayerOptions, TemplateConstructorOptions } from '../types';
+import Icons from './icons';
 import { renderPlayer } from './player-markup';
 
 class PlayerElements {
@@ -265,7 +265,7 @@ class PlayerElements {
         const notice = document.createElement('div');
         notice.classList.add('neoplayer-notice');
         notice.style.opacity = String(opacity);
-        notice.innerText = text;
+        notice.textContent = text;
         if (id) notice.id = `neoplayer-notice-${id}`;
         return notice;
     }

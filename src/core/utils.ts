@@ -1,4 +1,4 @@
-import { ScrollPosition } from '../types';
+import type { ScrollPosition } from '../types';
 
 const isMobile: boolean = /mobile|android|iphone|ipod|phone|ipad/i.test(window.navigator.userAgent);
 
@@ -17,7 +17,7 @@ const utils = {
         if (second === 0 || second === Infinity || Number.isNaN(second)) {
             return '00:00';
         }
-        const add0 = (num: number): string => (num < 10 ? '0' + num : '' + num);
+        const add0 = (num: number): string => (num < 10 ? `0${num}` : `${num}`);
         const hour = Math.floor(second / 3600);
         const min = Math.floor((second - hour * 3600) / 60);
         const sec = Math.floor(second - hour * 3600 - min * 60);
@@ -49,7 +49,7 @@ const utils = {
      * Optimised: get element's left offset via getBoundingClientRect
      */
     getBoundingClientRectViewLeft(element: HTMLElement): number {
-        const scrollTop = window.scrollY || window.pageYOffset || document.body.scrollTop + ((document.documentElement && document.documentElement.scrollTop) || 0);
+        const scrollTop = window.scrollY || window.pageYOffset || document.body.scrollTop + (document.documentElement?.scrollTop || 0);
 
         if (element.getBoundingClientRect) {
             const fn = utils.getBoundingClientRectViewLeft as BoundingClientRectFn;
@@ -127,7 +127,7 @@ const utils = {
     },
 
     number2Color(number: number): string {
-        return '#' + ('00000' + number.toString(16)).slice(-6);
+        return `#${number.toString(16).padStart(6, '0').slice(-6)}`;
     },
 
     number2Type(number: number | string): 'right' | 'top' | 'bottom' {

@@ -56,7 +56,7 @@ export default class Casting {
                     sessionRequest,
                     () => {},
                     (status: string) => {
-                        if (status === cast!.ReceiverAvailability.AVAILABLE) {
+                        if (status === cast?.ReceiverAvailability.AVAILABLE) {
                             console.log('chromecast:', status);
                         }
                     }

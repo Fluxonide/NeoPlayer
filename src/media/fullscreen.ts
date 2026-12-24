@@ -1,5 +1,5 @@
 import utils from '../core/utils';
-import { NeoPlayerInstance, FullScreenType, ScrollPosition } from '../types';
+import type { FullScreenType, NeoPlayerInstance, ScrollPosition } from '../types';
 
 // Vendor-prefixed fullscreen API augmentations
 interface VendorDocument extends Document {

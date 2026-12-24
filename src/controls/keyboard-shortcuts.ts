@@ -1,6 +1,6 @@
-import { symbol } from '../ui/symbols';
 import Screenshots from '../media/screenshots';
 import type { NeoPlayerInstance } from '../types';
+import { symbol } from '../ui/symbols';
 
 const seekOffsets = new Map([
     ['arrowleft', -5],
@@ -131,7 +131,7 @@ class KeyboardShortcuts {
             dialog.setAttribute('aria-label', 'Keyboard shortcuts');
             dialog.innerHTML = `<div class="neoplayer-panel-header"><span>Keyboard shortcuts</span><button type="button" class="neoplayer-panel-close" aria-label="Close shortcuts">${symbol('close')}</button></div>
                 <dl>${rows.map(([action, keys]) => `<div><dt>${action}</dt><dd><kbd>${keys}</kbd></dd></div>`).join('')}</dl>`;
-            dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+            dialog.querySelector('button')?.addEventListener('click', () => dialog.close());
             this.player.container.append(dialog);
             this.help = dialog;
         }

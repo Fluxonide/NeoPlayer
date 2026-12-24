@@ -1,5 +1,5 @@
-import { SubtitleOptions } from '../types';
-import Events from '../core/events';
+import type Events from '../core/events';
+import type { SubtitleOptions } from '../types';
 
 class SubtitleRenderer {
     private container: HTMLElement;
@@ -20,7 +20,7 @@ class SubtitleRenderer {
         this.container.style.fontSize = this.options.fontSize ?? '20px';
         this.container.style.color = this.options.color ?? '#fff';
 
-        if (this.video.textTracks && this.video.textTracks[0]) {
+        if (this.video.textTracks?.[0]) {
             const track = this.video.textTracks[0];
 
             track.oncuechange = () => {
