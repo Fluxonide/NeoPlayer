@@ -94,9 +94,9 @@ class PlaybackMonitor {
                 waitingTicks = playing && (video.seeking || currentPlayPos === lastPlayPos) ? waitingTicks + 1 : 0;
                 this.player.container.classList.toggle('neoplayer-loading', waitingTicks >= 2);
 
-                // Only attempt decoder recovery when media is already available.
+                // Let hls.js manage buffer gaps without competing seeks or loader restarts.
                 const isNearEnd = video.duration && currentPlayPos >= video.duration - 0.5;
-                if (!document.hidden && playing && !waitingForData && !isNearEnd) {
+                if (!this.player.plugins.hls && !document.hidden && playing && !waitingForData && !isNearEnd) {
                     const now = Date.now();
                     const vid = this.player.video as HTMLVideoElement & { requestVideoFrameCallback?: unknown };
 
@@ -105,12 +105,6 @@ class PlaybackMonitor {
                         lastRecoverTime = now;
                         this.lastPresentedFrameTime = now;
                         const nudgeTarget = Math.min(this.player.video.duration || Infinity, currentPlayPos + 0.1);
-                        if (this.player.plugins.hls) {
-                            const hls = this.player.plugins.hls as { startLoad?: (pos?: number) => void };
-                            if (typeof hls.startLoad === 'function') {
-                                hls.startLoad(nudgeTarget);
-                            }
-                        }
                         this.player.seek(nudgeTarget, true);
                         this.player.video.play().catch(() => {});
                     }
@@ -123,29 +117,15 @@ class PlaybackMonitor {
                             lastRecoverTime = now;
                             this.lastPresentedFrameTime = now;
                             const nudgeTarget = Math.min(this.player.video.duration || Infinity, currentPlayPos + 0.2);
-                            if (this.player.plugins.hls) {
-                                const hls = this.player.plugins.hls as { startLoad?: (pos?: number) => void };
-                                if (typeof hls.startLoad === 'function') {
-                                    hls.startLoad(nudgeTarget);
-                                }
-                            }
                             this.player.seek(nudgeTarget, true);
                             this.player.video.play().catch(() => {});
                         }
-                        // Level 2: Keyframe leap + HLS media recovery after 3.5s of persistent stall
+                        // Level 2: Keyframe leap after 3.5s of persistent stall
                         else if (this.stalledCount >= 35 && now - lastRecoverTime > 2000) {
                             this.stalledCount = 0;
                             lastRecoverTime = now;
                             this.lastPresentedFrameTime = now;
                             const keyframeNudge = Math.min(this.player.video.duration || Infinity, currentPlayPos + 1.0);
-                            if (this.player.plugins.hls) {
-                                const hls = this.player.plugins.hls as { recoverMediaError?: () => void; startLoad?: (pos?: number) => void };
-                                if (typeof hls.recoverMediaError === 'function') {
-                                    hls.recoverMediaError();
-                                } else if (typeof hls.startLoad === 'function') {
-                                    hls.startLoad(keyframeNudge);
-                                }
-                            }
                             this.player.seek(keyframeNudge, true);
                             this.player.video.play().catch(() => {});
                         }
