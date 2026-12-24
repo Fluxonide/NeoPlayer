@@ -1,0 +1,181 @@
+import { expect, test } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+    await page.route('**/*', (route) => {
+        if (route.request().resourceType() === 'document') {
+            return route.fulfill({ contentType: 'text/html', body: '<!doctype html><div id="player" style="width:640px;height:360px"></div>' });
+        }
+        if (route.request().url().endsWith('/clip.webm')) return route.fulfill({ path: 'tests/clip.webm', contentType: 'video/webm' });
+        return route.abort();
+    });
+    await page.goto('http://player.test/');
+    await page.addScriptTag({ path: 'dist/NeoPlayer.min.js' });
+    await page.addStyleTag({ path: 'dist/NeoPlayer.css' });
+});
+
+test.afterEach(async ({ page }) => {
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test.describe('video lifecycle', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.evaluate(async () => {
+            const url = URL.createObjectURL(await (await fetch('/clip.webm')).blob());
+            const quality = [
+                { name: '720p', url },
+                { name: '480p', url },
+            ];
+            window.playerInstance = new window.NeoPlayer({ container: document.querySelector('#player'), video: { url, quality } });
+        });
+        await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
+    });
+
+    test('six quality changes leave only one active time update handler', async ({ page }) => {
+        const counts = await page.evaluate(async () => {
+            const player = window.playerInstance;
+            const initial = player.video;
+            const update = player.controller.updateTime.bind(player.controller);
+            let calls = 0;
+            player.controller.updateTime = () => {
+                calls++;
+                update();
+            };
+            for (let i = 0; i < 6; i++) {
+                player.switchQuality(1 - player.qualityIndex);
+                await new Promise((resolve) => player.video.addEventListener('canplay', resolve, { once: true }));
+            }
+            const measure = (video) => {
+                calls = 0;
+                video.dispatchEvent(new Event('timeupdate'));
+                return calls;
+            };
+            const current = player.video;
+            const active = measure(current);
+            const stale = measure(initial);
+            player.destroy();
+            return { active, stale, destroyed: measure(current) };
+        });
+        expect(counts).toEqual({ active: 1, stale: 0, destroyed: 0 });
+    });
+
+    test('a failed quality switch restores the original video and its events', async ({ page }) => {
+        const result = await page.evaluate(async () => {
+            const player = window.playerInstance;
+            const original = player.video;
+            const index = player.qualityIndex;
+            const target = 1 - index;
+            player.options.video.quality[target].url = 'data:video/webm;base64,AAAA';
+            player.switchQuality(target);
+            const failed = player.video;
+            await new Promise((resolve) => failed.addEventListener('error', resolve, { once: true }));
+            let updates = 0;
+            player.on('timeupdate', () => updates++);
+            original.dispatchEvent(new Event('timeupdate'));
+            failed.dispatchEvent(new Event('timeupdate'));
+            return { restored: player.video === original && player.qualityIndex === index, switching: player.switchingQuality, updates };
+        });
+        expect(result).toEqual({ restored: true, switching: false, updates: 1 });
+    });
+
+    test('changing source or destroying during a switch cancels late callbacks', async ({ page }) => {
+        const events = await page.evaluate(() => {
+            const player = window.playerInstance;
+            const url = player.video.src;
+            let completed = 0;
+            player.on('quality_end', () => completed++);
+            for (const interrupt of [() => player.switchVideo({ url }), () => player.destroy()]) {
+                player.switchQuality(1 - player.qualityIndex);
+                const pending = player.video;
+                interrupt();
+                pending.dispatchEvent(new Event('canplay'));
+            }
+            return { completed, switching: player.switchingQuality };
+        });
+        expect(events).toEqual({ completed: 0, switching: false });
+    });
+});
+
+test.describe('HLS recovery', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.clock.install();
+        await page.clock.pauseAt(new Date(Date.now() + 1000));
+        await page.evaluate(() => {
+            window.calls = [];
+            window.Hls = class {
+                static isSupported() {
+                    return true;
+                }
+                on(event, handler) {
+                    if (event === 'hlsError') this.emitError = handler;
+                }
+                attachMedia() {}
+                loadSource(url) {
+                    window.calls.push(url);
+                }
+                startLoad() {
+                    window.calls.push('restart');
+                }
+                recoverMediaError() {
+                    window.calls.push('recover');
+                }
+                destroy() {
+                    window.calls.push('destroy');
+                }
+            };
+            window.playerInstance = new window.NeoPlayer({ container: document.querySelector('#player'), video: { url: '/stream.m3u8', type: 'hls' } });
+            window.calls.length = 0;
+            window.fail = (options = {}) => window.playerInstance.plugins.hls.emitError('hlsError', { fatal: true, type: 'networkError', ...options });
+        });
+    });
+
+    test('coalesces errors and stops after three retries with exponential backoff', async ({ page }) => {
+        for (const [index, delay] of [1000, 2000, 4000].entries()) {
+            await page.evaluate(() => {
+                window.fail();
+                window.fail();
+            });
+            await page.clock.runFor(delay - 1);
+            expect(await page.evaluate(() => window.calls.length)).toBe(index);
+            await page.clock.runFor(1);
+            expect(await page.evaluate(() => window.calls.at(-1))).toBe('restart');
+        }
+        await page.evaluate(() => window.fail());
+        expect(await page.evaluate(() => window.calls)).toEqual(['restart', 'restart', 'restart', 'destroy']);
+    });
+
+    test('waits for connectivity and reloads the original manifest', async ({ page, context }) => {
+        await context.setOffline(true);
+        await page.evaluate(() => window.fail({ details: 'manifestLoadError' }));
+        await page.clock.runFor(5000);
+        expect(await page.evaluate(() => window.calls)).toEqual([]);
+        await context.setOffline(false);
+        await expect.poll(() => page.evaluate(() => window.calls)).toEqual(['http://player.test/stream.m3u8']);
+    });
+
+    test('ignores nonfatal errors and stops immediately on forbidden responses', async ({ page }) => {
+        await page.evaluate(() => window.fail({ fatal: false }));
+        await page.clock.runFor(2000);
+        expect(await page.evaluate(() => window.calls)).toEqual([]);
+        await page.evaluate(() => window.fail({ response: { code: 403 } }));
+        expect(await page.evaluate(() => window.calls)).toEqual(['destroy']);
+    });
+
+    test('limits repeated decoder recovery', async ({ page }) => {
+        await page.evaluate(() => {
+            window.fail({ type: 'mediaError' });
+            window.fail({ type: 'mediaError' });
+        });
+        expect(await page.evaluate(() => window.calls)).toEqual(['recover', 'destroy']);
+    });
+
+    test('cancels scheduled retries on source replacement and teardown', async ({ page }) => {
+        await page.evaluate(() => {
+            window.fail();
+            window.playerInstance.switchVideo({ url: '/next.m3u8', type: 'hls' });
+            window.fail();
+            window.playerInstance.destroy();
+        });
+        await page.clock.runFor(5000);
+        expect(await page.evaluate(() => window.calls)).toEqual(['destroy', 'http://player.test/next.m3u8', 'destroy']);
+    });
+});

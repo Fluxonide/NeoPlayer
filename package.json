@@ -21,7 +21,7 @@
         "build": "vite build && tsc --emitDeclarationOnly",
         "dev": "vite",
         "typecheck": "tsc --noEmit",
-        "test": "",
+        "test": "npm run build && playwright test tests",
         "format": "biome format --write .",
         "format:check": "biome format .",
         "lint": "biome lint .",
@@ -55,6 +55,7 @@
     "homepage": "https://github.com/Fluxonide/NeoPlayer#readme",
     "devDependencies": {
         "@biomejs/biome": "^2.6.10",
+        "@playwright/test": "1.65.0",
         "@types/node": "^24.19.4",
         "lefthook": "^2.2.4",
         "lightningcss": "^1.33.0",

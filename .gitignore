@@ -14,3 +14,7 @@ demo/test-keyboard.html
 
 # Local Cloudflare Wrangler state and cache
 .wrangler/
+
+# Playwright
+test-results/
+playwright-report/
