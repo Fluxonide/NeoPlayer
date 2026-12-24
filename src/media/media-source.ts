@@ -23,6 +23,7 @@ function attachHlsListeners(player: NeoPlayer, hlsInst: unknown): void {
         tracks?: { video?: CodecTrack; audio?: CodecTrack; audiovideo?: CodecTrack };
     };
     const captureHlsCodecs = (_event: string, raw: unknown): void => {
+        if (player.plugins.hls !== hls) return;
         const data = raw as CodecPayload;
         const tracks = data?.tracks ?? data;
         const vCodec = tracks?.video?.levelCodec || tracks?.video?.codec || tracks?.audiovideo?.levelCodec || tracks?.audiovideo?.codec;
@@ -34,6 +35,15 @@ function attachHlsListeners(player: NeoPlayer, hlsInst: unknown): void {
 
     hls.on(win.Hls?.Events?.BUFFER_CODECS ?? 'hlsBufferCodecs', captureHlsCodecs);
     hls.on(win.Hls?.Events?.BUFFER_CREATED ?? 'hlsBufferCreated', captureHlsCodecs);
+}
+
+// A quality switch keeps the previous source alive until the new one can play.
+const sourceCleanup = new WeakMap<HTMLVideoElement, () => void>();
+
+export function releaseSource(video: HTMLVideoElement): void {
+    const cleanup = sourceCleanup.get(video);
+    sourceCleanup.delete(video);
+    cleanup?.();
 }
 
 export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, type: string): void {
@@ -66,7 +76,7 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
     }
 
     type FlvLib = { isSupported(): boolean; createPlayer(ds: unknown, cfg: unknown): { attachMediaElement(v: HTMLVideoElement): void; load(): void; unload(): void; detachMediaElement(): void; destroy(): void } };
-    type DashLib = { MediaPlayer(): { create(): { initialize(v: HTMLVideoElement, src: string, autoplay: boolean, startTime: number): void; updateSettings(o: unknown): void }; reset(): void } };
+    type DashLib = { MediaPlayer(): { create(): { initialize(v: HTMLVideoElement, src: string, autoplay: boolean, startTime: number): void; updateSettings(o: unknown): void; reset(): void } } };
     type WTLib = {
         WEBRTC_SUPPORT: boolean;
         new (opts: unknown): { add(id: string, cb: (t: { files: Array<{ name: string; renderTo(v: HTMLVideoElement, o: unknown): void }> }) => void): void; remove(id: string): void; destroy(): void };
@@ -123,10 +133,12 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
 
                     hls.loadSource(video.src);
                     hls.attachMedia(video);
-                    player.events.on('destroy', () => {
+                    sourceCleanup.set(video, () => {
                         hls.destroy();
-                        delete player.plugins.hls;
-                        delete player.plugins.hlsCodecs;
+                        if (player.plugins.hls === hls) {
+                            delete player.plugins.hls;
+                            delete player.plugins.hlsCodecs;
+                        }
                     });
                 } else {
                     player.notice('Error: Hls is not supported.');
@@ -143,11 +155,11 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                     player.plugins.flvjs = flvPlayer;
                     flvPlayer.attachMediaElement(video);
                     flvPlayer.load();
-                    player.events.on('destroy', () => {
+                    sourceCleanup.set(video, () => {
                         flvPlayer.unload();
                         flvPlayer.detachMediaElement();
                         flvPlayer.destroy();
-                        delete player.plugins.flvjs;
+                        if (player.plugins.flvjs === flvPlayer) delete player.plugins.flvjs;
                     });
                 } else {
                     player.notice('Error: flvjs is not supported.');
@@ -163,9 +175,9 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                 dashjsPlayer.initialize(video, video.src, false, 0);
                 dashjsPlayer.updateSettings(player.options.pluginOptions?.dash ?? {});
                 player.plugins.dash = dashjsPlayer;
-                player.events.on('destroy', () => {
-                    win.dashjs!.MediaPlayer().reset();
-                    delete player.plugins.dash;
+                sourceCleanup.set(video, () => {
+                    dashjsPlayer.reset();
+                    if (player.plugins.dash === dashjsPlayer) delete player.plugins.dash;
                 });
             } else {
                 player.notice("Error: Can't find dashjs.");
@@ -181,18 +193,21 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                     const torrentId = video.src;
                     video.src = '';
                     video.preload = 'metadata';
-                    video.addEventListener('durationchange', () => player.container.classList.remove('neoplayer-loading'), { once: true });
+                    const loaded = () => player.container.classList.remove('neoplayer-loading');
+                    video.addEventListener('durationchange', loaded, { once: true });
                     client.add(torrentId, (torrent) => {
+                        if (player.plugins.webtorrent !== client) return;
                         const file = torrent.files.find((f) => f.name.endsWith('.mp4'));
-                        file?.renderTo(player.video, {
+                        file?.renderTo(video, {
                             autoplay: player.options.autoplay,
                             controls: false,
                         });
                     });
-                    player.events.on('destroy', () => {
+                    sourceCleanup.set(video, () => {
+                        video.removeEventListener('durationchange', loaded);
                         client.remove(torrentId);
                         client.destroy();
-                        delete player.plugins.webtorrent;
+                        if (player.plugins.webtorrent === client) delete player.plugins.webtorrent;
                     });
                 } else {
                     player.notice('Error: Webtorrent is not supported.');

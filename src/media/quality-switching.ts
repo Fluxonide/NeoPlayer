@@ -2,6 +2,7 @@ import type NeoPlayer from '../core/player';
 import { saveQuality } from './quality';
 import { renderVideo } from '../ui/video-markup';
 import { bindVideoEvents, unbindVideoEvents } from '../core/video-events';
+import { releaseSource } from './media-source';
 
 const pending = new WeakMap<NeoPlayer, () => void>();
 
@@ -53,6 +54,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         finish();
         unbindVideoEvents(player);
         player.template.noticeList.querySelector('#neoplayer-notice-switch-quality')?.remove();
+        releaseSource(videoEle);
         videoEle.remove();
         player.video = previous;
         player.type = type;
@@ -77,6 +79,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
                     return;
                 }
                 finish();
+                releaseSource(previous);
                 previous.remove();
                 player.video.classList.add('neoplayer-video-current');
                 if (!paused) player.video.play();

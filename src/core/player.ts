@@ -1,7 +1,7 @@
 import { bindPlayerEvents, bindVideoEvents, unbindVideoEvents } from './video-events';
 import { cancelQualitySwitch, switchQuality } from '../media/quality-switching';
 import { showNotice } from '../ui/notifications';
-import { initializeSource } from '../media/media-source';
+import { initializeSource, releaseSource } from '../media/media-source';
 /* global NEOPLAYER_VERSION */
 
 import ProgressBars from '../controls/progress-bars';
@@ -371,6 +371,7 @@ class NeoPlayer {
     switchVideo(video: VideoOptions, danmakuAPI?: DanmakuOptions): void {
         this.pause();
         cancelQualitySwitch(this);
+        releaseSource(this.video);
         this.resume.reset(video.resumeId);
         this.options.video = { ...this.options.video, url: video.url, name: video.name, chapters: video.chapters, fps: video.fps, resumeId: video.resumeId };
         this.video.poster = video.pic ?? '';
@@ -456,6 +457,7 @@ class NeoPlayer {
         this.timer.destroy();
         cancelQualitySwitch(this);
         unbindVideoEvents(this);
+        releaseSource(this.video);
         this.video.src = '';
         this.container.innerHTML = '';
         this.events.trigger('destroy');
