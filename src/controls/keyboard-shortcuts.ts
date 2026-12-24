@@ -1,5 +1,6 @@
 import Screenshots from '../media/screenshots';
 import type { NeoPlayerInstance } from '../types';
+import { closePlayerMenus, rememberFocus } from '../ui/panel-focus';
 import { symbol } from '../ui/symbols';
 
 const seekOffsets = new Map([
@@ -12,6 +13,7 @@ const seekOffsets = new Map([
 ]);
 
 class KeyboardShortcuts {
+    private restoreFocus?: () => void;
     private player: NeoPlayerInstance;
     private help?: HTMLDialogElement;
     private holdTimer?: number;
@@ -37,6 +39,7 @@ class KeyboardShortcuts {
             player.on('quality_start', this.cancelSpace);
             player.on('emptied', () => {
                 this.cancelSpace();
+                this.hideHelp();
                 this.help?.remove();
                 this.help = undefined;
             });
@@ -95,12 +98,15 @@ class KeyboardShortcuts {
     }
 
     hideHelp(): void {
-        this.help?.close();
+        if (!this.help?.open) return;
+        this.help.close();
+        this.restoreFocus?.();
+        this.restoreFocus = undefined;
     }
 
     toggleHelp(): void {
         if (this.help?.open) {
-            this.help.close();
+            this.hideHelp();
             return;
         }
         if (!this.help) {
@@ -131,11 +137,13 @@ class KeyboardShortcuts {
             dialog.setAttribute('aria-label', 'Keyboard shortcuts');
             dialog.innerHTML = `<div class="neoplayer-panel-header"><span>Keyboard shortcuts</span><button type="button" class="neoplayer-panel-close" aria-label="Close shortcuts">${symbol('close')}</button></div>
                 <dl>${rows.map(([action, keys]) => `<div><dt>${action}</dt><dd><kbd>${keys}</kbd></dd></div>`).join('')}</dl>`;
-            dialog.querySelector('button')?.addEventListener('click', () => dialog.close());
+            dialog.querySelector('button')?.addEventListener('click', () => this.hideHelp());
             this.player.container.append(dialog);
             this.help = dialog;
         }
+        closePlayerMenus(this.player);
         this.player.infoPanel.hide();
+        this.restoreFocus = rememberFocus(this.player, this.help);
         this.help.show();
     }
 
@@ -278,6 +286,12 @@ class KeyboardShortcuts {
 
     private cancelFullScreen(e: KeyboardEvent): void {
         if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.repeat) return;
+        const owner = e.target instanceof Element ? e.target.closest('.neoplayer') : null;
+        if (owner && owner !== this.player.container) return;
+        if (closePlayerMenus(this.player)) {
+            e.preventDefault();
+            return;
+        }
         if (this.help?.open || this.player.infoPanel.visible) {
             e.preventDefault();
             this.hideHelp();

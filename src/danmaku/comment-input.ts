@@ -58,10 +58,13 @@ class CommentInput {
     }
 
     hide(): void {
+        if (!this.player.template.controller.classList.contains('neoplayer-controller-comment')) return;
+        const restore = this.player.template.controller.contains(document.activeElement) || document.activeElement === document.body;
         this.player.template.controller.classList.remove('neoplayer-controller-comment');
         this.player.template.mask.classList.remove('neoplayer-mask-show');
         this.player.container.classList.remove('neoplayer-show-controller');
         this.player.controller.disableAutoHide = false;
+        if (restore) this.player.template.commentButton.focus({ preventScroll: true });
         this.hideSetting();
     }
 

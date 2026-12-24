@@ -1,3 +1,4 @@
+import { closePlayerMenus, rememberFocus } from './panel-focus';
 /* global NEOPLAYER_VERSION GIT_HASH */
 
 import { detectCodecs } from '../media/codec-detection';
@@ -6,6 +7,7 @@ import type { NeoPlayerInstance } from '../types';
 import type PlayerElements from './player-elements';
 
 class InfoPanel {
+    private restoreFocus?: () => void;
     private container: HTMLElement;
     private template: PlayerElements;
     private player: NeoPlayerInstance;
@@ -31,15 +33,22 @@ class InfoPanel {
     }
 
     show(): void {
+        if (this.visible) return;
+        closePlayerMenus(this.player);
         this.player.hotkey.hideHelp();
+        this.restoreFocus = rememberFocus(this.player, this.container);
         this.update();
         this.player.timer.enable('info');
         this.container.classList.remove('neoplayer-info-panel-hide');
+        this.template.infoPanelClose.focus({ preventScroll: true });
     }
 
     hide(): void {
+        if (!this.visible) return;
         this.player.timer.disable('info');
         this.container.classList.add('neoplayer-info-panel-hide');
+        this.restoreFocus?.();
+        this.restoreFocus = undefined;
     }
 
     /** @deprecated Use toggle(). */

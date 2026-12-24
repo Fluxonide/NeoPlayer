@@ -1,6 +1,8 @@
 import type { NeoPlayerInstance } from '../types';
+import { closePlayerMenus, rememberFocus } from '../ui/panel-focus';
 
 class ContextMenu {
+    private restoreFocus?: () => void;
     private player: NeoPlayerInstance;
     shown: boolean;
     private contextmenuHandler: (e: MouseEvent) => void;
@@ -9,13 +11,11 @@ class ContextMenu {
         this.player = player;
         this.shown = false;
 
-        Array.prototype.slice.call(this.player.template.menuItem).forEach((item: HTMLElement, index: number) => {
-            if (this.player.options.contextmenu?.[index]?.click) {
-                item.addEventListener('click', () => {
-                    this.player.options.contextmenu?.[index]?.click?.(this.player);
-                    this.hide();
-                });
-            }
+        player.template.menuItem.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                this.hide();
+                this.player.options.contextmenu?.[index]?.click?.(this.player);
+            });
         });
 
         this.contextmenuHandler = (e: MouseEvent) => {
@@ -28,17 +28,16 @@ class ContextMenu {
 
             const clientRect = this.player.container.getBoundingClientRect();
             this.show(e.clientX - clientRect.left, e.clientY - clientRect.top);
-
-            this.player.template.mask.addEventListener('click', () => {
-                this.hide();
-            });
         };
+        player.template.mask.addEventListener('click', () => this.hide());
 
         this.player.container.addEventListener('contextmenu', this.contextmenuHandler);
     }
 
     show(x: number, y: number): void {
+        closePlayerMenus(this.player);
         const { menu } = this.player.template;
+        this.restoreFocus = rememberFocus(this.player, menu);
         menu.classList.add('neoplayer-menu-show');
 
         const { clientWidth, clientHeight } = this.player.container;
@@ -49,13 +48,17 @@ class ContextMenu {
 
         this.player.template.mask.classList.add('neoplayer-mask-show');
         this.shown = true;
+        menu.querySelector<HTMLElement>('button, a')?.focus({ preventScroll: true });
         this.player.events.trigger('contextmenu_show');
     }
 
     hide(): void {
+        if (!this.shown) return;
         this.player.template.mask.classList.remove('neoplayer-mask-show');
         this.player.template.menu.classList.remove('neoplayer-menu-show');
         this.shown = false;
+        this.restoreFocus?.();
+        this.restoreFocus = undefined;
         this.player.events.trigger('contextmenu_hide');
     }
 

@@ -2,6 +2,7 @@ import utils from '../core/utils';
 import { saveQuality } from '../media/quality';
 import type { NeoPlayerInstance } from '../types';
 import { requiredElement } from '../ui/markup-helpers';
+import { closePlayerMenus, rememberFocus } from '../ui/panel-focus';
 import { symbol } from '../ui/symbols';
 import SpeedControls from './speed-controls';
 
@@ -14,6 +15,7 @@ interface HlsQuality {
 }
 
 class Settings {
+    private restoreFocus?: () => void;
     private player: NeoPlayerInstance;
     private readonly qualityChoice: HTMLButtonElement;
     private readonly qualityPage: HTMLElement;
@@ -281,12 +283,16 @@ class Settings {
     }
 
     hide(): void {
+        if (!this.player.template.settingBox.classList.contains('neoplayer-setting-box-open')) return;
         this.pageAnimation?.cancel();
         this.player.template.settingBox.classList.remove('neoplayer-setting-box-open');
         this.player.template.mask.classList.remove('neoplayer-mask-show');
         this.player.template.speedIndicator?.setAttribute('aria-expanded', 'false');
         this.player.template.settingButton.setAttribute('aria-expanded', 'false');
         this.player.controller.disableAutoHide = false;
+        this.restoreFocus?.();
+        this.restoreFocus = undefined;
+        this.player.template.settingBox.inert = true;
     }
 
     private openPanel(): void {
@@ -302,20 +308,21 @@ class Settings {
     }
 
     show(speedOnly = false): void {
-        if (this.player.contextmenu.shown) this.player.contextmenu.hide();
-        if (this.player.template.subtitlesBox?.classList.contains('neoplayer-subtitles-box-open')) this.player.subtitles?.hide();
-        if (this.player.template.controller.classList.contains('neoplayer-controller-comment')) this.player.comment?.hide();
+        if (!this.player.template.settingBox.classList.contains('neoplayer-setting-box-open')) closePlayerMenus(this.player);
         const { settingBox, speedIndicator, settingButton } = this.player.template;
         this.pageAnimation?.cancel();
         this.qualityPage.hidden = true;
         settingBox.classList.toggle('neoplayer-speed-only', speedOnly);
         if (!speedOnly) this.updateMediaInfo();
         settingBox.scrollTop = 0;
+        settingBox.inert = false;
         this.openPanel();
         this.player.template.mask.classList.add('neoplayer-mask-show');
         speedIndicator?.setAttribute('aria-expanded', String(speedOnly));
         settingButton.setAttribute('aria-expanded', String(!speedOnly));
         this.player.controller.disableAutoHide = true;
+        this.restoreFocus = rememberFocus(this.player, settingBox, speedOnly ? speedIndicator : settingButton);
+        settingBox.querySelector<HTMLElement>('.neoplayer-speed-slider-btn')?.focus({ preventScroll: true });
     }
 
     get currentSpeed(): number {

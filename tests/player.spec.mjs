@@ -260,3 +260,85 @@ test('WebVTT cues clear the toolbar, raised tools, mobile play and hidden seek r
     });
     await expect(caption).toHaveCSS('bottom', `${page.viewportSize().height * 0.2}px`);
 });
+
+test.describe('keyboard focus', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.evaluate(async () => {
+            const url = URL.createObjectURL(await (await fetch('/clip.webm')).blob());
+            const subtitle = URL.createObjectURL(new Blob(['WEBVTT\n\n'], { type: 'text/vtt' }));
+            window.playerInstance = new window.NeoPlayer({
+                container: document.querySelector('#player'),
+                video: {
+                    url,
+                    quality: [
+                        { name: '720p', url },
+                        { name: '480p', url },
+                    ],
+                },
+                subtitle: {
+                    url: [
+                        { lang: 'en', subtitle },
+                        { lang: 'fr', subtitle },
+                    ],
+                    defaultSubtitle: 'en',
+                },
+            });
+        });
+        await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
+    });
+
+    test('shortcuts and video info return to the original toolbar button', async ({ page }) => {
+        const opener = page.locator('.neoplayer-volume-icon');
+        await opener.focus();
+        await page.keyboard.press('?');
+        await expect(page.locator('.neoplayer-shortcuts .neoplayer-panel-close')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(opener).toBeFocused();
+        await opener.press('Shift+F10');
+        await expect(page.locator('.neoplayer-menu-item button').first()).toBeFocused();
+        await page.keyboard.press('Enter');
+        await expect(page.locator('.neoplayer-info-panel-close')).toBeFocused();
+        await page.keyboard.press('Enter');
+        await expect(opener).toBeFocused();
+    });
+
+    test('Escape backs out of quality, settings and speed before leaving web fullscreen', async ({ page }) => {
+        const button = page.locator('.neoplayer-setting-icon');
+        await page.evaluate(() => window.playerInstance.fullScreen.request('web'));
+        await button.press('Enter');
+        const quality = page.locator('.neoplayer-quality-choice');
+        await quality.press('Enter');
+        await expect(page.locator('.neoplayer-quality-back')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(quality).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(button).toBeFocused();
+        const speed = page.locator('.neoplayer-speed-indicator');
+        await speed.press('Enter');
+        await expect(page.locator('.neoplayer-speed-slider-btn-minus')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(speed).toBeFocused();
+        await expect(page.locator('#player')).toHaveClass(/neoplayer-fulled/);
+        await page.keyboard.press('Escape');
+        await expect(page.locator('#player')).not.toHaveClass(/neoplayer-fulled/);
+    });
+
+    test('subtitle selection and mask dismissal return focus without stealing it from the page', async ({ page }) => {
+        const button = page.locator('.neoplayer-subtitles-icon');
+        await button.press('Enter');
+        await expect(page.locator('.neoplayer-subtitles-item').first()).toBeFocused();
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Enter');
+        await expect(button).toBeFocused();
+        await button.press('Enter');
+        await expect(page.locator('.neoplayer-subtitles-item').nth(1)).toBeFocused();
+        await page.locator('.neoplayer-mask').click({ position: { x: 5, y: 5 } });
+        await expect(button).toBeFocused();
+        await page.evaluate(() => {
+            window.playerInstance.infoPanel.show();
+            document.body.appendChild(document.createElement('input')).focus();
+            window.playerInstance.infoPanel.hide();
+        });
+        await expect(page.locator('body > input')).toBeFocused();
+    });
+});
