@@ -100,7 +100,7 @@
         }
 
         @media (min-width: 900px) and (hover: hover) {
-            &:not(:hover) {
+            &:not(:hover, :has(.neoplayer-controller :focus-visible)) {
                 .neoplayer-controller-mask,
                 .neoplayer-controller {
                     opacity: 0;

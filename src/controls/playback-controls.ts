@@ -23,6 +23,8 @@ class PlaybackControls {
 
         if (!utils.isMobile) {
             this.setAutoHideHandler = this.setAutoHide.bind(this);
+            this.player.template.controller.addEventListener('focusin', this.setAutoHideHandler);
+            this.player.template.controller.addEventListener('focusout', this.setAutoHideHandler);
             this.player.container.addEventListener('mousemove', this.setAutoHideHandler);
             this.player.container.addEventListener('click', this.setAutoHideHandler);
             this.player.on('play', this.setAutoHideHandler);
@@ -221,7 +223,7 @@ class PlaybackControls {
         this.autoHideTimer = window.setTimeout(() => {
             const { video, moveBar, template } = this.player;
             if (video.paused && !video.currentTime && !video.played.length) return;
-            if (this.disableAutoHide || moveBar || this.seekBar.previewVisible || template.playedBarWrap.matches(':hover')) return;
+            if (template.controller.querySelector(':focus-visible') || this.disableAutoHide || moveBar || this.seekBar.previewVisible || template.playedBarWrap.matches(':hover')) return;
             this.hide();
         }, 3000);
     }
@@ -257,6 +259,8 @@ class PlaybackControls {
             this.gestures.clearPendingTap();
         }
         if (!utils.isMobile && this.setAutoHideHandler) {
+            this.player.template.controller.removeEventListener('focusin', this.setAutoHideHandler);
+            this.player.template.controller.removeEventListener('focusout', this.setAutoHideHandler);
             this.player.container.removeEventListener('mousemove', this.setAutoHideHandler);
             this.player.container.removeEventListener('click', this.setAutoHideHandler);
         }
