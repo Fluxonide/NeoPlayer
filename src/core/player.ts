@@ -406,7 +406,7 @@ class NeoPlayer {
         if (this.options.subtitle) {
             this.subtitle = new SubtitleRenderer(this.template.subtitle, this.video, this.options.subtitle, this.events);
             if (Array.isArray(this.options.subtitle.url)) {
-                this.subtitles = new SubtitleMenu(this);
+                this.subtitles ??= new SubtitleMenu(this);
             }
             if (!this.user.get('subtitle')) {
                 this.subtitle.hide();
