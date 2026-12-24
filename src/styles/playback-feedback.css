@@ -143,7 +143,7 @@
     position: absolute;
     inset-inline: calc(var(--neoplayer-dock-gap) + 2px);
     /* Anchor both rails to the top of the toolbar track. */
-    bottom: calc(var(--neoplayer-dock-height) + 6px);
+    bottom: calc(var(--neoplayer-dock-height) + var(--neoplayer-dock-bottom) - 4px);
     height: 6px;
     z-index: 1;
     --playhead: calc(var(--neoplayer-seek-position) * 100%);

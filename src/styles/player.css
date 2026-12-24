@@ -184,7 +184,7 @@
             place-items: center;
             padding: 0;
             bottom: auto;
-            top: calc(50% - 20px);
+            top: max(27px, min(50% - 20px, 100% - var(--neoplayer-dock-height) - var(--neoplayer-dock-bottom) - 48px));
             background: var(--neoplayer-accent);
             border: 2px solid var(--neoplayer-ink);
             box-shadow: 4px 4px var(--neoplayer-ink);
