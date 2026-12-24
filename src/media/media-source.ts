@@ -1,3 +1,5 @@
+import { bindHlsRecovery } from './hls-recovery';
+import { failQualitySwitch } from './quality-switching';
 import type NeoPlayer from '../core/player';
 import type { HlsLib } from '../types';
 import { preferredQuality } from './quality';
@@ -113,33 +115,24 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                     player.plugins.hls = hls;
                     attachHlsListeners(player, hls);
 
-                    if (typeof hls.on === 'function') {
-                        hls.on(win.Hls.Events?.ERROR ?? 'hlsError', (_event: string, data: { fatal?: boolean; type?: string; details?: string }) => {
-                            if (data.fatal) {
-                                switch (data.type) {
-                                    case win.Hls?.ErrorTypes?.NETWORK_ERROR ?? 'networkError':
-                                        hls.startLoad();
-                                        break;
-                                    case win.Hls?.ErrorTypes?.MEDIA_ERROR ?? 'mediaError':
-                                        hls.recoverMediaError();
-                                        break;
-                                    default:
-                                        hls.destroy();
-                                        break;
-                                }
-                            }
-                        });
-                    }
-
-                    hls.loadSource(video.src);
-                    hls.attachMedia(video);
+                    const disposeRecovery = bindHlsRecovery(player, video, win.Hls, hls, () => {
+                        if (player.switchingQuality) failQualitySwitch(player);
+                        else {
+                            player.pause();
+                            releaseSource(video);
+                        }
+                        player.notice(player.tran('video-failed'));
+                    });
                     sourceCleanup.set(video, () => {
+                        disposeRecovery();
                         hls.destroy();
                         if (player.plugins.hls === hls) {
                             delete player.plugins.hls;
                             delete player.plugins.hlsCodecs;
                         }
                     });
+                    hls.loadSource(video.src);
+                    if (player.plugins.hls === hls) hls.attachMedia(video);
                 } else {
                     player.notice('Error: Hls is not supported.');
                 }

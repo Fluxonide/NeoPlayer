@@ -52,7 +52,7 @@ export type HlsLib = {
         loadSource(src: string): void;
         attachMedia(v: HTMLVideoElement): void;
         destroy(): void;
-        startLoad(): void;
+        startLoad(position?: number): void;
         recoverMediaError(): void;
         on(event: string, cb: (e: string, data: any) => void): void;
     };
