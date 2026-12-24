@@ -121,6 +121,19 @@ html .VPDoc.has-sidebar {
     line-height: 0.99;
     margin: 14px 0 18px;
 }
+.news-row span {
+    min-width: 112px;
+    flex-shrink: 0;
+    padding: 5px 8px;
+    text-align: center;
+    white-space: nowrap;
+    font: 700 12px / 1.25 var(--vp-font-family-mono);
+    color: #141414;
+    background: var(--purple);
+    border: 1px solid #141414;
+    box-shadow: 2px 2px #141414;
+}
+
 .dashboard-hero h1 span {
     display: inline-block;
     padding: 0.02em 0.08em 0.09em;
@@ -155,17 +168,13 @@ html .VPDoc.has-sidebar {
     font-weight: 900;
     text-decoration: none;
 }
-.hero-actions a:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 var(--line);
-}
-.button-primary {
+.hero-actions .button-primary {
     background: var(--yellow);
-    color: #141414 !important;
+    color: #141414;
 }
-.button-secondary {
+.hero-actions .button-secondary {
     background: var(--surface);
-    color: var(--ink) !important;
+    color: var(--ink);
 }
 
 .hero-stage {
@@ -247,9 +256,6 @@ html .VPDoc.has-sidebar {
     --vp-sidebar-bg-color: var(--sidebar);
     border-right: 1px solid var(--line);
 }
-.overview a:hover:not(.hero-actions a, .neoplayer-menu a) {
-    text-decoration: underline;
-}
 .install-command button {
     border-radius: 3px;
     font-size: 13px;
@@ -287,21 +293,14 @@ html .VPDoc.has-sidebar {
 .news-row strong {
     flex: 1;
 }
-.news-row span {
-    min-width: 112px;
-    flex-shrink: 0;
-    padding: 5px 8px;
-    text-align: center;
-    white-space: nowrap;
-    font: 700 12px / 1.25 var(--vp-font-family-mono);
-    color: #141414;
-    background: var(--purple);
-    border: 1px solid #141414;
-    box-shadow: 2px 2px #141414;
-}
 .news-row[href$="#stable"] span {
     background: var(--green);
 }
+.hero-actions a:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--line);
+}
+
 @media (max-width: 740px) {
     .overview {
         max-width: 680px;
@@ -463,4 +462,8 @@ html .VPDoc.has-sidebar {
 .vp-doc .release-links a:is(:hover, :focus-visible) {
     text-decoration: underline;
     color: #141414;
+}
+
+.overview a:hover:not(.hero-actions a, .neoplayer-menu a) {
+    text-decoration: underline;
 }

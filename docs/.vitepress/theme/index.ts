@@ -1,8 +1,8 @@
 import type { Theme } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
-import NeoPlayer from './components/NeoPlayer.vue';
 import InstallCommand from './components/InstallCommand.vue';
 import LinkArrow from './components/LinkArrow.vue';
+import NeoPlayer from './components/NeoPlayer.vue';
 import './style.css';
 
 export default {

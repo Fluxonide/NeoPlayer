@@ -17,25 +17,34 @@ export default defineConfig({
             { text: 'API', link: '/guide/#javascript-api' },
         ],
         sidebar: [
-            { text: 'Documentation', items: [
-                { text: 'Overview', link: '/' },
-                { text: 'What’s new', link: '/whats-new/' },
-                { text: 'Installation', link: '/guide/#installation' },
-                { text: 'Quick start', link: '/guide/#quick-start' },
-            ] },
-            { text: 'Playback', items: [
-                { text: 'Video sources', link: '/guide/#video-sources' },
-                { text: 'Quality selection', link: '/guide/#quality-selection' },
-                { text: 'Playback speed', link: '/guide/#playback-speed' },
-                { text: 'Chapters & resume', link: '/guide/#chapters-and-resume' },
-                { text: 'Seek previews', link: '/guide/#seek-previews' },
-                { text: 'Keyboard shortcuts', link: '/guide/#keyboard-shortcuts' },
-            ] },
-            { text: 'Reference', items: [
-                { text: 'Player options', link: '/guide/#player-options' },
-                { text: 'Theming', link: '/guide/#theming' },
-                { text: 'JavaScript API', link: '/guide/#javascript-api' },
-            ] },
+            {
+                text: 'Documentation',
+                items: [
+                    { text: 'Overview', link: '/' },
+                    { text: 'What’s new', link: '/whats-new/' },
+                    { text: 'Installation', link: '/guide/#installation' },
+                    { text: 'Quick start', link: '/guide/#quick-start' },
+                ],
+            },
+            {
+                text: 'Playback',
+                items: [
+                    { text: 'Video sources', link: '/guide/#video-sources' },
+                    { text: 'Quality selection', link: '/guide/#quality-selection' },
+                    { text: 'Playback speed', link: '/guide/#playback-speed' },
+                    { text: 'Chapters & resume', link: '/guide/#chapters-and-resume' },
+                    { text: 'Seek previews', link: '/guide/#seek-previews' },
+                    { text: 'Keyboard shortcuts', link: '/guide/#keyboard-shortcuts' },
+                ],
+            },
+            {
+                text: 'Reference',
+                items: [
+                    { text: 'Player options', link: '/guide/#player-options' },
+                    { text: 'Theming', link: '/guide/#theming' },
+                    { text: 'JavaScript API', link: '/guide/#javascript-api' },
+                ],
+            },
         ],
         socialLinks: [{ icon: 'github', link: 'https://github.com/Fluxonide/NeoPlayer' }],
         editLink: {

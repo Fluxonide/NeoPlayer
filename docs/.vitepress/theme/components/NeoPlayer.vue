@@ -7,7 +7,7 @@
     <div v-if="interactive" class="demo-tools">
         <span>Accent</span>
         <button v-for="(color, name) in colors" :key="name" type="button"
-            :style="{ backgroundColor: color }" :aria-label="name + ' accent'"
+            :style="{ backgroundColor: color }" :aria-label="`${name} accent`"
             :aria-pressed="accent === color" @click="setAccent(color)">
             <svg v-if="accent === color" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                 <path d="M4 12l5 5L20 6" />

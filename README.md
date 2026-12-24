@@ -47,21 +47,21 @@ See the [NeoPlayer guide](https://neoplayer.ranit.tech/guide/) for setup and con
 
 ## Keyboard Shortcuts
 
-| Key | Action |
-| --- | --- |
-| `Space` or `K` | Play or pause |
-| `A` / `D` or `←` / `→` | Seek back or forward 5 seconds |
-| `J` / `L` | Seek back or forward 10 seconds |
-| `0`–`9` | Jump to 0%–90% of the video |
+| Key                    | Action                                        |
+| ---------------------- | --------------------------------------------- |
+| `Space` or `K`         | Play or pause                                 |
+| `A` / `D` or `←` / `→` | Seek back or forward 5 seconds                |
+| `J` / `L`              | Seek back or forward 10 seconds               |
+| `0`–`9`                | Jump to 0%–90% of the video                   |
 | `Q` / `E` or `↓` / `↑` | Lower or raise volume by 10 percentage points |
-| `M` | Mute or unmute |
-| `+` (or `=`) / `-` | Raise or lower speed by 0.1× |
-| `Shift+W` / `Shift+S` | Raise or lower speed by 0.05× |
-| `R` | Reset speed to 1× |
-| `F` | Toggle browser fullscreen |
-| `T` | Toggle web fullscreen |
-| `Esc` | Exit fullscreen |
-| `P` | Save the current frame as a PNG |
+| `M`                    | Mute or unmute                                |
+| `+` (or `=`) / `-`     | Raise or lower speed by 0.1×                  |
+| `Shift+W` / `Shift+S`  | Raise or lower speed by 0.05×                 |
+| `R`                    | Reset speed to 1×                             |
+| `F`                    | Toggle browser fullscreen                     |
+| `T`                    | Toggle web fullscreen                         |
+| `Esc`                  | Exit fullscreen                               |
+| `P`                    | Save the current frame as a PNG               |
 
 ## Regression tests
 
