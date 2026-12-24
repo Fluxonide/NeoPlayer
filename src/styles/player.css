@@ -185,7 +185,9 @@
         }
 
         .neoplayer-mobile-play {
-            display: block;
+            display: grid;
+            place-items: center;
+            padding: 0;
             bottom: auto;
             top: calc(50% - 20px);
             background: var(--neoplayer-accent);
@@ -194,6 +196,8 @@
             opacity: 1;
 
             svg.neoplayer-icon-neobrutalist {
+                width: 34px;
+                height: 34px;
                 filter: none;
                 path {
                     fill: #101010;
