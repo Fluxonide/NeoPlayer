@@ -1,8 +1,9 @@
+import utils from '../core/utils';
+import { saveQuality } from '../media/quality';
+import type { NeoPlayerInstance } from '../types';
+import { requiredElement } from '../ui/markup-helpers';
 import { symbol } from '../ui/symbols';
 import SpeedControls from './speed-controls';
-import { saveQuality } from '../media/quality';
-import utils from '../core/utils';
-import { NeoPlayerInstance } from '../types';
 
 interface HlsQuality {
     levels?: { height?: number; bitrate?: number }[];
@@ -26,10 +27,10 @@ class Settings {
     constructor(player: NeoPlayerInstance) {
         this.player = player;
         const box = player.template.settingBox;
-        this.qualityChoice = box.querySelector('.neoplayer-quality-choice')!;
-        this.qualityPage = box.querySelector('.neoplayer-quality-page')!;
+        this.qualityChoice = requiredElement(box, '.neoplayer-quality-choice');
+        this.qualityPage = requiredElement(box, '.neoplayer-quality-page');
         this.qualityChoice.addEventListener('click', () => this.openQuality());
-        this.qualityPage.querySelector('button')!.addEventListener('click', () => this.backToSettings());
+        requiredElement(this.qualityPage, 'button').addEventListener('click', () => this.backToSettings());
         box.addEventListener('keydown', (event) => {
             if (event.key !== 'Escape') return;
             event.preventDefault();
@@ -68,7 +69,7 @@ class Settings {
         const { loop, settingBox } = this.player.template;
         const updateLoop = () => {
             loop.setAttribute('aria-pressed', String(this.loop));
-            loop.querySelector('span')!.textContent = this.loop ? 'On' : 'Off';
+            requiredElement(loop, 'span').textContent = this.loop ? 'On' : 'Off';
         };
         updateLoop();
         loop.addEventListener('click', () => {
@@ -76,7 +77,7 @@ class Settings {
             updateLoop();
         });
 
-        const pip = settingBox.querySelector<HTMLButtonElement>('.neoplayer-pip')!;
+        const pip = requiredElement<HTMLButtonElement>(settingBox, '.neoplayer-pip');
         pip.addEventListener('click', async () => {
             try {
                 if (document.pictureInPictureElement === this.player.video) await document.exitPictureInPicture();
@@ -102,7 +103,8 @@ class Settings {
         const hls = plugins.hls as HlsQuality | undefined;
         if (!hls?.levels || hls.levels.length < 2) return [];
         const selected = hls.autoLevelEnabled ? -1 : (hls.manualLevel ?? hls.currentLevel);
-        const levels = hls.levels
+        const available = hls.levels;
+        const levels = available
             .map((level, index) => ({
                 index,
                 height: level.height || 0,
@@ -114,7 +116,7 @@ class Settings {
             active: index === selected,
             select: () => {
                 if (index !== selected) hls.nextLevel = index;
-                if (options.rememberQuality) saveQuality(index === -1 ? null : hls.levels![index]);
+                if (options.rememberQuality) saveQuality(index === -1 ? null : available[index]);
             },
         }));
     }
@@ -129,12 +131,12 @@ class Settings {
         this.player.template.settingButton.dataset.quality = badge;
         this.qualityChoice.disabled = !choices.length || switchingQuality;
         this.qualityChoice.title = height ? `${video.videoWidth} × ${height}` : '';
-        this.qualityChoice.querySelector('strong')!.textContent = selected === 'Auto' && height ? `Auto (${resolution})` : selected || resolution;
+        requiredElement(this.qualityChoice, 'strong').textContent = selected === 'Auto' && height ? `Auto (${resolution})` : selected || resolution;
     }
 
     private openQuality(): void {
         const box = this.player.template.settingBox;
-        const list = this.qualityPage.querySelector('.neoplayer-quality-options')!;
+        const list = requiredElement(this.qualityPage, '.neoplayer-quality-options');
         list.replaceChildren();
         for (const choice of this.qualityOptions()) {
             const button = document.createElement('button');
@@ -152,7 +154,7 @@ class Settings {
         this.qualityScroll = box.scrollTop;
         this.setQualityPage(true);
         box.scrollTop = 0;
-        this.qualityPage.querySelector('button')!.focus({ preventScroll: true });
+        requiredElement(this.qualityPage, 'button').focus({ preventScroll: true });
     }
 
     private setQualityPage(open: boolean): void {
@@ -184,14 +186,14 @@ class Settings {
         const { video, template, options } = this.player;
         const box = template.settingBox;
         this.updateQuality();
-        const format = box.querySelector('.neoplayer-format')!;
+        const format = requiredElement(box, '.neoplayer-format');
         const ext = options.video.url?.split(/[?#]/)[0].match(/\.(mp4|webm|m3u8|mpd|ogg|mov|flv|mkv)$/i)?.[1];
         const type = options.video.type;
         format.textContent = (type && !['auto', 'normal'].includes(type) ? type : ext)?.toUpperCase() || '';
-        format.parentElement!.hidden = !format.textContent;
-        const pip = box.querySelector<HTMLButtonElement>('.neoplayer-pip')!;
+        if (format.parentElement) format.parentElement.hidden = !format.textContent;
+        const pip = requiredElement<HTMLButtonElement>(box, '.neoplayer-pip');
         pip.hidden = !document.pictureInPictureEnabled || video.disablePictureInPicture || !video.videoWidth;
-        pip.querySelector('span')!.textContent = document.pictureInPictureElement === video ? 'Close' : 'Open';
+        requiredElement(pip, 'span').textContent = document.pictureInPictureElement === video ? 'Close' : 'Open';
     }
 
     private _initShowDanmaku(): void {
@@ -201,10 +203,11 @@ class Settings {
         }
         // These elements are only rendered when danmaku is configured
         if (!this.player.template.showDanmaku || !this.player.template.showDanmakuToggle) return;
-        this.player.template.showDanmakuToggle.checked = !!this.showDanmaku;
+        const { showDanmakuToggle } = this.player.template;
+        showDanmakuToggle.checked = !!this.showDanmaku;
         this.player.template.showDanmaku.addEventListener('click', () => {
-            this.player.template.showDanmakuToggle!.checked = !this.player.template.showDanmakuToggle!.checked;
-            if (this.player.template.showDanmakuToggle!.checked) {
+            showDanmakuToggle.checked = !showDanmakuToggle.checked;
+            if (showDanmakuToggle.checked) {
                 this.showDanmaku = 1;
                 this.player.danmaku?.show();
             } else {
@@ -220,10 +223,11 @@ class Settings {
         this.unlimitDanmaku = this.player.user.get('unlimited');
         // These elements are only rendered when danmaku is configured
         if (!this.player.template.unlimitDanmaku || !this.player.template.unlimitDanmakuToggle) return;
-        this.player.template.unlimitDanmakuToggle.checked = !!this.unlimitDanmaku;
+        const { unlimitDanmakuToggle } = this.player.template;
+        unlimitDanmakuToggle.checked = !!this.unlimitDanmaku;
         this.player.template.unlimitDanmaku.addEventListener('click', () => {
-            this.player.template.unlimitDanmakuToggle!.checked = !this.player.template.unlimitDanmakuToggle!.checked;
-            if (this.player.template.unlimitDanmakuToggle!.checked) {
+            unlimitDanmakuToggle.checked = !unlimitDanmakuToggle.checked;
+            if (unlimitDanmakuToggle.checked) {
                 this.unlimitDanmaku = 1;
                 this.player.danmaku?.unlimit(true);
             } else {
@@ -252,7 +256,7 @@ class Settings {
             const clientX = me.clientX ?? me.changedTouches?.[0]?.clientX ?? 0;
             let percentage = (clientX - utils.getBoundingClientRectViewLeft(this.player.template.danmakuOpacityBarWrap)) / dWidth;
             percentage = Math.max(0, Math.min(1, percentage));
-            this.player.danmaku!.opacity(percentage);
+            this.player.danmaku?.opacity(percentage);
         };
 
         const danmakuUp = (): void => {
@@ -266,7 +270,7 @@ class Settings {
             const clientX = me.clientX ?? me.changedTouches?.[0]?.clientX ?? 0;
             let percentage = (clientX - utils.getBoundingClientRectViewLeft(this.player.template.danmakuOpacityBarWrap)) / dWidth;
             percentage = Math.max(0, Math.min(1, percentage));
-            this.player.danmaku!.opacity(percentage);
+            this.player.danmaku?.opacity(percentage);
         });
 
         this.player.template.danmakuOpacityBarWrapWrap.addEventListener(utils.nameMap.dragStart, () => {

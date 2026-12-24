@@ -1,5 +1,6 @@
-import type { NeoPlayerInstance } from '../types';
 import utils from '../core/utils';
+import type { NeoPlayerInstance } from '../types';
+import { requiredElement } from '../ui/markup-helpers';
 
 export default class Chapters {
     private currentChapter = -1;
@@ -13,8 +14,8 @@ export default class Chapters {
 
     render(): void {
         const { options, template, video } = this.player;
-        const menu = template.settingBox.querySelector<HTMLDetailsElement>('.neoplayer-chapters')!;
-        const list = menu.querySelector('div')!;
+        const menu = requiredElement<HTMLDetailsElement>(template.settingBox, '.neoplayer-chapters');
+        const list = requiredElement(menu, 'div');
         list.replaceChildren();
         template.playedBarWrap.querySelectorAll('.neoplayer-chapter-mark').forEach((mark) => {
             mark.remove();
