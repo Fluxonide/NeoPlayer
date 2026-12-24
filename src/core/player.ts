@@ -118,7 +118,7 @@ class NeoPlayer {
             }
 
             const urls = this.options.subtitle.url as Array<{ lang?: string }>;
-            if (this.options.subtitle.index === -1 || !this.options.subtitle.index || this.options.subtitle.index > urls.length - 1) {
+            if (this.options.subtitle.index === undefined || this.options.subtitle.index < 0 || this.options.subtitle.index > urls.length - 1) {
                 this.options.subtitle.index = urls.findIndex((sub) => sub.lang === this.options.lang);
             }
             if (this.options.subtitle.index === -1) {
