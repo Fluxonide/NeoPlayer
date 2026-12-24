@@ -41,6 +41,13 @@ export interface VideoOptions {
     customType?: Record<string, (video: HTMLVideoElement, player: NeoPlayerInstance) => void>;
 }
 
+export interface HlsError {
+    fatal?: boolean;
+    type?: string;
+    details?: string;
+    response?: { code?: number };
+}
+
 export type HlsLib = {
     isSupported(): boolean;
     Events?: Record<string, string>;
@@ -54,7 +61,7 @@ export type HlsLib = {
         destroy(): void;
         startLoad(position?: number): void;
         recoverMediaError(): void;
-        on(event: string, cb: (e: string, data: any) => void): void;
+        on(event: string, cb: (e: string, data: HlsError) => void): void;
     };
 };
 

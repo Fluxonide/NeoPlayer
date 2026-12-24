@@ -1,5 +1,5 @@
-import type { DanmakuOptions, ApiBackend } from './danmaku';
-import type { SubtitleOptions, VideoOptions, PluginOptions } from './media';
+import type { ApiBackend, DanmakuOptions } from './danmaku';
+import type { PluginOptions, SubtitleOptions, VideoOptions } from './media';
 import type { NeoPlayerInstance } from './player';
 
 export interface ContextMenuItem {

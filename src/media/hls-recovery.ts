@@ -1,12 +1,5 @@
 import type NeoPlayer from '../core/player';
-import type { HlsLib } from '../types';
-
-interface HlsError {
-    fatal?: boolean;
-    type?: string;
-    details?: string;
-    response?: { code?: number };
-}
+import type { HlsError, HlsLib } from '../types';
 
 // hls.js handles nonfatal retries and buffer gaps. Only intervene once it stops.
 export function bindHlsRecovery(player: NeoPlayer, video: HTMLVideoElement, lib: HlsLib, hls: InstanceType<HlsLib>, fail: () => void): () => void {

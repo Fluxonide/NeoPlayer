@@ -1,7 +1,7 @@
 import type { DanmakuOptions } from './danmaku';
-import type { VideoQualityOption, VideoOptions } from './media';
-import type { NeoPlayerOptions } from './options';
 import type { AllEventName, EventCallback } from './events';
+import type { VideoOptions, VideoQualityOption } from './media';
+import type { NeoPlayerOptions } from './options';
 
 export interface NeoPlayerInstance {
     options: NeoPlayerOptions;
