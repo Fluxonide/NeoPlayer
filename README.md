@@ -63,6 +63,18 @@ See the [NeoPlayer guide](https://neoplayer.ranit.tech/guide/) for setup and con
 | `Esc` | Exit fullscreen |
 | `P` | Save the current frame as a PNG |
 
+## Regression tests
+
+Run the Chromium suite from the repository root with Node.js 24 and pnpm.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm exec playwright install chromium --only-shell
+pnpm test
+```
+
+The suite builds NeoPlayer and tests video switching with a local WebM clip. A simulated HLS loader and browser clock exercise recovery without a live stream. GitHub Actions runs the suite on player-related pull requests.
+
 ## License
 
 NeoPlayer © Fluxonide. [MIT License](LICENSE).
