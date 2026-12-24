@@ -1,8 +1,10 @@
+import { symbol } from './symbols';
 import type PlayerElements from './player-elements';
 
 class PlaybackFeedback {
     private container: HTMLElement;
 
+    private speedLabel = document.createElement('span');
     private speedBadge = document.createElement('span');
     private volumeOverlay = document.createElement('span');
     private volumeLabel = document.createElement('span');
@@ -29,6 +31,8 @@ class PlaybackFeedback {
         this.skip.append(this.skipRail, this.skipBadge);
         controller.before(this.skip);
 
+        this.speedBadge.innerHTML = symbol('fastForward');
+        this.speedBadge.append(this.speedLabel);
         this.speedBadge.className = 'neoplayer-speed-feedback';
         this.speedBadge.setAttribute('aria-hidden', 'true');
         this.volumeOverlay.className = 'neoplayer-volume-overlay';
@@ -134,7 +138,7 @@ class PlaybackFeedback {
 
     showSpeed(rate: number): void {
         if (this.template.container.classList.contains('neoplayer-boosting')) return;
-        this.speedBadge.textContent = `${rate}×`;
+        this.speedLabel.textContent = `${rate}×`;
         this.showFeedback(this.speedBadge);
     }
 

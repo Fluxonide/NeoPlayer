@@ -24,6 +24,12 @@
         overflow-wrap: anywhere;
         animation: neoplayer-notice-in 140ms ease-out;
 
+        .neoplayer-symbol {
+            margin-right: 6px;
+            color: var(--neoplayer-accent);
+            vertical-align: -3px;
+        }
+
         &.remove-notice {
             animation: neoplayer-notice-out 160ms ease-in forwards;
         }

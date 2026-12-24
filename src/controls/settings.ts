@@ -1,3 +1,4 @@
+import { symbol } from '../ui/symbols';
 import SpeedControls from './speed-controls';
 import { saveQuality } from '../media/quality';
 import utils from '../core/utils';
@@ -141,6 +142,7 @@ class Settings {
             button.className = 'neoplayer-setting-row';
             button.setAttribute('aria-pressed', String(choice.active));
             button.textContent = choice.label;
+            if (choice.active) button.insertAdjacentHTML('beforeend', symbol('check'));
             button.addEventListener('click', () => {
                 choice.select();
                 this.backToSettings();

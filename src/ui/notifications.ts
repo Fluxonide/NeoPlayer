@@ -1,3 +1,4 @@
+import { symbol } from './symbols';
 import type NeoPlayer from '../core/player';
 import PlayerElements from './player-elements';
 
@@ -8,6 +9,7 @@ export function showNotice(player: NeoPlayer, text: string, time: number, opacit
         delete player.noticeList[key];
     }
     const notice = PlayerElements.NewNotice(text, opacity, id);
+    if (id === 'screenshot') notice.insertAdjacentHTML('afterbegin', symbol('check'));
     list.replaceChildren(notice);
     player.events.trigger('notice_show', notice);
     if (time <= 0) return;

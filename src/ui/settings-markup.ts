@@ -1,3 +1,4 @@
+import { symbol } from './symbols';
 import type { PlayerMarkupData } from './player-markup';
 import { escAttr, escText } from './markup-helpers';
 
@@ -48,7 +49,7 @@ export function renderSettings({ options, tran, icons, index }: PlayerMarkupData
                     </div>
                     <div class="neoplayer-setting-speed-custom">
                         <div class="neoplayer-speed-slider-wrap">
-                            <button type="button" class="neoplayer-speed-slider-btn neoplayer-speed-slider-btn-minus" aria-label="Decrease speed">−</button>
+                            <button type="button" class="neoplayer-speed-slider-btn neoplayer-speed-slider-btn-minus" aria-label="Decrease speed">${symbol('minus')}</button>
                             <div class="neoplayer-speed-slider-inner">
                                 <div class="neoplayer-speed-slider-track">
                                     <div class="neoplayer-speed-slider-filled"></div>
@@ -56,15 +57,15 @@ export function renderSettings({ options, tran, icons, index }: PlayerMarkupData
                                     ${speedTicks}
                                 </div>
                             </div>
-                            <button type="button" class="neoplayer-speed-slider-btn neoplayer-speed-slider-btn-plus" aria-label="Increase speed">+</button>
+                            <button type="button" class="neoplayer-speed-slider-btn neoplayer-speed-slider-btn-plus" aria-label="Increase speed">${symbol('plus')}</button>
                         </div>
                     </div>
                     <div class="neoplayer-setting-speed-list">${speedMenuItems}</div>
                 </div>
                 <details class="neoplayer-chapters" hidden><summary>Chapters</summary><div></div></details>
-                <button type="button" class="neoplayer-setting-row neoplayer-quality-choice" disabled>Quality<strong></strong></button>
+                <button type="button" class="neoplayer-setting-row neoplayer-quality-choice" disabled>Quality<strong></strong>${symbol('next')}</button>
                 <div class="neoplayer-quality-page" hidden>
-                    <button type="button" class="neoplayer-setting-row neoplayer-quality-back" aria-label="Back to settings">‹ Back to settings</button>
+                    <button type="button" class="neoplayer-setting-row neoplayer-quality-back" aria-label="Back to settings">${symbol('back')} Back to settings</button>
                     <div class="neoplayer-quality-options"></div>
                 </div>
                 <div class="neoplayer-setting-row" hidden><span>Type</span><strong class="neoplayer-format"></strong></div>

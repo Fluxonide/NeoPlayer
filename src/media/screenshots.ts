@@ -69,7 +69,7 @@ export default class Screenshots {
             link.remove();
             this.player.events.trigger('screenshot', link.href);
             URL.revokeObjectURL(link.href);
-            this.player.notice(`✓ ${this.player.tran('screenshot')} · ${time.replace(/-/g, ':')}`, 1200);
+            this.player.notice(`${this.player.tran('screenshot')} · ${time.replace(/-/g, ':')}`, 1200, undefined, 'screenshot');
         });
     }
 }

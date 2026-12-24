@@ -1,3 +1,4 @@
+import { symbol } from './symbols';
 import { renderToolbar } from './toolbar-markup';
 import { renderMenu } from './menu-markup';
 import { escAttr, escText } from './markup-helpers';
@@ -36,6 +37,7 @@ export function renderPlayer(data: PlayerMarkupData): string {
     </div>
     <div class="neoplayer-subtitle"></div>
     <div class="neoplayer-bezel">
+        <span class="neoplayer-boost-label" aria-hidden="true">${symbol('fastForward')} 2×</span>
         <span class="neoplayer-bezel-icon"></span>
         ${options.danmaku ? `<span class="neoplayer-danloading">${escText(tran('danmaku-loading'))}</span>` : ''}
         <span class="diplayer-loading-icon">${icons.loading}</span>
@@ -59,7 +61,7 @@ ${renderToolbar(data, theme)}
     <div class="neoplayer-panel-header">
         <span>${escText(tran('video-info'))}</span>
         <button type="button" class="neoplayer-info-panel-copy" title="Copy stats">Copy</button>
-        <button type="button" class="neoplayer-panel-close neoplayer-info-panel-close" aria-label="Close video info">×</button>
+        <button type="button" class="neoplayer-panel-close neoplayer-info-panel-close" aria-label="Close video info">${symbol('close')}</button>
     </div>
     <div class="neoplayer-info-panel-item neoplayer-info-panel-item-version">
         <span class="neoplayer-info-panel-item-title">Player version</span>

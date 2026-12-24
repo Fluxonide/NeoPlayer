@@ -167,7 +167,7 @@
     color: var(--neoplayer-accent);
 }
 
-.neoplayer-boosting .neoplayer-bezel::after,
+.neoplayer-boosting .neoplayer-boost-label,
 .neoplayer-speed-feedback {
     position: absolute;
     top: 6%;
@@ -184,8 +184,14 @@
     pointer-events: none;
 }
 
-.neoplayer-boosting .neoplayer-bezel::after {
-    content: "▶▶  2×";
+.neoplayer-boost-label {
+    display: none;
+}
+
+.neoplayer-boosting .neoplayer-boost-label {
+    display: flex;
+    gap: 4px;
+    align-items: center;
 }
 
 .neoplayer-speed-feedback {
@@ -197,11 +203,6 @@
     text-align: center;
     opacity: 0;
     font-variant-numeric: tabular-nums;
-
-    &::before {
-        content: "▶▶";
-        font-size: 11px;
-    }
 }
 
 .neoplayer-boosting .neoplayer-speed-feedback {
