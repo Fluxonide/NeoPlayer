@@ -1,5 +1,5 @@
 import { bindPlayerEvents, bindVideoEvents, unbindVideoEvents } from './video-events';
-import { switchQuality } from '../media/quality-switching';
+import { cancelQualitySwitch, switchQuality } from '../media/quality-switching';
 import { showNotice } from '../ui/notifications';
 import { initializeSource } from '../media/media-source';
 /* global NEOPLAYER_VERSION */
@@ -370,6 +370,7 @@ class NeoPlayer {
     /** Switch to a different video source */
     switchVideo(video: VideoOptions, danmakuAPI?: DanmakuOptions): void {
         this.pause();
+        cancelQualitySwitch(this);
         this.resume.reset(video.resumeId);
         this.options.video = { ...this.options.video, url: video.url, name: video.name, chapters: video.chapters, fps: video.fps, resumeId: video.resumeId };
         this.video.poster = video.pic ?? '';
@@ -453,6 +454,7 @@ class NeoPlayer {
         this.contextmenu.destroy();
         this.controller.destroy();
         this.timer.destroy();
+        cancelQualitySwitch(this);
         unbindVideoEvents(this);
         this.video.src = '';
         this.container.innerHTML = '';
