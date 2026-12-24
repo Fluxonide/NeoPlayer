@@ -37,6 +37,7 @@
                     background: #aaa;
 
                     .neoplayer-volume-bar-inner {
+                        background: var(--neoplayer-accent);
                         position: absolute;
                         bottom: 0;
                         left: 0;
@@ -45,6 +46,7 @@
                         will-change: width;
 
                         .neoplayer-thumb {
+                            background: inherit;
                             position: absolute;
                             top: 0;
                             right: 5px;

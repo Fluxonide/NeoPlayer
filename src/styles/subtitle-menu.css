@@ -22,8 +22,8 @@
                 max-width: 240px;
                 min-width: 120px;
                 background: var(--neoplayer-surface);
-                border: 1px solid #68665e;
-                box-shadow: 3px 3px 0 #101010;
+                border: 1px solid var(--neoplayer-border);
+                box-shadow: var(--neoplayer-panel-shadow);
 
                 padding: 7px 0;
                 overflow: auto;

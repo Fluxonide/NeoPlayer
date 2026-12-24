@@ -9,8 +9,8 @@
         transform: translate(-50%, 4px);
         padding: 0.3em 0.7em;
         background: var(--neoplayer-surface);
-        border: 1px solid #68665e;
-        box-shadow: 3px 3px 0 #101010;
+        border: 1px solid var(--neoplayer-border);
+        box-shadow: var(--neoplayer-panel-shadow);
         border-radius: 0;
         color: #fff;
         font-size: 12px;
@@ -51,8 +51,8 @@
     padding: 5px 6px 5px 10px;
     background: var(--neoplayer-surface);
     color: #fff;
-    border: 1px solid #68665e;
-    box-shadow: 3px 3px #101010;
+    border: 1px solid var(--neoplayer-border);
+    box-shadow: var(--neoplayer-panel-shadow);
     font:
         650 13px / 18px system-ui,
         sans-serif;
@@ -68,7 +68,7 @@
         min-width: 20px;
         font: 800 12px / 19px monospace;
         text-align: center;
-        color: #101010;
+        color: var(--neoplayer-ink);
         background: var(--neoplayer-accent);
         box-shadow: 0 2px #000;
     }

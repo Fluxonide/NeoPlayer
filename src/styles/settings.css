@@ -30,8 +30,8 @@
                 width: min(292px, calc(100cqi - 20px));
                 max-height: min(70vh, var(--neoplayer-menu-height, 70vh));
                 background: var(--neoplayer-surface);
-                border: 1px solid #68665e;
-                box-shadow: 3px 3px 0 #101010;
+                border: 1px solid var(--neoplayer-border);
+                box-shadow: var(--neoplayer-panel-shadow);
 
                 padding: 0 0 5px;
                 overflow-y: auto;
@@ -93,7 +93,7 @@
             button.neoplayer-setting-row {
                 cursor: pointer;
                 &:hover {
-                    background: #ffffff12;
+                    background: var(--neoplayer-hover);
                 }
                 span {
                     min-width: 52px;

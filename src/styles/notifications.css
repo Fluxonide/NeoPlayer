@@ -11,10 +11,10 @@
         max-width: min(100%, 42ch);
         padding: 7px 11px;
         background: var(--neoplayer-surface);
-        border: 1px solid #68665e;
+        border: 1px solid var(--neoplayer-border);
         border-radius: 0;
         box-shadow:
-            3px 3px 0 #101010,
+            var(--neoplayer-panel-shadow),
             inset 3px 0 var(--neoplayer-accent);
         color: #fafaf6;
         font:

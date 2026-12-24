@@ -73,7 +73,7 @@
                 transform: translateX(-50%);
                 background: #111;
                 border: 2px solid var(--neoplayer-accent);
-                box-shadow: 3px 3px 0 #101010;
+                box-shadow: var(--neoplayer-panel-shadow);
 
                 canvas {
                     display: block;
@@ -137,6 +137,7 @@
             }
 
             .neoplayer-played {
+                background: var(--neoplayer-accent);
                 position: absolute;
                 left: 0;
                 top: 0;
@@ -145,6 +146,7 @@
                 will-change: width;
 
                 .neoplayer-thumb {
+                    background: inherit;
                     position: absolute;
                     top: 0;
                     right: 0;
@@ -152,8 +154,8 @@
                     margin-right: -6px;
                     height: 10px;
                     width: 10px;
-                    border: 2px solid #101010;
-                    box-shadow: 1px 1px #101010;
+                    border: 2px solid var(--neoplayer-ink);
+                    box-shadow: 1px 1px var(--neoplayer-ink);
                     cursor: pointer;
                     transition: transform 0.3s ease-in-out;
                     transform: scale(0.9);

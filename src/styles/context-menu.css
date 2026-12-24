@@ -6,9 +6,9 @@
     max-width: 100%;
     max-height: 100%;
     background: var(--neoplayer-surface);
-    border: 1px solid #68665e;
+    border: 1px solid var(--neoplayer-border);
     border-radius: 0;
-    box-shadow: 3px 3px 0 #101010;
+    box-shadow: var(--neoplayer-panel-shadow);
     padding: 4px;
     overflow-y: auto;
     z-index: 3;
@@ -78,7 +78,7 @@
         &:hover,
         &:focus-visible,
         &:active {
-            background: #ffffff12;
+            background: var(--neoplayer-hover);
             box-shadow: inset 3px 0 var(--neoplayer-accent);
         }
         &:focus-visible {

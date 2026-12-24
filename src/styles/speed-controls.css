@@ -3,7 +3,7 @@
         .neoplayer-setting {
             .neoplayer-setting-speed-panel {
                 --speed-slider-control-size: 32px;
-                border-bottom: 1px solid #ffffff26;
+                border-bottom: 1px solid var(--neoplayer-divider);
                 margin-bottom: 5px;
 
                 .neoplayer-setting-speed-header {
@@ -43,7 +43,7 @@
                     flex-shrink: 0;
                     box-sizing: border-box;
                     border: 1px solid #55554e;
-                    background: #30302d;
+                    background: var(--neoplayer-control);
                     color: rgba(255, 255, 255, 0.85);
                     font-size: 0;
                     width: var(--speed-slider-control-size);
@@ -104,7 +104,7 @@
                     width: 12px;
                     height: 12px;
                     background: var(--neoplayer-accent);
-                    border: 2px solid #20201e;
+                    border: 2px solid var(--neoplayer-surface);
                     transform: translate(-50%, -50%);
                     cursor: grab;
                     z-index: 3;
@@ -156,7 +156,7 @@
                 min-width: 0;
                 padding: 6px 2px;
                 border: 0;
-                background: #30302d;
+                background: var(--neoplayer-control);
                 color: #eee;
                 font:
                     600 14px / 20px system-ui,

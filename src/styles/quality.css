@@ -29,7 +29,7 @@
                     top: 0;
                     z-index: 1;
                     background: var(--neoplayer-surface);
-                    border-bottom: 1px solid #ffffff26;
+                    border-bottom: 1px solid var(--neoplayer-divider);
                     color: var(--neoplayer-accent);
                 }
                 button {

@@ -1,6 +1,4 @@
 .neoplayer {
-    --neoplayer-dock-height: 56px;
-    --neoplayer-dock-gap: clamp(5px, 1.3%, 16px);
     position: relative;
     overflow: hidden;
     user-select: none;
@@ -191,8 +189,8 @@
             bottom: auto;
             top: calc(50% - 20px);
             background: var(--neoplayer-accent);
-            border: 2px solid #101010;
-            box-shadow: 4px 4px #101010;
+            border: 2px solid var(--neoplayer-ink);
+            box-shadow: 4px 4px var(--neoplayer-ink);
             opacity: 1;
 
             svg.neoplayer-icon-neobrutalist {
@@ -200,7 +198,7 @@
                 height: 34px;
                 filter: none;
                 path {
-                    fill: #101010;
+                    fill: var(--neoplayer-ink);
                 }
             }
         }

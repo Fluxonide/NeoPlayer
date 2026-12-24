@@ -54,8 +54,8 @@
             bottom: 67px;
             right: 0;
             background: var(--neoplayer-surface);
-            border: 1px solid #68665e;
-            box-shadow: 2px 2px #101010;
+            border: 1px solid var(--neoplayer-border);
+            box-shadow: 2px 2px var(--neoplayer-ink);
         }
 
         .neoplayer-time {
@@ -144,7 +144,7 @@
     pointer-events: none;
 }
 .neoplayer-chapters {
-    border-bottom: 1px solid #ffffff26;
+    border-bottom: 1px solid var(--neoplayer-divider);
     summary {
         cursor: pointer;
         padding: 9px 10px;
@@ -176,7 +176,7 @@
     padding: 6px 12px;
     background: var(--neoplayer-surface);
     color: var(--neoplayer-accent);
-    box-shadow: 3px 3px #101010;
+    box-shadow: var(--neoplayer-panel-shadow);
     border: 1px solid currentColor;
     font:
         800 14px / 18px system-ui,

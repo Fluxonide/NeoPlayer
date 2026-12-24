@@ -17,8 +17,8 @@
         padding: 12px;
         box-sizing: border-box;
         background: var(--neoplayer-surface);
-        border: 1px solid #68665e;
-        box-shadow: 3px 3px 0 #101010;
+        border: 1px solid var(--neoplayer-border);
+        box-shadow: var(--neoplayer-panel-shadow);
         opacity: 0;
         pointer-events: none;
     }
@@ -103,8 +103,8 @@
     font: bold 13px / 1 monospace;
     background: var(--neoplayer-surface);
     color: var(--neoplayer-accent);
-    border: 2px solid #68665e;
-    box-shadow: 4px 4px 0 #101010;
+    border: 2px solid var(--neoplayer-border);
+    box-shadow: 4px 4px 0 var(--neoplayer-ink);
     pointer-events: none;
     opacity: 0;
 }
@@ -119,7 +119,7 @@
     align-items: flex-end;
     flex: 1;
     width: 8px;
-    background: #68665e;
+    background: var(--neoplayer-border);
 
     > span {
         width: 100%;
@@ -166,7 +166,7 @@
     position: absolute;
     inset: 0;
     background: #626260;
-    box-shadow: 0 0 0 1px #101010;
+    box-shadow: 0 0 0 1px var(--neoplayer-ink);
 
     &::before {
         content: "";
@@ -200,11 +200,11 @@
         800 14px / 16px system-ui,
         sans-serif;
     font-variant-numeric: tabular-nums;
-    color: #101010;
+    color: var(--neoplayer-ink);
     background: var(--neoplayer-accent);
-    border: 2px solid #101010;
+    border: 2px solid var(--neoplayer-ink);
     border-radius: 0;
-    box-shadow: 1px 1px #101010;
+    box-shadow: 1px 1px var(--neoplayer-ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {

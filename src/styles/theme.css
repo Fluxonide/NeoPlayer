@@ -1,0 +1,19 @@
+.neoplayer {
+    --neoplayer-dock-height: 56px;
+    --neoplayer-dock-gap: clamp(5px, 1.3%, 16px);
+    --neoplayer-ink: #101010;
+    --neoplayer-border: #68665e;
+    --neoplayer-divider: #ffffff26;
+    --neoplayer-hover: #ffffff12;
+    --neoplayer-control: #30302d;
+    --neoplayer-panel-shadow: 3px 3px 0 var(--neoplayer-ink);
+    --neoplayer-accent: var(--neoplayer-theme, #b7daff);
+    --neoplayer-surface: #20201e;
+}
+
+/* Keep controls legible on the dark dock without changing the host theme. */
+@supports (color: oklch(from red max(l, 0.76) c h)) {
+    .neoplayer {
+        --neoplayer-accent: oklch(from var(--neoplayer-theme, #b7daff) max(l, 0.76) c h);
+    }
+}
