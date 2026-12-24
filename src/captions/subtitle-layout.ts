@@ -5,7 +5,10 @@ export function bindSubtitleLayout(player: NeoPlayer): void {
     const { container, template } = player;
     const { controller, subtitle, barPreview } = template;
     container.style.setProperty('--neoplayer-caption-offset', player.options.subtitle?.bottom ?? '40px');
-    if (typeof ResizeObserver === 'undefined') return;
+    if (typeof ResizeObserver === 'undefined') {
+        player.on('destroy', () => container.style.removeProperty('--neoplayer-caption-offset'));
+        return;
+    }
 
     const tools = controller.querySelector<HTMLElement>('.neoplayer-tools');
     const observer = new ResizeObserver(() => {
@@ -26,5 +29,10 @@ export function bindSubtitleLayout(player: NeoPlayer): void {
     for (const element of [container, controller, subtitle, tools, barPreview]) {
         if (element) observer.observe(element);
     }
-    player.on('destroy', () => observer.disconnect());
+    player.on('destroy', () => {
+        observer.disconnect();
+        for (const name of ['caption-height', 'caption-offset', 'tools-clearance', 'preview-clearance']) {
+            container.style.removeProperty(`--neoplayer-${name}`);
+        }
+    });
 }

@@ -233,6 +233,15 @@ test('WebVTT cues clear the toolbar, raised tools, mobile play and hidden seek r
     await expect(caption.locator('p')).toHaveCount(2);
     const gap = (selector) => page.evaluate((selector) => document.querySelector(selector).getBoundingClientRect().top - document.querySelector('.neoplayer-subtitle').getBoundingClientRect().bottom, selector);
     await expect.poll(() => gap('.neoplayer-controller')).toBeGreaterThan(0);
+    await page.locator('.neoplayer-bar-time').evaluate((el) => el.classList.remove('hidden'));
+    await expect.poll(() => gap('.neoplayer-bar-time')).toBeGreaterThan(0);
+    await page.locator('.neoplayer-bar-preview').evaluate((el) => {
+        el.append(document.createElement('canvas'));
+        el.classList.add('neoplayer-auto-thumbnail');
+    });
+    await expect.poll(() => gap('.neoplayer-bar-preview')).toBeGreaterThan(0);
+    await page.locator('.neoplayer-bar-preview').evaluate((el) => el.classList.remove('neoplayer-auto-thumbnail'));
+    await page.locator('.neoplayer-bar-time').evaluate((el) => el.classList.add('hidden'));
     await page.locator('#player').evaluate((el) => {
         el.style.width = '360px';
         el.style.height = '203px';
@@ -249,5 +258,5 @@ test('WebVTT cues clear the toolbar, raised tools, mobile play and hidden seek r
         el.classList.add('neoplayer-fulled');
         el.style.setProperty('--neoplayer-caption-offset', '20%');
     });
-    await expect(caption).toHaveCSS('bottom', '144px');
+    await expect(caption).toHaveCSS('bottom', `${page.viewportSize().height * 0.2}px`);
 });

@@ -4,10 +4,20 @@
 
     &.neoplayer-hide-controller:not(:has(.neoplayer-skip-feedback[data-active])) {
         --neoplayer-caption-clearance: 0px;
+
+        @media (prefers-reduced-motion: no-preference) {
+            .neoplayer-subtitle {
+                transition: bottom 140ms ease-out 180ms;
+            }
+        }
     }
 
     &:not(.neoplayer-hide-controller) {
-        --neoplayer-caption-clearance: max(calc(var(--neoplayer-dock-height) + 28px), var(--neoplayer-tools-clearance, 0px), var(--neoplayer-preview-clearance, 0px));
+        --neoplayer-caption-clearance: max(calc(var(--neoplayer-dock-height) + 28px), var(--neoplayer-tools-clearance, 0px), var(--neoplayer-preview-clearance, 0px), var(--neoplayer-time-clearance, 0px));
+
+        &:not(.neoplayer-mobile):has(.neoplayer-bar-wrap:not(.neoplayer-preview-covered) .neoplayer-bar-time:not(.hidden)) {
+            --neoplayer-time-clearance: calc(var(--neoplayer-dock-height) + 64px);
+        }
     }
 }
 
