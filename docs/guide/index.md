@@ -193,6 +193,8 @@ const player = new NeoPlayer({
 
 For a single track, pass a URL string (`url: '/subs.vtt'`). `defaultSubtitle` accepts a matching `lang`, `name`, or zero-based index.
 
+`subtitle.bottom` sets the minimum distance from the bottom of the player. It defaults to `40px` and accepts CSS lengths or percentages. Captions move up when the controls or seek badge appear, then return to your chosen position when they hide.
+
 ## Highlights and context menu
 
 Use `highlight` to mark key moments on the progress bar and `contextmenu` to add custom items (with optional `icon` and `shortcut`) to the right-click menu.
