@@ -138,8 +138,8 @@ class NeoPlayer {
         });
 
         this.video = this.template.video;
-        this.bar = new ProgressBars(this.template);
         this.bezel = new PlaybackFeedback(this.template);
+        this.bar = new ProgressBars(this.template, this.bezel.skipRail);
         this.fullScreen = new FullScreen(this);
         this.controller = new PlaybackControls(this);
 
@@ -260,6 +260,7 @@ class NeoPlayer {
         }
 
         this.danmaku?.seek();
+        this.bar.updateBuffered(this.video, time);
         this.bar.set('played', time / this.video.duration, 'width');
         this.controller.updateTime(time);
     }
@@ -376,6 +377,9 @@ class NeoPlayer {
     switchVideo(video: VideoOptions, danmakuAPI?: DanmakuOptions): void {
         this.pause();
         cancelQualitySwitch(this);
+        this.bezel.dismissSkip();
+        this.bar.set('loaded', 0, 'width');
+        this.bar.set('played', 0, 'width');
         releaseSource(this.video);
         this.resume.reset(video.resumeId);
         this.options.video = { ...this.options.video, url: video.url, name: video.name, chapters: video.chapters, fps: video.fps, resumeId: video.resumeId };
@@ -385,8 +389,6 @@ class NeoPlayer {
 
         if (danmakuAPI) {
             this.template.danmakuLoading.style.display = 'block';
-            this.bar.set('played', 0, 'width');
-            this.bar.set('loaded', 0, 'width');
             this.template.ptime.innerHTML = '00:00';
             this.template.danmaku.innerHTML = '';
             this.danmaku?.reload({

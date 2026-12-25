@@ -11,11 +11,16 @@ export function bindPlayerEvents(player: NeoPlayer): void {
         }
     });
 
-    // Buffer progress
-    player.on('progress', () => {
-        const { video } = player;
-        const pct = video.buffered.length ? video.buffered.end(video.buffered.length - 1) / video.duration : 0;
-        player.bar.set('loaded', pct, 'width');
+    // MSE can evict a range without firing a progress event.
+    const refreshBuffer = () => {
+        if (!player.moveBar) player.bar.updateBuffered(player.video);
+    };
+    for (const event of ['progress', 'durationchange', 'seeking', 'seeked', 'waiting', 'canplay', 'timeupdate'] as const) {
+        player.on(event, refreshBuffer);
+    }
+    player.on('emptied', () => {
+        player.bar.set('played', 0, 'width');
+        player.bar.set('loaded', 0, 'width');
     });
 
     // Error
@@ -75,6 +80,7 @@ export function unbindVideoEvents(player: NeoPlayer): void {
 
 export function bindVideoEvents(player: NeoPlayer, video: HTMLVideoElement): void {
     unbindVideoEvents(player);
+    player.bar.updateBuffered(video);
     const controller = new AbortController();
     bindings.set(player, controller);
     for (const eventName of player.events.videoEvents) {

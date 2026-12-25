@@ -165,7 +165,7 @@
 .neoplayer-skip-rail {
     position: absolute;
     inset: 0;
-    background: #626260;
+    background: linear-gradient(to right, var(--neoplayer-buffered) var(--neoplayer-buffer-end, 0%), var(--neoplayer-track) 0%);
     box-shadow: 0 0 0 1px var(--neoplayer-ink);
 
     &::before {

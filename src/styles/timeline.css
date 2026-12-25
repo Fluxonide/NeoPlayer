@@ -94,7 +94,7 @@
             position: relative;
             height: 6px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.2);
+            background: var(--neoplayer-track);
             cursor: pointer;
 
             .neoplayer-loaded {
@@ -102,9 +102,8 @@
                 left: 0;
                 top: 0;
                 bottom: 0;
-                background: rgba(255, 255, 255, 0.4);
+                background: var(--neoplayer-buffered);
                 height: 6px;
-                transition: all 0.5s ease;
                 will-change: width;
             }
 
