@@ -1,5 +1,6 @@
 import type NeoPlayer from '../core/player';
 import { bindVideoEvents, unbindVideoEvents } from '../core/video-events';
+import { showNotice } from '../ui/notifications';
 import { renderVideo } from '../ui/video-markup';
 import { releaseSource } from './media-source';
 import { saveQuality } from './quality';
@@ -73,7 +74,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
     const cancel = (failed: boolean) => {
         finish();
         unbindVideoEvents(player);
-        player.template.noticeList.querySelector('#neoplayer-notice-switch-quality')?.remove();
+        if (!failed) player.template.noticeList.querySelector('#neoplayer-notice-switch-quality')?.remove();
         releaseSource(videoEle);
         videoEle.remove();
         player.video = previous;
@@ -93,6 +94,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
             player.controller.refreshTimeline();
             resume();
             player.setting.updateQuality();
+            showNotice(player, player.tran('quality-failed'), 2500, 1, 'switch-quality', 'warning');
         }
     };
     const change = { target: previous.currentTime, cancel };
@@ -102,7 +104,14 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
     player.initVideo(player.video, player.quality.type ?? player.options.video.type ?? 'auto');
     if (controller.signal.aborted) return;
     player.seek(change.target, true);
-    player.notice(`${player.tran('switching-quality').replace('%q', player.quality.name)}`, -1, undefined, 'switch-quality');
+    showNotice(
+        player,
+        player.tran('switching-quality').replace('%q', () => choice.name),
+        -1,
+        1,
+        'switch-quality',
+        'spinner'
+    );
 
     let retriedAlignment = false;
     videoEle.addEventListener(
@@ -122,7 +131,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
                 player.video.classList.add('neoplayer-video-current');
                 videoEle.playbackRate = player._savedPlaybackRate;
                 resume();
-                player.notice(`${player.tran('switched-quality').replace('%q', choice.name)}`, undefined, undefined, 'switch-quality');
+                showNotice(player, choice.name, 1200, 1, 'switch-quality', 'check');
                 if (player.options.rememberQuality) saveQuality(choice);
                 player.events.trigger('quality_end');
             }

@@ -72,6 +72,38 @@ test.describe('video lifecycle', () => {
         for (const family of result.overrides) expect(family).toBe('monospace');
     });
 
+    test('quality notices replace the spinner with a temporary confirmation', async ({ page }) => {
+        const loading = await page.evaluate(() => {
+            const player = window.playerInstance;
+            const index = 1 - player.qualityIndex;
+            player.options.video.quality[index].name = '1080p';
+            player.switchQuality(index);
+            const notice = player.template.noticeList.firstElementChild;
+            return [notice.textContent, notice.dataset.icon, getComputedStyle(notice.querySelector('svg')).animationName];
+        });
+        expect(loading).toEqual(['Switching to 1080p…', 'spinner', 'neoplayer-notice-spin']);
+        const notice = page.locator('#neoplayer-notice-switch-quality');
+        await expect(notice).toHaveText('1080p');
+        await expect(notice).toHaveAttribute('data-icon', 'check');
+        await expect(notice).toHaveCount(0);
+    });
+
+    test('missing playback library restores the source and replaces the spinner', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const result = await page.evaluate(async () => {
+            const player = window.playerInstance;
+            const previous = player.video;
+            const index = 1 - player.qualityIndex;
+            player.options.video.quality[index].type = 'dash';
+            player.switchQuality(index);
+            const animation = getComputedStyle(player.template.noticeList.querySelector('svg')).animationName;
+            await Promise.resolve();
+            return [animation, player.video === previous, player.switchingQuality];
+        });
+        expect(result).toEqual(['none', true, false]);
+        await expect(page.locator('.neoplayer-notice')).toHaveText('Quality switch failed');
+    });
+
     test('quality changes retain mute, volume and playback speed', async ({ page }) => {
         await page.evaluate(() => {
             const player = window.playerInstance;
@@ -142,6 +174,7 @@ test.describe('video lifecycle', () => {
             return [player.video.muted, player.video.volume, player.video.playbackRate, player.video.currentTime];
         });
         expect(result).toEqual([true, 0.4, 1.25, 1.25]);
+        await expect(page.locator('.neoplayer-notice[data-icon="warning"]')).toHaveText('Quality switch failed');
     });
 
     test('rapid paused seeks use one completion handler scoped to the active video', async ({ page }) => {

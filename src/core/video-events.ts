@@ -1,3 +1,4 @@
+import { showNotice } from '../ui/notifications';
 import type NeoPlayer from './player';
 
 export function bindPlayerEvents(player: NeoPlayer): void {
@@ -11,9 +12,9 @@ export function bindPlayerEvents(player: NeoPlayer): void {
 
     // Error
     player.on('error', () => {
-        if (!player.video.error) return;
+        if (!player.video.error || player.switchingQuality) return;
         if (player.tran && player.type !== 'webtorrent') {
-            player.notice(player.tran('video-failed'));
+            showNotice(player, player.tran('video-failed'), 3000, 1, 'video-error', 'warning');
         }
     });
 

@@ -1,5 +1,6 @@
 import type NeoPlayer from '../core/player';
 import type { HlsLib } from '../types';
+import { showNotice } from '../ui/notifications';
 import { bindHlsRecovery } from './hls-recovery';
 import { preferredQuality } from './quality';
 import { failQualitySwitch } from './quality-switching';
@@ -89,6 +90,17 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
         new (opts: unknown): { add(id: string, cb: (t: { files: Array<{ name: string; renderTo(v: HTMLVideoElement, o: unknown): void }> }) => void): void; remove(id: string): void; destroy(): void };
     };
 
+    const sourceError = (message: string) => {
+        if (!player.switchingQuality) {
+            showNotice(player, message, 3000, 1, 'video-error', 'warning');
+            return;
+        }
+        // Let initVideo finish binding the candidate before restoring the previous video.
+        queueMicrotask(() => {
+            if (player.video === video) failQualitySwitch(player);
+        });
+    };
+
     const win = window as typeof window & { Hls?: HlsLib; flvjs?: FlvLib; dashjs?: DashLib; WebTorrent?: WTLib };
 
     // Prefer hls.js for selectable levels when the host provides it.
@@ -125,8 +137,8 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                         else {
                             player.pause();
                             releaseSource(video);
+                            showNotice(player, player.tran('video-failed'), 3000, 1, 'video-error', 'warning');
                         }
-                        player.notice(player.tran('video-failed'));
                     });
                     sourceCleanup.set(video, () => {
                         disposeRecovery();
@@ -139,10 +151,10 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                     hls.loadSource(video.src);
                     if (player.plugins.hls === hls) hls.attachMedia(video);
                 } else {
-                    player.notice('Error: Hls is not supported.');
+                    sourceError('HLS unsupported');
                 }
             } else {
-                player.notice("Error: Can't find Hls.");
+                sourceError('HLS library missing');
             }
             break;
 
@@ -160,10 +172,10 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                         if (player.plugins.flvjs === flvPlayer) delete player.plugins.flvjs;
                     });
                 } else {
-                    player.notice('Error: flvjs is not supported.');
+                    sourceError('FLV unsupported');
                 }
             } else {
-                player.notice("Error: Can't find flvjs.");
+                sourceError('FLV library missing');
             }
             break;
 
@@ -178,7 +190,7 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                     if (player.plugins.dash === dashjsPlayer) delete player.plugins.dash;
                 });
             } else {
-                player.notice("Error: Can't find dashjs.");
+                sourceError('DASH library missing');
             }
             break;
 
@@ -208,10 +220,10 @@ export function initializeSource(player: NeoPlayer, video: HTMLVideoElement, typ
                         if (player.plugins.webtorrent === client) delete player.plugins.webtorrent;
                     });
                 } else {
-                    player.notice('Error: Webtorrent is not supported.');
+                    sourceError('WebTorrent unsupported');
                 }
             } else {
-                player.notice("Error: Can't find Webtorrent.");
+                sourceError('WebTorrent library missing');
             }
             break;
     }

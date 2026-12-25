@@ -19,7 +19,7 @@ export type TranslationKey =
     | 'danmaku-failed'
     | 'danmaku-send-failed'
     | 'switching-quality'
-    | 'switched-quality'
+    | 'quality-failed'
     | 'ff'
     | 'rew'
     | 'unlimited-danmaku'
@@ -62,7 +62,7 @@ const standard: Record<TranslationKey, string> = {
     'danmaku-failed': 'Danmaku load failed',
     'danmaku-send-failed': 'Danmaku send failed',
     'switching-quality': 'Switching to %q…',
-    'switched-quality': 'Switched to %q',
+    'quality-failed': 'Quality switch failed',
     ff: 'FF %s s',
     rew: 'REW %s s',
     'unlimited-danmaku': 'Unlimited danmaku',
