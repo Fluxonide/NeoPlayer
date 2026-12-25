@@ -1,6 +1,6 @@
 import { bindSubtitleLayout } from '../captions/subtitle-layout';
 import { initializeSource, releaseSource } from '../media/media-source';
-import { cancelQualitySwitch, switchQuality } from '../media/quality-switching';
+import { cancelQualitySwitch, switchQuality, updateQualityTarget } from '../media/quality-switching';
 import { showNotice } from '../ui/notifications';
 import { bindPlayerEvents, bindVideoEvents, unbindVideoEvents } from './video-events';
 
@@ -247,6 +247,7 @@ class NeoPlayer {
 
         const wasPaused = this.paused;
 
+        if (this.switchingQuality) updateQualityTarget(this, time);
         this.video.currentTime = time;
 
         // When seeking while paused, some files (e.g. MP4s with malformed
@@ -276,11 +277,12 @@ class NeoPlayer {
         this.template.mobilePlayButton.setAttribute('aria-label', 'Pause');
         this.template.mobilePlayButton.innerHTML = Icons.pause;
 
-        if (!fromNative) {
-            const playedPromise = Promise.resolve(this.video.play());
+        if (!fromNative && !this.switchingQuality) {
+            const video = this.video;
+            const playedPromise = Promise.resolve(video.play());
             playedPromise
                 .catch(() => {
-                    this.pause();
+                    if (this.video === video) this.pause();
                 })
                 .then(() => {});
         }
@@ -360,7 +362,7 @@ class NeoPlayer {
 
     /** Toggle play / pause */
     toggle(): void {
-        if (this.video.paused) {
+        if (this.switchingQuality ? this.paused : this.video.paused) {
             this.play();
         } else {
             this.pause();
@@ -407,7 +409,13 @@ class NeoPlayer {
 
         bindVideoEvents(this, video);
 
-        this.volume(this.user.get('volume'), true, true);
+        if (this.prevVideo) {
+            video.muted = this.prevVideo.muted;
+            video.volume = this.prevVideo.volume;
+            video.playbackRate = this._savedPlaybackRate;
+        } else {
+            this.volume(this.user.get('volume'), true, true);
+        }
 
         if (this.options.subtitle) {
             this.subtitle = new SubtitleRenderer(this.template.subtitle, this.video, this.options.subtitle, this.events);

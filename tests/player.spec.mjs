@@ -30,6 +30,78 @@ test.describe('video lifecycle', () => {
         await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
     });
 
+    test('quality changes retain mute, volume and playback speed', async ({ page }) => {
+        await page.evaluate(() => {
+            const player = window.playerInstance;
+            player.volume(0.35, true, true);
+            player.toggleMute();
+            player.speed(1.75, false);
+            player.switchQuality(1 - player.qualityIndex);
+        });
+        await page.waitForFunction(() => !window.playerInstance.switchingQuality);
+        expect(
+            await page.evaluate(() => {
+                const { video } = window.playerInstance;
+                return [video.muted, video.volume, video.playbackRate];
+            })
+        ).toEqual([true, 0.35, 1.75]);
+    });
+
+    test('a seek during quality loading takes priority over the original position', async ({ page }) => {
+        await page.evaluate(() => {
+            const player = window.playerInstance;
+            player.switchQuality(1 - player.qualityIndex);
+            player.video.addEventListener('loadedmetadata', () => player.seek(1.5), { once: true });
+        });
+        await page.waitForFunction(() => !window.playerInstance.switchingQuality);
+        expect(await page.evaluate(() => window.playerInstance.video.currentTime)).toBeCloseTo(1.5);
+    });
+
+    test('pausing during a quality switch keeps the replacement paused', async ({ page }) => {
+        await page.evaluate(async () => {
+            const player = window.playerInstance;
+            player.video.muted = true;
+            await player.video.play();
+            player.switchQuality(1 - player.qualityIndex);
+            player.pause();
+        });
+        await page.waitForFunction(() => !window.playerInstance.switchingQuality);
+        expect(await page.evaluate(() => window.playerInstance.video.paused)).toBe(true);
+    });
+
+    test('play toggled during loading starts the replacement muted', async ({ page }) => {
+        await page.evaluate(() => {
+            const player = window.playerInstance;
+            player.toggleMute();
+            player.switchQuality(1 - player.qualityIndex);
+            player.toggle();
+        });
+        await page.waitForFunction(() => !window.playerInstance.switchingQuality);
+        expect(
+            await page.evaluate(() => {
+                const { video } = window.playerInstance;
+                return [video.muted, video.paused];
+            })
+        ).toEqual([true, false]);
+    });
+
+    test('a failed quality switch honors controls changed during loading', async ({ page }) => {
+        const result = await page.evaluate(async () => {
+            const player = window.playerInstance;
+            const index = 1 - player.qualityIndex;
+            player.options.video.quality[index].url = 'data:video/webm;base64,AAAA';
+            player.switchQuality(index);
+            const candidate = player.video;
+            player.volume(0.4, true, true);
+            player.toggleMute();
+            player.speed(1.25, false);
+            player.seek(1.25, true);
+            await new Promise((resolve) => candidate.addEventListener('error', resolve, { once: true }));
+            return [player.video.muted, player.video.volume, player.video.playbackRate, player.video.currentTime];
+        });
+        expect(result).toEqual([true, 0.4, 1.25, 1.25]);
+    });
+
     test('rapid paused seeks use one completion handler scoped to the active video', async ({ page }) => {
         const result = await page.evaluate(() => {
             const player = window.playerInstance;
@@ -54,7 +126,7 @@ test.describe('video lifecycle', () => {
         const result = await page.evaluate(() => {
             const player = window.playerInstance;
             player.video.currentTime = 2.8;
-            Object.defineProperty(player.video, 'paused', { value: false });
+            player.paused = false;
             player.switchQuality(1 - player.qualityIndex);
             const next = player.video;
             Object.defineProperties(next, { duration: { value: 2.7 }, currentTime: { value: 2.7, writable: true } });

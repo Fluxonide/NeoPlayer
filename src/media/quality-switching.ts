@@ -4,14 +4,24 @@ import { renderVideo } from '../ui/video-markup';
 import { releaseSource } from './media-source';
 import { saveQuality } from './quality';
 
-const pending = new WeakMap<NeoPlayer, (failed: boolean) => void>();
+interface PendingSwitch {
+    target: number;
+    cancel: (failed: boolean) => void;
+}
+
+const pending = new WeakMap<NeoPlayer, PendingSwitch>();
+
+export function updateQualityTarget(player: NeoPlayer, time: number): void {
+    const change = pending.get(player);
+    if (change) change.target = time;
+}
 
 export function cancelQualitySwitch(player: NeoPlayer): void {
-    pending.get(player)?.(false);
+    pending.get(player)?.cancel(false);
 }
 
 export function failQualitySwitch(player: NeoPlayer): void {
-    pending.get(player)?.(true);
+    pending.get(player)?.cancel(true);
 }
 
 export function switchQuality(player: NeoPlayer, index: number | string): void {
@@ -29,7 +39,6 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
     player.switchingQuality = true;
     player.quality = choice;
 
-    const paused = player.video.paused;
     player.video.pause();
 
     const videoHTML = renderVideo({
@@ -55,7 +64,13 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         player.prevVideo = null;
         player.switchingQuality = false;
     };
-    pending.set(player, (failed) => {
+    const resume = () => {
+        if (player.paused) return;
+        // Calling play() at the end would restart a shorter encode.
+        if (player.video.currentTime >= player.video.duration && !player.setting.loop) player.pause();
+        else player.play();
+    };
+    const cancel = (failed: boolean) => {
         finish();
         unbindVideoEvents(player);
         player.template.noticeList.querySelector('#neoplayer-notice-switch-quality')?.remove();
@@ -71,15 +86,22 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         if (failed) {
             player.bezel.dismissSkip();
             player.controller.setPreviewSource(player.quality.url, type);
+            previous.muted = videoEle.muted;
+            previous.volume = videoEle.volume;
+            previous.playbackRate = player._savedPlaybackRate;
+            if (change.target !== previous.currentTime) player.seek(change.target, true);
             player.controller.refreshTimeline();
-            if (!paused) previous.play();
+            resume();
             player.setting.updateQuality();
         }
-    });
+    };
+    const change = { target: previous.currentTime, cancel };
+    pending.set(player, change);
     player.prevVideo = previous;
     player.video = videoEle;
     player.initVideo(player.video, player.quality.type ?? player.options.video.type ?? 'auto');
-    player.seek(player.prevVideo.currentTime, true);
+    if (controller.signal.aborted) return;
+    player.seek(change.target, true);
     player.notice(`${player.tran('switching-quality').replace('%q', player.quality.name)}`, -1, undefined, 'switch-quality');
 
     let retriedAlignment = false;
@@ -88,7 +110,7 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         () => {
             if (player.video === videoEle && player.prevVideo) {
                 // Encodes may end at different times or round seeks to a nearby frame.
-                const target = Number.isFinite(videoEle.duration) ? Math.min(previous.currentTime, videoEle.duration) : previous.currentTime;
+                const target = Number.isFinite(videoEle.duration) ? Math.min(change.target, videoEle.duration) : change.target;
                 if (!retriedAlignment && Math.abs(videoEle.currentTime - target) > 0.05) {
                     retriedAlignment = true;
                     player.seek(target, true);
@@ -98,11 +120,8 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
                 releaseSource(previous);
                 previous.remove();
                 player.video.classList.add('neoplayer-video-current');
-                if (!paused) {
-                    // Calling play() at the end would restart a shorter encode.
-                    if (videoEle.currentTime >= videoEle.duration && !player.setting.loop) player.pause();
-                    else videoEle.play();
-                }
+                videoEle.playbackRate = player._savedPlaybackRate;
+                resume();
                 player.notice(`${player.tran('switched-quality').replace('%q', choice.name)}`, undefined, undefined, 'switch-quality');
                 if (player.options.rememberQuality) saveQuality(choice);
                 player.events.trigger('quality_end');
