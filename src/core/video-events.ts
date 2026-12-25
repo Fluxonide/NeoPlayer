@@ -80,6 +80,9 @@ export function unbindVideoEvents(player: NeoPlayer): void {
 
 export function bindVideoEvents(player: NeoPlayer, video: HTMLVideoElement): void {
     unbindVideoEvents(player);
+    player.template.video = video;
+    const track = video.querySelector<HTMLTrackElement>('.neoplayer-subtrack');
+    if (track) player.template.subtrack = track;
     player.bar.updateBuffered(video);
     const controller = new AbortController();
     bindings.set(player, controller);

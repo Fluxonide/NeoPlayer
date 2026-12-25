@@ -339,13 +339,28 @@ test.describe('keyboard focus', () => {
                 subtitle: {
                     url: [
                         { lang: 'en', subtitle },
-                        { lang: 'fr', subtitle },
+                        { lang: 'fr', subtitle: URL.createObjectURL(new Blob(['WEBVTT\n\n'], { type: 'text/vtt' })) },
                     ],
                     defaultSubtitle: 'en',
                 },
             });
         });
         await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
+    });
+
+    test('changing subtitles after a quality switch targets the new track', async ({ page }) => {
+        await page.evaluate(() => {
+            const player = window.playerInstance;
+            player.switchQuality(1 - player.qualityIndex);
+        });
+        await page.waitForFunction(() => !window.playerInstance.switchingQuality);
+        const selected = await page.evaluate(() => {
+            const player = window.playerInstance;
+            const option = player.template.subtitlesItem[1];
+            option.click();
+            return player.video.querySelector('track').src === option.dataset.subtitle;
+        });
+        expect(selected).toBe(true);
     });
 
     test('shortcuts and video info return to the original toolbar button', async ({ page }) => {
