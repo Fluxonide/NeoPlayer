@@ -30,6 +30,26 @@ test.describe('video lifecycle', () => {
         await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
     });
 
+    test('rapid paused seeks use one completion handler scoped to the active video', async ({ page }) => {
+        const result = await page.evaluate(() => {
+            const player = window.playerInstance;
+            const old = player.video;
+            let pauses = 0;
+            old.pause = () => pauses++;
+            for (let i = 1; i <= 12; i++) player.seek(i / 10, true);
+            pauses = 0;
+            old.dispatchEvent(new Event('seeked'));
+            const completed = pauses;
+            player.seek(1.5, true);
+            player.switchQuality(1 - player.qualityIndex);
+            player.video.pause = () => pauses++;
+            pauses = 0;
+            old.dispatchEvent(new Event('seeked'));
+            return { completed, stale: pauses };
+        });
+        expect(result).toEqual({ completed: 1, stale: 0 });
+    });
+
     test('six quality changes leave only one active time update handler', async ({ page }) => {
         const counts = await page.evaluate(async () => {
             const player = window.playerInstance;

@@ -230,6 +230,11 @@ class NeoPlayer {
         instances.push(this);
     }
 
+    // Reusing the same listener lets the browser coalesce overlapping paused seeks.
+    private readonly pauseAfterSeek = (event: Event): void => {
+        if (event.currentTarget === this.video && this.paused) this.video.pause();
+    };
+
     /** Seek to a time (in seconds) */
     seek(time: number, nonotice = false): void {
         time = Math.max(time, 0);
@@ -250,13 +255,7 @@ class NeoPlayer {
         // the native element to prevent audio from leaking through.
         if (wasPaused) {
             this.video.pause();
-            const handleSeeked = (): void => {
-                this.video.removeEventListener('seeked', handleSeeked);
-                if (this.paused) {
-                    this.video.pause();
-                }
-            };
-            this.video.addEventListener('seeked', handleSeeked);
+            this.video.addEventListener('seeked', this.pauseAfterSeek, { once: true });
         }
 
         this.danmaku?.seek();
