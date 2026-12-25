@@ -262,6 +262,13 @@ To change the accent without reloading the video, update `--neoplayer-theme` on 
 player.container.style.setProperty('--neoplayer-theme', '#00e5ff');
 ```
 
+NeoPlayer bundles the Latin subsets of [Space Grotesk](https://fontsource.org/fonts/space-grotesk) for the interface and [Space Mono](https://fontsource.org/fonts/space-mono) for keyboard hints and skip icons in its CSS. Other scripts use the system font. To match your site, set the font stack on the player container.
+
+```js
+player.container.style.setProperty('--neoplayer-font', 'system-ui, sans-serif');
+player.container.style.setProperty('--neoplayer-font-mono', 'ui-monospace, monospace');
+```
+
 ## Video info & stats
 
 Right-click the player and select **Video info** to open a live diagnostics overlay with:
