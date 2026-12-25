@@ -115,6 +115,27 @@ test.describe('video lifecycle', () => {
         expect(result).toEqual({ restored: true, switching: false, updates: 1 });
     });
 
+    test('a failed quality switch restores the paused timeline without another timeupdate', async ({ page }) => {
+        const state = await page.evaluate(async () => {
+            const player = window.playerInstance;
+            player.seek(1.5, true);
+            await new Promise((resolve) => player.video.addEventListener('seeked', resolve, { once: true }));
+            const timeline = () => [player.template.ptime.textContent, player.template.dtime.textContent, player.bar.get('played'), player.bar.get('loaded')];
+            const before = timeline();
+            const index = 1 - player.qualityIndex;
+            player.options.video.quality[index].url = 'data:video/webm;base64,AAAA';
+            player.switchQuality(index);
+            const candidate = player.video;
+            // The replacement can report metadata and progress before decoding fails.
+            Object.defineProperties(candidate, { duration: { value: 12 }, currentTime: { value: 0 } });
+            candidate.dispatchEvent(new Event('durationchange'));
+            candidate.dispatchEvent(new Event('timeupdate'));
+            await new Promise((resolve) => candidate.addEventListener('error', resolve, { once: true }));
+            return { before, after: timeline() };
+        });
+        expect(state.after).toEqual(state.before);
+    });
+
     test('a new source clears both timestamps while waiting for metadata', async ({ page }) => {
         const times = await page.evaluate(() => {
             const player = window.playerInstance;

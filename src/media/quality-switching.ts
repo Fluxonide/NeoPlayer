@@ -69,8 +69,10 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
         player.quality = choices[player.qualityIndex];
         bindVideoEvents(player, previous);
         if (failed) {
-            if (!paused) previous.play();
+            player.bezel.dismissSkip();
             player.controller.setPreviewSource(player.quality.url, type);
+            player.controller.refreshTimeline();
+            if (!paused) previous.play();
             player.setting.updateQuality();
         }
     });
