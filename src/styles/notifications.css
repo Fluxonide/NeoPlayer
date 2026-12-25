@@ -17,9 +17,7 @@
             var(--neoplayer-panel-shadow),
             inset 3px 0 var(--neoplayer-accent);
         color: #fafaf6;
-        font:
-            600 13px / 18px system-ui,
-            sans-serif;
+        font: 600 13px / 18px var(--neoplayer-font);
         font-variant-numeric: tabular-nums;
         overflow-wrap: anywhere;
         white-space: pre-line;

@@ -95,7 +95,7 @@ export function renderToolbar(data: PlayerMarkupData): string {
             <svg class="neoplayer-icon-neobrutalist" viewBox="0 0 28 28" aria-hidden="true" fill="none">
                 <path d="M7 6h11l6 6v6l-6 6H9l-5-5v-6M10 2 6 6l4 4"
                     transform="${seconds > 0 ? 'translate(28 0) scale(-1 1)' : ''}" stroke="currentColor" stroke-width="2.4"/>
-                <text x="14" y="19" fill="currentColor" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold">${Math.abs(seconds)}</text>
+                <text x="14" y="19" fill="currentColor" text-anchor="middle" font-family="var(--neoplayer-font-mono)" font-size="12" font-weight="bold">${Math.abs(seconds)}</text>
             </svg>
         </button>`;
 

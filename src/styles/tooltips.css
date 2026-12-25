@@ -13,8 +13,7 @@
         box-shadow: var(--neoplayer-panel-shadow);
         border-radius: 0;
         color: #fff;
-        font-size: 12px;
-        line-height: 1.2;
+        font: 600 13px / 18px var(--neoplayer-font);
         white-space: nowrap;
         pointer-events: none;
         opacity: 0;
@@ -53,9 +52,7 @@
     color: #fff;
     border: 1px solid var(--neoplayer-border);
     box-shadow: var(--neoplayer-panel-shadow);
-    font:
-        650 13px / 18px system-ui,
-        sans-serif;
+    font: 600 13px / 18px var(--neoplayer-font);
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
@@ -66,7 +63,7 @@
 
     kbd {
         min-width: 20px;
-        font: 800 12px / 19px monospace;
+        font: 700 12px / 19px var(--neoplayer-font-mono);
         text-align: center;
         color: var(--neoplayer-ink);
         background: var(--neoplayer-accent);

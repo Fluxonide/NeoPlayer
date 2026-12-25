@@ -16,10 +16,7 @@
 
                 .neoplayer-setting-speed-current {
                     color: var(--neoplayer-accent);
-                    font:
-                        600 14px / 20px system-ui,
-                        sans-serif;
-                    font-weight: 700;
+                    font: 700 14px / 20px var(--neoplayer-font);
                     white-space: nowrap;
                 }
 
@@ -158,9 +155,7 @@
                 border: 0;
                 background: var(--neoplayer-control);
                 color: #eee;
-                font:
-                    600 14px / 20px system-ui,
-                    sans-serif;
+                font: 600 14px / 20px var(--neoplayer-font);
                 text-align: center;
                 white-space: nowrap;
                 cursor: pointer;

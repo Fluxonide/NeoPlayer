@@ -30,6 +30,48 @@ test.describe('video lifecycle', () => {
         await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
     });
 
+    test('bundled font keeps the clock stable and supports a player-level override', async ({ page }) => {
+        const result = await page.evaluate(async () => {
+            const player = window.playerInstance;
+            const faces = await document.fonts.load('600 15px "NeoPlayer Space Grotesk"');
+            const clock = player.template.ptime;
+            const widths = ['11:11', '88:88'].map((time) => {
+                clock.textContent = time;
+                return clock.getBoundingClientRect().width;
+            });
+            const controls = [clock, player.template.speedIndicator, player.template.settingBox, player.template.infoPanel];
+            const families = () => controls.map((element) => getComputedStyle(element).fontFamily);
+            const defaults = families();
+            player.container.style.setProperty('--neoplayer-font', 'serif');
+            return { loaded: faces.length, widths, defaults, overrides: families() };
+        });
+        expect(result.loaded).toBe(1);
+        expect(result.widths[0]).toBe(result.widths[1]);
+        for (const family of result.defaults) expect(family).toContain('NeoPlayer Space Grotesk');
+        for (const family of result.overrides) expect(family).toBe('serif');
+    });
+
+    test('shortcut labels use the bundled mono font and fit narrow players', async ({ page }) => {
+        const result = await page.evaluate(async () => {
+            const player = window.playerInstance;
+            player.container.style.width = '320px';
+            player.hotkey.toggleHelp();
+            const panel = player.container.querySelector('.neoplayer-shortcuts');
+            const faces = await document.fonts.load('700 13px "NeoPlayer Space Mono"');
+            await document.fonts.ready;
+            const labels = [...player.container.querySelectorAll('kbd, .neoplayer-skip text')];
+            const fonts = () => labels.map((label) => getComputedStyle(label).fontFamily);
+            const defaults = fonts();
+            const fits = panel.scrollWidth <= panel.clientWidth;
+            player.container.style.setProperty('--neoplayer-font-mono', 'monospace');
+            return { loaded: faces.length, fits, defaults, overrides: fonts() };
+        });
+        expect(result.loaded).toBe(1);
+        expect(result.fits).toBe(true);
+        for (const family of result.defaults) expect(family).toContain('NeoPlayer Space Mono');
+        for (const family of result.overrides) expect(family).toBe('monospace');
+    });
+
     test('quality changes retain mute, volume and playback speed', async ({ page }) => {
         await page.evaluate(() => {
             const player = window.playerInstance;
@@ -572,6 +614,7 @@ test.describe('touch layout', () => {
     });
 
     test('toolbar targets stay reachable with long timestamps', async ({ page }) => {
+        await page.evaluate(() => document.fonts.ready);
         for (const width of [320, 360, 390, 568, 844]) {
             await page.setViewportSize({ width, height: width < 500 ? 640 : 375 });
             const result = await page.evaluate(() => {

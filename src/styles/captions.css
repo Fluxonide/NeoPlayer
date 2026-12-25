@@ -34,6 +34,7 @@
     text-align: center;
     color: #fff;
     text-shadow: 0 1px 3px #000;
+    font-family: var(--neoplayer-font);
     font-size: 20px;
     line-height: 1.25;
     overflow-wrap: anywhere;

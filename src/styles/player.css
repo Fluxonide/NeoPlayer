@@ -2,7 +2,15 @@
     position: relative;
     overflow: hidden;
     user-select: none;
-    line-height: 1;
+    font: 500 14px / 1 var(--neoplayer-font);
+    letter-spacing: normal;
+    text-transform: none;
+
+    :is(button, input) {
+        font-family: var(--neoplayer-font);
+        letter-spacing: normal;
+        text-transform: none;
+    }
 
     * {
         box-sizing: content-box;

@@ -182,9 +182,7 @@
     color: var(--neoplayer-accent);
     box-shadow: var(--neoplayer-panel-shadow);
     border: 1px solid currentColor;
-    font:
-        800 14px / 18px system-ui,
-        sans-serif;
+    font: 700 14px / 18px var(--neoplayer-font);
     pointer-events: none;
 }
 

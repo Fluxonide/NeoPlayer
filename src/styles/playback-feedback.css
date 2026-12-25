@@ -98,9 +98,10 @@
     align-items: center;
     gap: 7px;
     padding: 8px 6px;
-    width: 4ch;
+    width: 5ch;
     height: min(34%, 148px);
-    font: bold 13px / 1 monospace;
+    font: 700 13px / 1 var(--neoplayer-font);
+    font-variant-numeric: tabular-nums;
     background: var(--neoplayer-surface);
     color: var(--neoplayer-accent);
     border: 2px solid var(--neoplayer-border);
@@ -196,9 +197,7 @@
     padding: 2px;
     text-align: center;
     white-space: nowrap;
-    font:
-        800 14px / 16px system-ui,
-        sans-serif;
+    font: 700 14px / 16px var(--neoplayer-font);
     font-variant-numeric: tabular-nums;
     color: var(--neoplayer-ink);
     background: var(--neoplayer-accent);

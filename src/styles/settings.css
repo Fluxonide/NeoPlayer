@@ -39,9 +39,7 @@
                 overflow-y: auto;
                 scrollbar-width: thin;
                 overscroll-behavior: contain;
-                font:
-                    600 14px / 20px system-ui,
-                    sans-serif;
+                font: 600 14px / 20px var(--neoplayer-font);
                 font-variant-numeric: tabular-nums;
                 color: #eee;
                 z-index: 2;

@@ -15,9 +15,7 @@
     border: 1px solid var(--neoplayer-border);
     box-shadow: var(--neoplayer-panel-shadow);
     color: #fafafa;
-    font:
-        500 13px / 18px system-ui,
-        sans-serif;
+    font: 500 13px / 18px var(--neoplayer-font);
     font-variant-numeric: tabular-nums;
     user-select: text;
 
@@ -35,7 +33,7 @@
         background: var(--neoplayer-accent);
         color: #151515;
         font-size: 15px;
-        font-weight: 800;
+        font-weight: 700;
         span {
             margin-right: auto;
         }
@@ -45,9 +43,7 @@
             padding: 0;
             border: 0;
             cursor: pointer;
-            font:
-                700 13px / 32px system-ui,
-                sans-serif;
+            font: 700 13px / 32px var(--neoplayer-font);
             &:is(:hover, :focus-visible) {
                 background: #0002;
             }
@@ -94,7 +90,7 @@
 
     kbd {
         color: var(--neoplayer-accent);
-        font: 700 13px / 18px monospace;
+        font: 700 13px / 18px var(--neoplayer-font-mono);
         white-space: nowrap;
     }
 

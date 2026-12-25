@@ -91,6 +91,22 @@
                 position: static;
             }
 
+            @container (max-width: 330px) {
+                gap: 0;
+
+                .neoplayer-ptime {
+                    font-size: 13px;
+                }
+
+                &.neoplayer-icons-left {
+                    left: 4px;
+                }
+
+                &.neoplayer-icons-right {
+                    right: 4px;
+                }
+            }
+
             /* Keep the clock and right-hand controls separate in small embeds. */
             @container (max-width: 299px) {
                 .neoplayer-icon.neoplayer-skip {
