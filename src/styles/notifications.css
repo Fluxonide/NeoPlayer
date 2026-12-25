@@ -53,3 +53,15 @@
         opacity: 0;
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .neoplayer-notice[data-icon="spinner"] .neoplayer-symbol {
+        animation: neoplayer-notice-spin 800ms linear infinite;
+    }
+}
+
+@keyframes neoplayer-notice-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}

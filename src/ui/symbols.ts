@@ -1,5 +1,7 @@
 // Decorative symbols inherit the surrounding control's color and accessible label.
 const paths = {
+    spinner: 'M12 3a9 9 0 1 1-9 9',
+    warning: 'M12 3 2 21h20L12 3zM12 9v5m0 2v2',
     check: 'M4 12l5 5L20 6',
     close: 'M5 5l14 14M19 5 5 19',
     back: 'M15 5l-7 7 7 7',
