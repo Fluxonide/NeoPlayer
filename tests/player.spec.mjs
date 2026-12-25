@@ -107,6 +107,8 @@ test.describe('HLS recovery', () => {
                 }
                 on(event, handler) {
                     if (event === 'hlsError') this.emitError = handler;
+                    if (event === 'hlsFragBuffered') this.fragmentBuffered = handler;
+                    if (event === 'hlsBufferFlushed') this.bufferFlushed = handler;
                 }
                 attachMedia() {}
                 loadSource(url) {
@@ -126,6 +128,27 @@ test.describe('HLS recovery', () => {
             window.calls.length = 0;
             window.fail = (options = {}) => window.playerInstance.plugins.hls.emitError('hlsError', { fatal: true, type: 'networkError', ...options });
         });
+    });
+
+    test('paused HLS refreshes the timeline after fragment loads and buffer flushes', async ({ page }) => {
+        const ends = await page.evaluate(() => {
+            const { video, plugins, bar } = window.playerInstance;
+            const range = { length: 1, start: () => 0, end: () => 20 };
+            Object.defineProperties(video, {
+                duration: { value: 100, writable: true },
+                buffered: { value: range },
+            });
+            plugins.hls.fragmentBuffered();
+            const loaded = bar.get('loaded');
+            range.length = 0;
+            plugins.hls.bufferFlushed();
+            const flushed = bar.get('loaded');
+            range.length = 1;
+            video.duration = Infinity;
+            plugins.hls.fragmentBuffered();
+            return [loaded, flushed, bar.get('loaded')];
+        });
+        expect(ends).toEqual([0.2, 0, 0]);
     });
 
     test('coalesces errors and stops after three retries with exponential backoff', async ({ page }) => {

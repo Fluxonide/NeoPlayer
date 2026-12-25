@@ -9,6 +9,11 @@ function attachHlsListeners(player: NeoPlayer, hlsInst: unknown): void {
     if (typeof hls?.on !== 'function') return;
 
     const win = window as typeof window & { Hls?: { Events?: Record<string, string> } };
+    const refreshBuffer = () => {
+        if (player.plugins.hls === hls && !player.moveBar) player.bar.updateBuffered(player.video);
+    };
+    hls.on(win.Hls?.Events?.FRAG_BUFFERED ?? 'hlsFragBuffered', refreshBuffer);
+    hls.on(win.Hls?.Events?.BUFFER_FLUSHED ?? 'hlsBufferFlushed', refreshBuffer);
     if (player.options.rememberQuality && (player.options.video.quality?.length ?? 0) < 2) {
         hls.on(win.Hls?.Events?.MANIFEST_PARSED ?? 'hlsManifestParsed', () => {
             if (player.plugins.hls !== hls || !hls.levels || hls.levels.length < 2) return;
