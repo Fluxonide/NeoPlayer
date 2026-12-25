@@ -80,19 +80,27 @@ export function switchQuality(player: NeoPlayer, index: number | string): void {
     player.seek(player.prevVideo.currentTime, true);
     player.notice(`${player.tran('switching-quality').replace('%q', player.quality.name)}`, -1, undefined, 'switch-quality');
 
+    let retriedAlignment = false;
     videoEle.addEventListener(
         'canplay',
         () => {
             if (player.video === videoEle && player.prevVideo) {
-                if (player.video.currentTime !== player.prevVideo.currentTime) {
-                    player.seek(player.prevVideo.currentTime, true);
+                // Encodes may end at different times or round seeks to a nearby frame.
+                const target = Number.isFinite(videoEle.duration) ? Math.min(previous.currentTime, videoEle.duration) : previous.currentTime;
+                if (!retriedAlignment && Math.abs(videoEle.currentTime - target) > 0.05) {
+                    retriedAlignment = true;
+                    player.seek(target, true);
                     return;
                 }
                 finish();
                 releaseSource(previous);
                 previous.remove();
                 player.video.classList.add('neoplayer-video-current');
-                if (!paused) player.video.play();
+                if (!paused) {
+                    // Calling play() at the end would restart a shorter encode.
+                    if (videoEle.currentTime >= videoEle.duration && !player.setting.loop) player.pause();
+                    else videoEle.play();
+                }
                 player.notice(`${player.tran('switched-quality').replace('%q', choice.name)}`, undefined, undefined, 'switch-quality');
                 if (player.options.rememberQuality) saveQuality(choice);
                 player.events.trigger('quality_end');

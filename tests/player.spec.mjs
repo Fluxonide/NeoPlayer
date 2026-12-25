@@ -50,6 +50,24 @@ test.describe('video lifecycle', () => {
         expect(result).toEqual({ completed: 1, stale: 0 });
     });
 
+    test('a shorter quality can finish switching at its last available position', async ({ page }) => {
+        const result = await page.evaluate(() => {
+            const player = window.playerInstance;
+            player.video.currentTime = 2.8;
+            Object.defineProperty(player.video, 'paused', { value: false });
+            player.switchQuality(1 - player.qualityIndex);
+            const next = player.video;
+            Object.defineProperties(next, { duration: { value: 2.7 }, currentTime: { value: 2.7, writable: true } });
+            let restarted = false;
+            next.play = async () => {
+                restarted = true;
+            };
+            next.dispatchEvent(new Event('canplay'));
+            return { switching: player.switchingQuality, restarted };
+        });
+        expect(result).toEqual({ switching: false, restarted: false });
+    });
+
     test('six quality changes leave only one active time update handler', async ({ page }) => {
         const counts = await page.evaluate(async () => {
             const player = window.playerInstance;
