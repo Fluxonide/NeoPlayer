@@ -115,6 +115,16 @@ test.describe('video lifecycle', () => {
         expect(result).toEqual({ restored: true, switching: false, updates: 1 });
     });
 
+    test('a new source clears both timestamps while waiting for metadata', async ({ page }) => {
+        const times = await page.evaluate(() => {
+            const player = window.playerInstance;
+            player.seek(1.5, true);
+            player.switchVideo({ url: player.video.src });
+            return [player.template.ptime.textContent, player.template.dtime.textContent];
+        });
+        expect(times).toEqual(['00:00', '00:00']);
+    });
+
     test('changing source or destroying during a switch cancels late callbacks', async ({ page }) => {
         const events = await page.evaluate(() => {
             const player = window.playerInstance;

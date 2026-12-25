@@ -45,9 +45,9 @@ class PlaybackControls {
         }
 
         this.initHighlights();
-        this.player.on('durationchange', () => this.seekBar.chapters.render());
+        this.player.on('durationchange', () => this.refreshTimeline());
         this.player.on('emptied', () => {
-            this.player.bezel.dismissSkip();
+            this.resetTimeline();
             this.seekBar.chapters.render();
         });
         this.player.on('quality_start', () => this.player.bezel.dismissSkip());
@@ -127,6 +127,26 @@ class PlaybackControls {
 
     initThumbnails(): void {
         this.seekBar.initThumbnails();
+    }
+
+    resetTimeline(): void {
+        const { bar, bezel, template } = this.player;
+        bezel.dismissSkip();
+        bar.set('loaded', 0, 'width');
+        bar.set('played', 0, 'width');
+        template.ptime.textContent = '00:00';
+        template.dtime.textContent = '00:00';
+    }
+
+    refreshTimeline(): void {
+        const { video, bar, template, moveBar } = this.player;
+        this.seekBar.chapters.render();
+        template.dtime.textContent = utils.secondToTime(video.duration);
+        if (moveBar) return;
+        const valid = Number.isFinite(video.duration) && video.duration > 0;
+        bar.set('played', valid ? video.currentTime / video.duration : 0, 'width');
+        bar.updateBuffered(video);
+        this.updateTime();
     }
 
     updateTime(seconds = this.player.video.currentTime): void {

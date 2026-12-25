@@ -376,9 +376,7 @@ class NeoPlayer {
     switchVideo(video: VideoOptions, danmakuAPI?: DanmakuOptions): void {
         this.pause();
         cancelQualitySwitch(this);
-        this.bezel.dismissSkip();
-        this.bar.set('loaded', 0, 'width');
-        this.bar.set('played', 0, 'width');
+        this.controller.resetTimeline();
         releaseSource(this.video);
         this.resume.reset(video.resumeId);
         this.options.video = { ...this.options.video, url: video.url, name: video.name, chapters: video.chapters, fps: video.fps, resumeId: video.resumeId };
@@ -388,7 +386,6 @@ class NeoPlayer {
 
         if (danmakuAPI) {
             this.template.danmakuLoading.style.display = 'block';
-            this.template.ptime.innerHTML = '00:00';
             this.template.danmaku.innerHTML = '';
             this.danmaku?.reload({
                 id: danmakuAPI.id,

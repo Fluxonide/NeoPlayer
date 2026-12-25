@@ -1,27 +1,13 @@
 import type NeoPlayer from './player';
-import utils from './utils';
 
 export function bindPlayerEvents(player: NeoPlayer): void {
-    // Duration
-    player.on('durationchange', () => {
-        const { video } = player;
-        if (Number.isFinite(video.duration)) {
-            player.controller.updateTime();
-            player.template.dtime.innerHTML = utils.secondToTime(video.duration);
-        }
-    });
-
     // MSE can evict a range without firing a progress event.
     const refreshBuffer = () => {
         if (!player.moveBar) player.bar.updateBuffered(player.video);
     };
-    for (const event of ['progress', 'durationchange', 'seeking', 'seeked', 'waiting', 'canplay', 'timeupdate'] as const) {
+    for (const event of ['progress', 'seeking', 'seeked', 'waiting', 'canplay', 'timeupdate'] as const) {
         player.on(event, refreshBuffer);
     }
-    player.on('emptied', () => {
-        player.bar.set('played', 0, 'width');
-        player.bar.set('loaded', 0, 'width');
-    });
 
     // Error
     player.on('error', () => {
