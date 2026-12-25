@@ -1,5 +1,6 @@
 import utils from '../core/utils';
 import type { NeoPlayerInstance } from '../types';
+import { showNotice } from '../ui/notifications';
 
 // Only store positions for titles explicitly identified by the host.
 export default class PlaybackResume {
@@ -38,7 +39,7 @@ export default class PlaybackResume {
         }
         if (position >= 5 && position < video.duration - 5) {
             this.player.seek(position, true);
-            this.player.notice(`Resumed at ${utils.secondToTime(position)}`);
+            showNotice(this.player, `Resumed at ${utils.secondToTime(position)}`, 1600, 1, 'resume', 'check');
         }
     }
 

@@ -2,6 +2,7 @@ import utils from '../core/utils';
 import { saveQuality } from '../media/quality';
 import type { NeoPlayerInstance } from '../types';
 import { requiredElement } from '../ui/markup-helpers';
+import { showNotice } from '../ui/notifications';
 import { closePlayerMenus, rememberFocus } from '../ui/panel-focus';
 import { symbol } from '../ui/symbols';
 import SpeedControls from './speed-controls';
@@ -92,7 +93,7 @@ class Settings {
                 else await this.player.video.requestPictureInPicture();
                 this.hide();
             } catch {
-                this.player.notice('Picture-in-picture is unavailable');
+                showNotice(this.player, 'Picture-in-picture unavailable', 2500, 1, 'pip', 'warning');
             }
         });
         this.player.on('loadedmetadata', () => this.updateMediaInfo());
@@ -123,7 +124,11 @@ class Settings {
             label,
             active: index === selected,
             select: () => {
-                if (index !== selected) hls.nextLevel = index;
+                if (index !== selected) {
+                    hls.nextLevel = index;
+                    // HLS can keep playing buffered frames after a manual selection.
+                    showNotice(this.player, `Quality · ${label}`, 1200, 1, 'switch-quality', 'check');
+                }
                 if (options.rememberQuality) saveQuality(index === -1 ? null : available[index]);
             },
         }));

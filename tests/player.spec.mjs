@@ -326,7 +326,10 @@ test.describe('HLS recovery', () => {
                     if (event === 'hlsFragBuffered') this.fragmentBuffered = handler;
                     if (event === 'hlsBufferFlushed') this.bufferFlushed = handler;
                 }
-                attachMedia() {}
+                attachMedia(video) {
+                    video.removeAttribute('src');
+                    video.load();
+                }
                 loadSource(url) {
                     window.calls.push(url);
                 }
@@ -344,6 +347,21 @@ test.describe('HLS recovery', () => {
             window.calls.length = 0;
             window.fail = (options = {}) => window.playerInstance.plugins.hls.emitError('hlsError', { fatal: true, type: 'networkError', ...options });
         });
+    });
+
+    test('manual HLS selection acknowledges the preference while buffered frames remain', async ({ page }) => {
+        const level = await page.evaluate(() => {
+            const player = window.playerInstance;
+            const hls = player.plugins.hls;
+            Object.assign(hls, { levels: [{ height: 720 }, { height: 1080 }], currentLevel: 0, autoLevelEnabled: true });
+            player.setting.updateQuality();
+            player.container.querySelector('.neoplayer-quality-choice').click();
+            const buttons = [...player.container.querySelectorAll('.neoplayer-quality-options button')];
+            buttons.find((button) => button.textContent === '1080p').click();
+            return hls.nextLevel;
+        });
+        expect(level).toBe(1);
+        await expect(page.locator('.neoplayer-notice[data-icon="check"]')).toHaveText('Quality · 1080p');
     });
 
     test('paused HLS refreshes the timeline after fragment loads and buffer flushes', async ({ page }) => {
