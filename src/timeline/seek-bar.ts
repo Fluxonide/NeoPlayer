@@ -8,16 +8,39 @@ export default class SeekBar {
     readonly chapters: Chapters;
     thumbnails?: SpritePreview;
     private autoThumbnails?: FramePreview;
+    private scrub?: AbortController;
 
     constructor(private player: NeoPlayerInstance) {
         this.chapters = new Chapters(player);
+        player.on('emptied', () => this.endScrub());
     }
 
     get previewVisible() {
         return this.autoThumbnails?.visible;
     }
 
+    private endScrub(keepPreview = false): void {
+        if (!this.scrub) return;
+        this.scrub.abort();
+        this.scrub = undefined;
+        this.player.moveBar = false;
+        if (keepPreview) return;
+        this.thumbnails?.hide();
+        this.autoThumbnails?.hide();
+        this.player.template.playedBarTime.classList.add('hidden');
+    }
+
+    private cancelScrub = (): void => {
+        this.endScrub();
+        const { video, bar } = this.player;
+        const valid = Number.isFinite(video.duration) && video.duration > 0;
+        bar.set('played', valid ? video.currentTime / video.duration : 0, 'width');
+        bar.updateBuffered(video);
+        this.updateTime(valid ? video.currentTime : 0);
+    };
+
     destroy(): void {
+        this.endScrub();
         this.autoThumbnails?.destroy();
     }
 
@@ -43,6 +66,7 @@ export default class SeekBar {
     }
 
     setPreviewSource(source: string, type: string): void {
+        this.endScrub();
         this.autoThumbnails?.destroy();
         this.autoThumbnails = undefined;
         const { options, template } = this.player;
@@ -92,33 +116,52 @@ export default class SeekBar {
             return me.clientX ?? me.changedTouches?.[0]?.clientX ?? 0;
         };
 
-        const thumbMove = (e: Event): void => {
-            let percentage = (getClientX(e) - utils.getBoundingClientRectViewLeft(this.player.template.playedBarWrap)) / this.player.template.playedBarWrap.clientWidth;
-            percentage = Math.max(0, Math.min(1, percentage));
-            this.player.bar.set('played', percentage, 'width');
-            this.updateTime(percentage * this.player.video.duration);
+        const wrap = this.player.template.playedBarWrap;
+        const canScrub = () => {
+            const { duration } = this.player.video;
+            return !this.player.options.live && Number.isFinite(duration) && duration > 0 && wrap.clientWidth > 0;
+        };
+        const fractionAt = (event: Event) => {
+            const { left, width } = wrap.getBoundingClientRect();
+            return Math.max(0, Math.min(1, (getClientX(event) - left) / width));
+        };
+        const thumbMove = (event: Event): void => {
+            if (!canScrub()) {
+                this.cancelScrub();
+                return;
+            }
+            const fraction = fractionAt(event);
+            const time = fraction * this.player.video.duration;
+            this.player.bar.set('played', fraction, 'width');
+            this.player.bar.updateBuffered(this.player.video, time);
+            this.updateTime(time);
         };
 
-        const thumbUp = (e: Event): void => {
-            document.removeEventListener(utils.nameMap.dragEnd, thumbUp);
-            document.removeEventListener(utils.nameMap.dragMove, thumbMove);
-            let percentage = (getClientX(e) - utils.getBoundingClientRectViewLeft(this.player.template.playedBarWrap)) / this.player.template.playedBarWrap.clientWidth;
-            percentage = Math.max(0, Math.min(1, percentage));
-            this.player.bar.set('played', percentage, 'width');
-            this.player.seek(percentage * this.player.video.duration, true);
-            this.player.moveBar = false;
+        const thumbUp = (event: Event): void => {
+            if (!canScrub()) {
+                this.cancelScrub();
+                return;
+            }
+            const time = fractionAt(event) * this.player.video.duration;
+            this.endScrub(!utils.isMobile && wrap.matches(':hover'));
+            this.player.seek(time, true);
             if (!utils.isMobile) this.player.controller.setAutoHide();
         };
 
-        this.player.template.playedBarWrap.addEventListener(utils.nameMap.dragStart, () => {
+        wrap.addEventListener(utils.nameMap.dragStart, (event) => {
+            if (this.scrub || !canScrub() || (event instanceof MouseEvent && event.button !== 0)) return;
             this.player.bezel.dismissSkip();
             this.player.moveBar = true;
-            document.addEventListener(utils.nameMap.dragMove, thumbMove);
-            document.addEventListener(utils.nameMap.dragEnd, thumbUp);
+            this.scrub = new AbortController();
+            const { signal } = this.scrub;
+            document.addEventListener(utils.nameMap.dragMove, thumbMove, { signal });
+            document.addEventListener(utils.nameMap.dragEnd, thumbUp, { signal });
+            document.addEventListener('touchcancel', this.cancelScrub, { signal });
+            window.addEventListener('blur', this.cancelScrub, { signal });
         });
 
-        this.player.template.playedBarWrap.addEventListener(utils.nameMap.dragMove, (e: Event) => {
-            if (!this.player.video.duration) return;
+        wrap.addEventListener(utils.nameMap.dragMove, (e: Event) => {
+            if (!canScrub()) return;
             const px = this.player.template.playedBarWrap.getBoundingClientRect().left;
             const tx = getClientX(e) - px;
             if (tx < 0 || tx > this.player.template.playedBarWrap.offsetWidth) return;
@@ -137,16 +180,9 @@ export default class SeekBar {
             this.player.bezel.checkPreview(true);
         });
 
-        this.player.template.playedBarWrap.addEventListener(utils.nameMap.dragEnd, () => {
-            if (utils.isMobile) {
-                this.thumbnails?.hide();
-                this.autoThumbnails?.hide();
-            }
-        });
-
         if (!utils.isMobile) {
-            this.player.template.playedBarWrap.addEventListener('mouseenter', () => {
-                if (this.player.video.duration) {
+            wrap.addEventListener('mouseenter', () => {
+                if (canScrub()) {
                     this.thumbnails?.show();
                     this.player.template.playedBarTime.classList.remove('hidden');
                 }

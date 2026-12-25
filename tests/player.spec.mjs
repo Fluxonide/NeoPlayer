@@ -401,6 +401,20 @@ test.describe('touch layout', () => {
         await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
     });
 
+    test('canceling a touch scrub restores the timeline and releases the gesture', async ({ page }) => {
+        const state = await page.evaluate(() => {
+            const player = window.playerInstance;
+            const wrap = player.template.playedBarWrap;
+            const { left, width } = wrap.getBoundingClientRect();
+            const touch = new Touch({ identifier: 1, target: wrap, clientX: left + width / 2 });
+            for (const type of ['touchstart', 'touchmove', 'touchcancel']) {
+                wrap.dispatchEvent(new TouchEvent(type, { bubbles: true, changedTouches: [touch] }));
+            }
+            return [player.moveBar, player.bar.get('played'), player.video.currentTime];
+        });
+        expect(state).toEqual([false, 0, 0]);
+    });
+
     test('toolbar targets stay reachable with long timestamps', async ({ page }) => {
         for (const width of [320, 360, 390, 568, 844]) {
             await page.setViewportSize({ width, height: width < 500 ? 640 : 375 });
@@ -447,5 +461,114 @@ test.describe('touch layout', () => {
         await page.setViewportSize({ width: 320, height: 640 });
         await expect.poll(() => menu.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
         await expect.poll(() => menu.evaluate((el) => el.clientHeight)).toBeLessThan(100);
+    });
+});
+
+test.describe('buffered timeline', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.evaluate(async () => {
+            const url = URL.createObjectURL(await (await fetch('/clip.webm')).blob());
+            window.playerInstance = new window.NeoPlayer({ container: document.querySelector('#player'), video: { url } });
+        });
+        await page.waitForFunction(() => window.playerInstance.video.readyState >= 2);
+        await page.evaluate(() => {
+            const { video } = window.playerInstance;
+            // A deterministic MSE-style timeline with an uncached gap after 30s.
+            window.ranges = [
+                [0, 30],
+                [60, 90],
+            ];
+            Object.defineProperties(video, {
+                duration: { value: 100, configurable: true },
+                currentTime: { value: 70, writable: true, configurable: true },
+                buffered: {
+                    get: () => ({ length: window.ranges.length, start: (i) => window.ranges[i][0], end: (i) => window.ranges[i][1] }),
+                },
+            });
+            video.dispatchEvent(new Event('progress'));
+        });
+    });
+
+    test('interrupting a scrub restores the current buffer and ignores late releases', async ({ page }) => {
+        const state = await page.evaluate(() => {
+            const player = window.playerInstance;
+            const wrap = player.template.playedBarWrap;
+            const { left, width } = wrap.getBoundingClientRect();
+            wrap.dispatchEvent(new MouseEvent('mousedown'));
+            document.dispatchEvent(new MouseEvent('mousemove', { clientX: left + width / 10 }));
+            const preview = player.bar.get('loaded');
+            window.dispatchEvent(new Event('blur'));
+            document.dispatchEvent(new MouseEvent('mouseup', { clientX: left + width / 10 }));
+            return [preview, player.moveBar, player.video.currentTime, player.bar.get('loaded'), player.bar.get('played')];
+        });
+        expect(state).toEqual([0.3, false, 70, 0.9, 0.7]);
+    });
+
+    test('switching source mid-scrub cancels pending input', async ({ page }) => {
+        const result = await page.evaluate(() => {
+            const player = window.playerInstance;
+            player.template.playedBarWrap.dispatchEvent(new MouseEvent('mousedown'));
+            player.switchVideo({ url: player.video.src });
+            document.dispatchEvent(new MouseEvent('mouseup', { clientX: 200 }));
+            return [player.moveBar, player.bar.get('played'), player.bar.get('loaded')];
+        });
+        expect(result).toEqual([false, 0, 0]);
+    });
+
+    test('the timeline ignores scrubs before metadata and on live durations', async ({ page }) => {
+        for (const duration of [NaN, Infinity, 0]) {
+            const state = await page.evaluate((value) => {
+                const player = window.playerInstance;
+                Object.defineProperty(player.video, 'duration', { value, configurable: true });
+                const wrap = player.template.playedBarWrap;
+                wrap.dispatchEvent(new MouseEvent('mousedown'));
+                const dragging = player.moveBar;
+                document.dispatchEvent(new MouseEvent('mouseup'));
+                return [dragging, player.video.currentTime];
+            }, duration);
+            expect(state).toEqual([false, 70]);
+        }
+    });
+
+    test('backward seeks, gaps and eviction update without another download', async ({ page }) => {
+        const ends = await page.evaluate(() => {
+            const player = window.playerInstance;
+            const result = [player.bar.get('loaded')];
+            for (const position of [45, 10, 30, 60]) {
+                player.seek(position);
+                result.push(player.bar.get('loaded'));
+            }
+            window.ranges = [[0, 30]];
+            player.video.dispatchEvent(new Event('timeupdate'));
+            result.push(player.bar.get('loaded'));
+            window.ranges = [[50, 110]];
+            player.video.dispatchEvent(new Event('seeked'));
+            result.push(player.bar.get('loaded'));
+            player.switchVideo({ url: player.video.src });
+            result.push(player.bar.get('loaded'));
+            return result;
+        });
+        expect(ends).toEqual([0.9, 0, 0.3, 0, 0.9, 0, 1, 0]);
+        await expect(page.locator('.neoplayer-skip-feedback')).toBeHidden();
+    });
+
+    test('skip feedback keeps the buffer visible through repeated seeks and updates', async ({ page }) => {
+        const rail = page.locator('.neoplayer-skip-rail');
+        await page.keyboard.press('ArrowRight');
+        await expect(rail).toBeVisible();
+        await expect(page.locator('.neoplayer-skip-badge')).toHaveText('+5');
+        await expect(rail).toHaveCSS('background-image', /linear-gradient.*90%/);
+        await page.evaluate(() => {
+            const player = window.playerInstance;
+            player.controller.hide();
+            window.ranges = [[60, 95]];
+            player.video.dispatchEvent(new Event('progress'));
+        });
+        await page.keyboard.press('ArrowRight');
+        await expect(page.locator('.neoplayer-skip-badge')).toHaveText('+10');
+        await expect(rail).toHaveCSS('background-image', /linear-gradient.*95%/);
+        await expect(rail).toBeHidden();
+        await page.evaluate(() => window.playerInstance.controller.show());
+        expect(await page.locator('.neoplayer-loaded').evaluate((el) => el.style.width)).toBe('95%');
     });
 });
