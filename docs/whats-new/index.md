@@ -6,10 +6,49 @@ pageClass: release-notes
 # What’s new
 
 <nav class="release-links" aria-label="Latest releases">
-  <a href="#stable">Latest stable <strong>1.4.1</strong></a>
+  <a href="#stable">Latest stable <strong>1.5.0</strong></a>
 </nav>
 
-## 1.4.1 · Stable {#stable}
+## 1.5.0 · Stable {#stable}
+
+Try the [live demo](/#live-demo) or install the latest release.
+
+```bash
+npm install neoplayer@1.5.0
+```
+
+### Quality, HLS, and status notices
+
+Quality switching and media notices now show `spinner`, `check`, and `warning` icons across all 7 locales. Switching quality displays an animated spinner (`Switching to …`), confirms with a temporary checkmark, and surfaces a warning if the switch fails or a media library is missing.
+
+![Quality switch notice toast showing an animated spinner and Switching to 720p…](./notice-icons.webp)
+
+### Bundled typography
+
+NeoPlayer now bundles Latin WOFF2 subsets of **Space Grotesk** and **Space Mono** directly in `NeoPlayer.css`, so controls, timecodes, and skip badges render consistently in standalone embeds. Override `--neoplayer-font` or `--neoplayer-font-mono` on the player container to customize them. [See the theming guide](/guide/#theming).
+
+### Keyboard focus and subtitle menu
+
+The subtitle menu is keyboard-ready with `aria-expanded` state and focus restoration across menus and panels. The control bar stays visible while focused, and subtitles stay clear of the controls when the bar is open.
+
+![NeoPlayer subtitle menu open with English, Japanese, and Off tracks above the control bar](./subtitle-menu.webp)
+
+### Mobile layout, timeline, and HLS reliability
+
+- **Mobile & dark themes:** Refined touch layouts, narrowed spacing at `@container (max-width: 330px)`, centered mobile play icons, and improved control legibility on dark themes.
+- **Timeline & seek animations:** Animated seek badge transitions and net offset updates, guarded scrub state, and displayed the active buffered range.
+- **HLS & quality switching:** Preserved playback state during quality switches, restored the timeline on failed switches, and added bounded HLS error recovery.
+
+::: details 1.5.0 release candidates · 4 builds
+
+- **1.5.0-rc.1** migrated the entire codebase from legacy JavaScript to modular TypeScript, split stylesheets and locales by domain, and replaced player glyphs with SVGs.
+- **1.5.0-rc.1.1** added smooth animations for the seek badge and net skip offset.
+- **1.5.0-rc.2** added the Playwright regression test suite, keyboard focus management, subtitle clearance above controls, mobile touch layout improvements, and HLS/quality-switch stability fixes.
+- **1.5.0-rc.2.1** bundled Space Grotesk and Space Mono fonts, added `spinner` and `warning` notice icons, and standardized quality, HLS, PiP, and resume notices.
+
+:::
+
+## 1.4.1 {#v1-4-1}
 
 Try the [live demo](/#live-demo) or install the latest release.
 
