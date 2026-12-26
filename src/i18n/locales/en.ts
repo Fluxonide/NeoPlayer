@@ -67,7 +67,7 @@ const standard: Record<TranslationKey, string> = {
     rew: 'REW %s s',
     'unlimited-danmaku': 'Unlimited danmaku',
     'send-danmaku': 'Send danmaku',
-    setting: 'Setting',
+    setting: 'Settings',
     fullscreen: 'Full screen',
     'web-fullscreen': 'Web full screen',
     'exit-fullscreen': 'Exit full screen',
