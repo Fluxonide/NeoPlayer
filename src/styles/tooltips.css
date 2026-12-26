@@ -4,10 +4,10 @@
     &::after {
         content: attr(data-balloon);
         position: absolute;
-        bottom: 100%;
+        bottom: calc(100% + 28px);
         left: 50%;
         transform: translate(-50%, 4px);
-        padding: 0.3em 0.7em;
+        padding: 5px 10px;
         background: var(--neoplayer-surface);
         border: 1px solid var(--neoplayer-border);
         box-shadow: var(--neoplayer-panel-shadow);
@@ -34,7 +34,8 @@
     display: none;
 }
 
-.neoplayer [aria-keyshortcuts][data-balloon]::after {
+.neoplayer [aria-keyshortcuts][data-balloon]::after,
+.neoplayer [data-balloon][aria-expanded="true"]::after {
     display: none;
 }
 
@@ -76,12 +77,16 @@
     }
 }
 
-.neoplayer :is(.neoplayer-full-in-icon, .neoplayer-full-icon) > .neoplayer-shortcut-tip,
+.neoplayer .neoplayer-full-icon > .neoplayer-shortcut-tip,
 .neoplayer .neoplayer-full-icon[data-balloon]::after {
     left: auto;
     right: 0;
     --tip-x: 0px;
     transform: translateX(0);
+}
+
+.neoplayer .neoplayer-full-in-icon > .neoplayer-shortcut-tip {
+    --tip-x: -60%;
 }
 
 .neoplayer button:is(:hover, :focus-visible) > .neoplayer-shortcut-tip {
@@ -90,7 +95,7 @@
     transition-delay: 160ms;
 }
 
-.neoplayer :is(.neoplayer-skip:first-child, .neoplayer-play-icon) > .neoplayer-shortcut-tip {
+.neoplayer :is(.neoplayer-skip, .neoplayer-play-icon):first-child > .neoplayer-shortcut-tip {
     left: 0;
     --tip-x: 0px;
 }
