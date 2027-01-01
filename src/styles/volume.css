@@ -41,24 +41,24 @@
                         .neoplayer-thumb {
                             background: inherit;
                             position: absolute;
-                            top: 0;
+                            top: 50%;
                             right: 5px;
-                            margin-top: -4px;
                             margin-right: -10px;
                             height: 11px;
                             width: 11px;
                             cursor: pointer;
                             transition: all 0.3s ease-in-out;
-                            transform: scale(0.85);
+                            transform: translateY(-50%) scale(0.85);
                         }
                     }
                 }
-                &:is(:hover, .neoplayer-volume-active, :has(:focus-visible)) .neoplayer-volume-bar-wrap {
-                    width: 60px;
-                    padding-inline: 6px 12px;
-                    opacity: 1;
-                    visibility: visible;
-                }
+            }
+
+            &:is(:hover, .neoplayer-volume-active, :has(:focus-visible)) .neoplayer-volume-bar-wrap {
+                width: 60px;
+                padding-inline: 6px 12px;
+                opacity: 1;
+                visibility: visible;
             }
         }
     }

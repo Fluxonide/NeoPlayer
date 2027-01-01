@@ -821,4 +821,13 @@ test.describe('buffered timeline', () => {
         await page.evaluate(() => window.playerInstance.controller.show());
         expect(await page.locator('.neoplayer-loaded').evaluate((el) => el.style.width)).toBe('95%');
     });
+
+    test('hovering over the volume control expands the volume slider sideways', async ({ page }) => {
+        const volume = page.locator('.neoplayer-volume');
+        const barWrap = page.locator('.neoplayer-volume-bar-wrap');
+        await expect(barWrap).toHaveCSS('width', '0px');
+        await volume.hover();
+        await expect(barWrap).toBeVisible();
+        await expect(barWrap).toHaveCSS('width', '60px');
+    });
 });
