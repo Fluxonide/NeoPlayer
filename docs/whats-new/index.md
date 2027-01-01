@@ -6,10 +6,26 @@ pageClass: release-notes
 # What’s new
 
 <nav class="release-links" aria-label="Latest releases">
-  <a href="#stable">Latest stable <strong>1.5.0</strong></a>
+  <a href="#stable">Latest stable <strong>1.5.1</strong></a>
 </nav>
 
-## 1.5.0 · Stable {#stable}
+## 1.5.1 · Stable {#stable}
+
+Try the [live demo](/#live-demo) or install the latest release.
+
+```bash
+npm install neoplayer@1.5.1
+```
+
+![NeoPlayer v1.5.1 Volume Hover Fix banner](./1.5.1-banner.webp)
+
+### Volume slider hover and thumb alignment
+
+- **Control hover expansion:** Hovering anywhere over the volume control now expands the volume slider sideways, rather than only when hovering inside the inner bar container.
+- **Thumb alignment:** Centered the slider thumb vertically on the volume track with `top: 50%` and `translateY(-50%)`.
+- **Regression test:** Added a Playwright test verifying that hovering the volume control expands `.neoplayer-volume-bar-wrap` to `60px`.
+
+## 1.5.0 {#v1-5-0}
 
 Try the [live demo](/#live-demo) or install the latest release.
 
